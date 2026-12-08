@@ -1,15 +1,26 @@
-# Recoloración de hologramas — Kia Tasman
+# Kia Tasman — Recoloración de hologramas de la aplicación final
+
+## Repositorio y alcance
+Repositorio: https://github.com/cebx3001/Experiencia-KIA
+Rama base: `feat/tasman-experiencia-cines`. Aplicación cinematográfica final: `experiencia-video/`. Inspeccionar `experiencia-video/experience.js` y `tools/tasman-preview/build_web.py` para confirmar las referencias activas antes de intervenir. Trabajar exclusivamente sobre los siete videos generados que utiliza la aplicación final, no sobre pruebas, versiones descartadas ni generaciones históricas.
+
+| Video activo (dentro de experiencia-video/media/) | Escena |
+|---|---|
+| intro.mp4 | Introducción: caída, impacto y escaneo holográfico |
+| xtrek.mp4 | X-TREK / Modo Roca |
+| vadeo.mp4 | Vadeo / cruce de agua |
+| storm.mp4 | Control de estabilidad |
+| cargo.mp4 | Carga en la paila |
+| trailer.mp4 | Remolque |
+| interior.mp4 | Interior y tecnología |
 
 ## Objetivo
-Modificar individualmente los siete videos activos de `experiencia-video/media/`: intro, xtrek, vadeo, storm, cargo, trailer e interior. Sustituir exclusivamente los efectos holográficos cian por verde esmeralda energético estilo Doctor Doom.
+Cambiar exclusivamente los efectos holográficos cian existentes por verde esmeralda energético estilo Doctor Doom en cada uno de los siete videos. Paleta orientativa: emisión #00E653, halo #008F38, sombras #005522, brillo #75FF9C, núcleo #D5FFE1. Conservar gradaciones, luminancia y animación originales.
 
-## Dirección cromática
-Verde de emisión #00E653, halo #008F38, sombras #005522, brillo #75FF9C y núcleo luminoso #D5FFE1. Valores orientativos: conservar las gradaciones e intensidad originales.
-
-## Ejecución
-- Inspeccionar cada video e identificar los efectos holográficos y sus intervalos.
-- Reutilizar y adaptar la metodología existente en `tools/tasman-preview/recolor_vadeo.py` (OpenCV y FFmpeg), utilizada anteriormente para cambiar partículas doradas a cian.
-- Procesar los siete videos uno por uno, ajustando las máscaras espaciales y temporales según cada escena. Modificar únicamente el color de los hologramas; conservar todo lo demás, incluyendo audio, animación, composición y duración.
-- Trabajar sobre copias de los originales, sin regeneración de video ni consumo de créditos de generación.
-- Validar visualmente cada resultado completo, corregir fugas de color y parpadeos, y presentar comparativas antes/después de los siete videos.
-- Registrar los archivos modificados, método y resultados. No publicar GitHub Pages.
+## Implementación
+1. Inspeccionar los siete clips activos completos e identificar sus intervalos y regiones holográficas. Confirmar correspondencia con las fuentes `docs/tasman/video/<escena>/mobile/<escena>.mp4` y preservar originales mediante copias y hashes.
+2. Revisar `tools/tasman-preview/recolor_vadeo.py`, antecedente de la transformación de partículas doradas a cian con OpenCV y FFmpeg. Adaptar el método a cian-verde, con máscaras espaciales y temporales específicas para cada clip. No aplicar un filtro global.
+3. Procesar los siete videos uno por uno. Mantener intacto todo lo ajeno a los hologramas; preservar composición, animación, audio, resolución, fps y duración. Sin regeneración ni créditos de generación.
+4. Validar cada video completo, corregir fugas y parpadeos, y presentar comparativas antes/después por escena. Si algún clip no contiene el efecto, documentarlo sin introducir efectos nuevos.
+5. Integrar los resultados aprobados en las rutas activas de la aplicación final y en las fuentes de su pipeline de ensamblaje para evitar que una reconstrucción restaure los videos anteriores. Actualizar manifiestos y referencias de caché necesarias. Comprobar reproducción de los siete clips y navegación completa. No modificar otras funcionalidades ni publicar GitHub Pages.
+6. Registrar archivos modificados, parámetros, hashes, pruebas y resultados reales. Esta es la única tarea de ejecución autorizada en esta revisión.
