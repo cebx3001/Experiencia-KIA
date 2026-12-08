@@ -22,7 +22,7 @@ const scenes = ['xtrek', 'vadeo', 'storm', 'cargo', 'trailer', 'interior'];
         }, true);
       });
       page.setDefaultTimeout(45000);
-      await page.goto('https://cebx3001.github.io/Experiencia-KIA/experiencia/', {waitUntil: 'domcontentloaded'});
+      await page.goto(process.env.TASMAN_URL || 'https://cebx3001.github.io/Experiencia-KIA/experiencia/?v=tasmanfix20261208', {waitUntil: 'domcontentloaded'});
       const film = page.locator('#film');
       const waitForPlayback = scene => page.waitForFunction(expected => {
         const video = document.querySelector('#film');
@@ -40,7 +40,21 @@ const scenes = ['xtrek', 'vadeo', 'storm', 'cargo', 'trailer', 'interior'];
       await page.waitForFunction(() => new URL(document.querySelector('#book-drive').href).pathname === '/593999157077');
       if (name === 'mobile') {
         const canvas = page.locator('#car');
+        const touch = await page.context().newCDPSession(page);
+        const box = await canvas.boundingBox();
+        const y = Math.round(box.y + box.height / 2);
+        const x = Math.round(box.x + box.width * .7);
+        await touch.send('Input.dispatchTouchEvent', {type:'touchStart', touchPoints:[{x,y}]});
+        for (let delta = 15; delta <= 90; delta += 15) {
+          await touch.send('Input.dispatchTouchEvent', {type:'touchMove', touchPoints:[{x:x-delta,y}]});
+          await page.waitForTimeout(25);
+        }
+        await touch.send('Input.dispatchTouchEvent', {type:'touchEnd', touchPoints:[]});
+        await page.waitForFunction(() => window.tasmanSpin.getState().index !== 45);
         await canvas.focus();
+        await canvas.press('Home');
+        await page.waitForFunction(() => window.tasmanSpin.getState().index === 45 &&
+          window.tasmanSpin.getState().cameraAtRest);
         for (let step = 1; step <= 72; ++step) {
           await canvas.press('ArrowRight');
           await page.waitForFunction(expected => window.tasmanSpin.getState().index === expected &&
