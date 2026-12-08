@@ -1,0 +1,7 @@
+# Fase A — Hologramas verde Doctor Doom
+
+Esta instrucción prevalece sobre REVISION-FINAL-COLOR.md en cuanto al alcance inmediato. Carrocería y 72 vistas quedan congeladas hasta confirmación expresa del cliente.
+
+Referencia visual aportada por Carlos: energía verde esmeralda de Doctor Doom. Paleta aproximada propuesta (no medición exacta): halo oscuro #005522, halo #008F38, emisión #00E653, brillo #75FF9C, núcleo #D5FFE1. Mantener gradaciones y luminancia original; no aplicar color plano.
+
+Inspeccionar los siete videos activos de experiencia-video/media y sus fuentes mobile. Identificar intervalos y regiones de hologramas cian, incluidos escaneo y reconstrucción. Reutilizar metodología de tools/tasman-preview/recolor_vadeo.py, adaptando selección espacial y temporal por clip; no ejecutar el script antiguo sin adaptar. No tintar agua, cielo, pintura, cristales, UI ni otros elementos cian ajenos al efecto. Preservar animación, composición, resolución, fps, duración y audio original. Mantener originales y trabajar en rama separada. Generar comparativas antes/después para aprobación, revisar continuidad temporal y reflejos asociados al efecto. Tras aprobación, integrar con build_web.py y validar hashes, reproducción, navegación y ausencia de regresiones. No cambiar las 72 imágenes ni la pintura, no generar videos nuevos, no gastar créditos de generación, no publicar Pages. Documentar parámetros, archivos, pruebas y resultados reales. Estado: referencia definida; procesamiento pendiente.
