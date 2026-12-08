@@ -1,0 +1,73 @@
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const scenes = ['xtrek', 'vadeo', 'storm', 'cargo', 'trailer', 'interior'];
+(async () => {
+  const browser = await chromium.launch({ channel: process.env.CI ? 'chrome' : undefined, executablePath: process.env.CI ? undefined : '/usr/bin/chromium' });
+  try {
+    const results = [];
+    for (const [name, dimensions] of [
+      ['mobile', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }],
+      ['desktop', { viewport: { width: 1280, height: 800 } }],
+    ]) {
+      const page = await browser.newPage(dimensions);
+      const errors = [];
+      page.on('pageerror', error => errors.push(error.message));
+      page.on('response', response => {
+        if (response.status() >= 400 && !response.url().endsWith('/favicon.ico')) errors.push(`${response.status()} ${response.url()}`);
+      });
+      await page.addInitScript(() => {
+        window.mediaErrors = [];
+        document.addEventListener('error', event => {
+          if (event.target instanceof HTMLVideoElement) window.mediaErrors.push(event.target.error.message);
+        }, true);
+      });
+      page.setDefaultTimeout(45000);
+      await page.goto('https://cebx3001.github.io/Experiencia-KIA/experiencia/', {waitUntil: 'domcontentloaded'});
+      const film = page.locator('#film');
+      const waitForPlayback = scene => page.waitForFunction(expected => {
+        const video = document.querySelector('#film');
+        return new URL(video.currentSrc).pathname.endsWith(`/media/${expected}.mp4`) &&
+          video.currentTime > .1 && !video.paused && video.videoWidth === 720 &&
+          video.videoHeight === 1280 && Math.abs(video.duration - 20) < .05;
+      }, scene);
+      await page.screenshot({path:'public-intro-'+name+'.png'});
+      await waitForPlayback('intro');
+      console.log(name, 'intro playing');
+      await page.screenshot({path:'public-playing-'+name+'.png'});
+      await film.evaluate(video => { video.playbackRate = 4; });
+      await page.waitForFunction(() => window.__tasmanExperience.getState().state === 'studio');
+      await page.waitForFunction(() => window.tasmanSpin.getState().decodedFrames >= 1);
+      await page.waitForFunction(() => new URL(document.querySelector('#book-drive').href).pathname === '/593999157077');
+      if (name === 'mobile') {
+        const canvas = page.locator('#car');
+        await canvas.focus();
+        for (let step = 1; step <= 72; ++step) {
+          await canvas.press('ArrowRight');
+          await page.waitForFunction(expected => window.tasmanSpin.getState().index === expected &&
+            window.tasmanSpin.getState().cameraAtRest, (45 + step) % 72);
+        }
+        await canvas.press('+');
+        await page.waitForFunction(() => window.tasmanSpin.getState().zoom > 1);
+      }
+
+      await page.locator('#open-menu').click();
+      for (const [index, scene] of scenes.entries()) {
+        await page.locator(`[data-mission="${index}"]`).click();
+        await waitForPlayback(scene); console.log(name, scene, 'playing');
+        await film.evaluate(video => { video.playbackRate = 4; });
+        await page.waitForFunction(expected => {
+          const state = window.__tasmanExperience.getState();
+          return state.state === 'menu' && state.completed.includes(expected);
+        }, scene);
+      }
+      assert.deepEqual(await page.evaluate(() => window.__tasmanExperience.getState().completed), scenes);
+      assert.deepEqual(await page.evaluate(() => window.mediaErrors), []);
+      assert.deepEqual(errors, []);
+      results.push({name, introHandoff: true, completed: scenes, mediaErrors: errors});
+      await page.close();
+    }
+    console.log(JSON.stringify({passed: true, browser: 'Chromium', results}, null, 2));
+  } finally {
+    await browser.close();
+  }
+})().catch(error => { console.error(error); process.exitCode = 1; });
