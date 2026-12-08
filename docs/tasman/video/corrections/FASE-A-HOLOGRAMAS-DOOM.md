@@ -1,7 +1,15 @@
-# Fase A — Hologramas verde Doctor Doom
+# Recoloración de hologramas — Kia Tasman
 
-Esta instrucción prevalece sobre REVISION-FINAL-COLOR.md en cuanto al alcance inmediato. Carrocería y 72 vistas quedan congeladas hasta confirmación expresa del cliente.
+## Objetivo
+Modificar individualmente los siete videos activos de `experiencia-video/media/`: intro, xtrek, vadeo, storm, cargo, trailer e interior. Sustituir exclusivamente los efectos holográficos cian por verde esmeralda energético estilo Doctor Doom.
 
-Referencia visual aportada por Carlos: energía verde esmeralda de Doctor Doom. Paleta aproximada propuesta (no medición exacta): halo oscuro #005522, halo #008F38, emisión #00E653, brillo #75FF9C, núcleo #D5FFE1. Mantener gradaciones y luminancia original; no aplicar color plano.
+## Dirección cromática
+Verde de emisión #00E653, halo #008F38, sombras #005522, brillo #75FF9C y núcleo luminoso #D5FFE1. Valores orientativos: conservar las gradaciones e intensidad originales.
 
-Inspeccionar los siete videos activos de experiencia-video/media y sus fuentes mobile. Identificar intervalos y regiones de hologramas cian, incluidos escaneo y reconstrucción. Reutilizar metodología de tools/tasman-preview/recolor_vadeo.py, adaptando selección espacial y temporal por clip; no ejecutar el script antiguo sin adaptar. No tintar agua, cielo, pintura, cristales, UI ni otros elementos cian ajenos al efecto. Preservar animación, composición, resolución, fps, duración y audio original. Mantener originales y trabajar en rama separada. Generar comparativas antes/después para aprobación, revisar continuidad temporal y reflejos asociados al efecto. Tras aprobación, integrar con build_web.py y validar hashes, reproducción, navegación y ausencia de regresiones. No cambiar las 72 imágenes ni la pintura, no generar videos nuevos, no gastar créditos de generación, no publicar Pages. Documentar parámetros, archivos, pruebas y resultados reales. Estado: referencia definida; procesamiento pendiente.
+## Ejecución
+- Inspeccionar cada video e identificar los efectos holográficos y sus intervalos.
+- Reutilizar y adaptar la metodología existente en `tools/tasman-preview/recolor_vadeo.py` (OpenCV y FFmpeg), utilizada anteriormente para cambiar partículas doradas a cian.
+- Procesar los siete videos uno por uno, ajustando las máscaras espaciales y temporales según cada escena. Modificar únicamente el color de los hologramas; conservar todo lo demás, incluyendo audio, animación, composición y duración.
+- Trabajar sobre copias de los originales, sin regeneración de video ni consumo de créditos de generación.
+- Validar visualmente cada resultado completo, corregir fugas de color y parpadeos, y presentar comparativas antes/después de los siete videos.
+- Registrar los archivos modificados, método y resultados. No publicar GitHub Pages.
