@@ -8,8 +8,8 @@
       "duration": 20.0,
       "audio": "aac",
       "sample_rate": "48000",
-      "bytes": 9272617,
-      "sha256": "5f0868c190423595d67e3078546e787c795b2045b441fd60347d1f829ba90c8f"
+      "bytes": 10948682,
+      "sha256": "b1e9960e61ab0964b1b8b958cca5a809c6693ed3f2756e2d6103481b4891cd3f"
     },
     {
       "file": "interior.mp4",
@@ -18,8 +18,8 @@
       "duration": 20.0,
       "audio": "aac",
       "sample_rate": "48000",
-      "bytes": 7990988,
-      "sha256": "b120996566549c1694d46832ba633dcef8ed1687d53b08bb9bdc86e9cb2031b1"
+      "bytes": 8906827,
+      "sha256": "7263b4a8d7cb5be1621d4f5aecc0ca2b05f6ee2766d90900f2ea2db0a6e02a9c"
     },
     {
       "file": "intro.mp4",
@@ -28,8 +28,8 @@
       "duration": 20.0,
       "audio": "aac",
       "sample_rate": "48000",
-      "bytes": 2303990,
-      "sha256": "0de027f9496b5bf92d15e30358262e6566adb6c7d5ad8593ee628a33787f9d2f"
+      "bytes": 2401809,
+      "sha256": "d0804185af51f511afc98fa40019a7ba86816906a1a9e70d6ab7064fcc451ce3"
     },
     {
       "file": "storm.mp4",
@@ -38,8 +38,8 @@
       "duration": 20.0,
       "audio": "aac",
       "sample_rate": "48000",
-      "bytes": 11010149,
-      "sha256": "cfbd868850f8312a70973fb502d4c9f257a55c9df47d2cc68dfc929098e7144f"
+      "bytes": 12960817,
+      "sha256": "5b8d6f72bdea3bff47cccd219a86ed006e3e753890b818e9831212c346d1a0fb"
     },
     {
       "file": "trailer.mp4",
@@ -48,8 +48,8 @@
       "duration": 20.0,
       "audio": "aac",
       "sample_rate": "48000",
-      "bytes": 3005509,
-      "sha256": "d39e59f06a7e1c7c11f992589a6d71ba5584f5c7289868a16ddf92ff7902e713"
+      "bytes": 3174244,
+      "sha256": "b35010428c84df0a2bb465d8d1408c01d393568a93843552ca15c4ff75a46b27"
     },
     {
       "file": "vadeo.mp4",
@@ -58,8 +58,8 @@
       "duration": 20.0,
       "audio": "aac",
       "sample_rate": "48000",
-      "bytes": 10074597,
-      "sha256": "66553636048e64c249961e86dcc0f72d2cf06c75fed73a0186956f48a3faaaa2"
+      "bytes": 11946075,
+      "sha256": "2af0aba26f0510b8c2a4e59036df1fb1ca07524a9f63a93420b3faae86c1a2de"
     },
     {
       "file": "xtrek.mp4",
@@ -68,8 +68,8 @@
       "duration": 20.0,
       "audio": "aac",
       "sample_rate": "48000",
-      "bytes": 9726581,
-      "sha256": "f8f7f878506124728bf6988d6a5419e175c882a01fbda2d364700195bbe2e256"
+      "bytes": 11776276,
+      "sha256": "418d493d0fb286dc0f0d9e5625446292e37feaf0657b647ee51fa35b90688197"
     }
   ]
 }

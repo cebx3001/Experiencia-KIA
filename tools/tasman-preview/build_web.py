@@ -9,7 +9,7 @@ from PIL import Image,ImageChops
 ROOT=Path(__file__).resolve().parents[2]
 VIDEO=ROOT/'docs/tasman/video'
 OUT=ROOT/'experiencia-video'
-RELEASE='tasman-mobile-video-20261118-r12'
+RELEASE='tasman-mobile-video-20261118-r14'
 
 
 def main():
@@ -38,8 +38,15 @@ def main():
     cues=json.loads((VIDEO/'intro/drop-composite.json').read_text()) if (VIDEO/'intro/drop-composite.json').exists() else {'impact_seconds':14/24}
     (OUT/'media-cues.js').write_text('export const mediaCues = '+json.dumps({'introImpactSeconds':cues['impact_seconds'],'introHandoffSeconds':19.5})+';\n')
     for name in ('master','opening'):
-        source=OUT/f'media/{name}.png';dest=source.with_suffix('.webp');Image.open(source).save(dest,'WEBP',lossless=True,method=6)
-        assert ImageChops.difference(Image.open(source).convert('RGB'),Image.open(dest).convert('RGB')).getbbox() is None
+        source = OUT / f'media/{name}.png'
+        dest = source.with_suffix('.webp')
+        image = Image.open(source).convert('RGB')
+        if dest.exists():
+            with Image.open(dest) as existing:
+                if existing.size == image.size and ImageChops.difference(image, existing.convert('RGB')).getbbox() is None:
+                    continue
+        image.save(dest, 'WEBP', lossless=True, method=6)
+        assert ImageChops.difference(image, Image.open(dest).convert('RGB')).getbbox() is None
     checks=[]
     for clip in sorted((OUT/'media').glob('*.mp4')):
         probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(clip)]))
