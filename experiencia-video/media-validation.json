@@ -28,8 +28,8 @@
       "duration": 20.0,
       "audio": "aac",
       "sample_rate": "48000",
-      "bytes": 2457037,
-      "sha256": "bc632647e0774a6a9c70bd3d886f3d93a9fa5db64da452a5df98cefffd887ed0"
+      "bytes": 2496387,
+      "sha256": "35b4c5b940b5e9ab20d274b517a1fce79966482e77dcdba17747e8d5524ddf21"
     },
     {
       "file": "storm.mp4",

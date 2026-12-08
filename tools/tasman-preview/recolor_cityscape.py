@@ -80,7 +80,7 @@ def scene_area(scene, time):
             return None
         return (0, .28, 1, .65) if time < 1.77 or time > 18.25 else (0, 0, 1, 1)
     if scene == 'intro':
-        return (0, 0, 1, .61) if time < .80 else (0, .35, 1, .595)
+        return (0, 0, 1, .61) if time < 1.75 else (0, .35, 1, .595)
     if scene == 'trailer':
         return (.38 if 8.45 < time < 17.2 else 0, .34, 1, .65)
     return (0, .29, 1, .70)
@@ -124,7 +124,7 @@ def segment_scene(model, rgb, scene, time):
 
 
 def exclusion(scene,t, x,y):
-    if scene == 'intro' and t >= .8:
+    if scene == 'intro' and t >= 1.75:
         return 1 - smooth(.557,.592,y)
     if scene == 'cargo' and 8.57 < t < 13.70:
         # Trace the carton silhouette separately from the roof behind it.
