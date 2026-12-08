@@ -284,9 +284,13 @@ def render_video(args):
         print(args.scene,len(values),int(valid.sum()),flush=True)
         return
     masks = np.load(cache)['masks']
+    intro_filters = (
+        ['-vf', "hqdn3d=1.8:2.8:3.6:4.5:enable='between(t,13.55,17.35)'"]
+        if args.scene == 'intro' else []
+    )
     command = ['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','yuv420p','-s',f'{w}x{h}',
                '-framerate','24','-i','-','-i',str(source),'-map','0:v:0','-map','1:a:0',
-               '-c:v','libx264','-threads','2','-preset','fast','-crf','16',
+               *intro_filters,'-c:v','libx264','-threads','2','-preset','fast','-crf','16',
                '-c:a','copy','-movflags','+faststart',str(args.output/source.name)]
     counts = []
     with decoder(source) as reader, subprocess.Popen(command,stdin=subprocess.PIPE) as writer:

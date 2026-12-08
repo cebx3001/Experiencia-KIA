@@ -2,6 +2,21 @@ const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const scenes = ['xtrek', 'vadeo', 'storm', 'cargo', 'trailer', 'interior'];
 (async () => {
+  const url = process.env.TASMAN_URL || 'https://cebx3001.github.io/Experiencia-KIA/experiencia/?v=tasmanscan20261208';
+  if (process.env.CI) {
+    let deployed = false;
+    for (let attempt = 0; attempt < 30; attempt++) {
+      const probe = new URL(url);
+      probe.searchParams.set('check', String(Date.now()));
+      const response = await fetch(probe, {signal: AbortSignal.timeout(15000)});
+      if (response.ok && (await response.text()).includes('app.js?v=tasmanscan20261208')) {
+        deployed = true;
+        break;
+      }
+      await new Promise(resolve => setTimeout(resolve, 5000));
+    }
+    assert(deployed, 'La versión esperada todavía no está disponible en Pages');
+  }
   const browser = await chromium.launch({ channel: process.env.CI ? 'chrome' : undefined, executablePath: process.env.CI ? undefined : '/usr/bin/chromium' });
   try {
     const results = [];
@@ -22,7 +37,7 @@ const scenes = ['xtrek', 'vadeo', 'storm', 'cargo', 'trailer', 'interior'];
         }, true);
       });
       page.setDefaultTimeout(45000);
-      await page.goto(process.env.TASMAN_URL || 'https://cebx3001.github.io/Experiencia-KIA/experiencia/?v=tasmanfix20261208', {waitUntil: 'domcontentloaded'});
+      await page.goto(url, {waitUntil: 'domcontentloaded'});
       const film = page.locator('#film');
       const waitForPlayback = scene => page.waitForFunction(expected => {
         const video = document.querySelector('#film');
