@@ -6,7 +6,7 @@ const $=s=>document.querySelector(s),panel=$('#panel'),status=$('#status'),visit
 const missions=[{id:'xtrek',name:'X-TREK · Modo Roca',value:'X-TREK',unit:'+ Modo Roca',text:'Control y apoyos en terreno rocoso.',chips:'4WD 4L · e-LD · Ground View Monitor'},{id:'vadeo',name:'Vadeo',value:'800',unit:'mm',text:'Capacidad de vadeo según versión y condiciones.',chips:'A 7 km/h · Toma de aire elevada'},{id:'storm',name:'Control de estabilidad',value:'ESC',unit:'Control electrónico de estabilidad',text:'Ayuda a recuperar la trayectoria cuando se detecta pérdida de estabilidad.',chips:'Curva · Control de estabilidad'},{id:'cargo',name:'Carga en la paila',value:'1,2',unit:'toneladas',text:'Carga útil de hasta 1,2 t según versión.',chips:'Rieles ajustables · Gradas laterales'},{id:'trailer',name:'Remolque',value:'3.500',unit:'kg',text:'Con control integrado de freno de remolque.',chips:'Enganche · Conjunto en marcha'},{id:'interior',name:'Interior y tecnología',value:'5',unit:'asistentes ADAS',text:'Cabina original, panel panorámico y dos cargadores inalámbricos.',chips:'LFA 2 · FCA 2 · SCC · SVM 360° · BVM'}];
 const missionLabels={xtrek:'X-TREK',vadeo:'Vadeo',storm:'Estabilidad',cargo:'Carga',trailer:'Remolque',interior:'Interior'};
 function missionIcon(id){const shapes={xtrek:'<path d="m3 19 6-12 4 7 3-10 6 15H3Z"/>',vadeo:'<path d="M3 7q3-4 6 0t6 0t6 0M3 13q3-4 6 0t6 0t6 0M3 19q3-4 6 0t6 0t6 0"/>',storm:'<path d="m6 10 2-5h8l2 5M5 10h14v7H5zM8 17v3m8-3v3M8 13h1m6 0h1M2 5 1 8m21-3-1 3"/>',cargo:'<path d="m12 3 9 5v9l-9 5-9-5V8l9-5ZM3 8l9 5 9-5M12 13v9"/>',trailer:'<path d="M3 6h14v11H3zM17 13h5v4h-3"/><circle cx="6" cy="19" r="2"/><circle cx="14" cy="19" r="2"/>',interior:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="m4 8 6 3m10-3-6 3m-2 3v7"/>'};return `<svg class="mission-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${shapes[id]}</svg>`}
-function setState(next){state=next;document.body.dataset.state=next;status.textContent='';$('#explore-intro').hidden=true;if(next!=='splash'){clearTimeout(splashTimer);clearTimeout(splashFadeTimer);$('#splash').hidden=true;$('#campaign').inert=false}}
+function setState(next){state=next;document.body.dataset.state=next;status.textContent='';introTapZone.hidden=true;exploreButton.hidden=next!=='studio';if(next!=='splash'){clearTimeout(splashTimer);clearTimeout(splashFadeTimer);$('#splash').hidden=true;$('#campaign').inert=false}}
 function cancelHaptic(){haptics.cancel();$('#scene').classList.remove('intro-impact')}
 function checkImpact(time){if(state!=='intro'||impactFired||video.paused||video.seeking)return;if(lastMediaTime<IMPACT&&time>=IMPACT){impactFired=true;haptics.impact(time);if(!matchMedia('(prefers-reduced-motion: reduce)').matches){$('#scene').classList.remove('intro-impact');void $('#scene').offsetWidth;$('#scene').classList.add('intro-impact')}}lastMediaTime=time}
 let trailerHandoff=null;
@@ -17,7 +17,7 @@ function alignTrailer(time){
  const offset=trailerHandoff.offset*(video.clientWidth/trailerHandoff.width)*(1-easing);
  video.style.objectPosition=`50% calc(50% + ${offset}px)`;
 }
-const startButton=$('#start-video');
+const startButton=$('#start-video'),exploreButton=$('#explore-experiences'),introTapZone=$('#intro-tap-zone');
 const openingPoster=video.getAttribute('poster');
 const scenePoster=new URL('media/scan-handoff.webp',import.meta.url).href;
 let activeScene=null,mediaEpoch=0,resumeOnVisible=false;
@@ -30,7 +30,7 @@ function onVideoFrame(time){
  checkImpact(time);alignTrailer(time);
  if(state!=='intro')return;
  // Landing unlocks the button, without interrupting the intro or its filmed orbit.
- if(time>=EXPLORE_AFTER_LANDING&&!video.seeking)$('#explore-intro').hidden=false;
+ if(time>=EXPLORE_AFTER_LANDING&&!video.seeking){exploreButton.hidden=false;introTapZone.hidden=false;}
  if(time>=13.5&&!spinPreloaded){spinPreloaded=true;prefetchSpin(new URL('./spin/',import.meta.url))}
 }
 function watchVideoFrames(){
@@ -106,7 +106,7 @@ video.addEventListener('error',()=>{
  offerStart();
 });
 video.addEventListener('pointerdown',()=>{if(state==='mission'&&(video.paused||video.error))void requestPlayback({retry:true})});
-function showStudio(){const keepFocus=document.activeElement===$('#explore-intro');++navigation;stop();setState('studio');$('#hero').hidden=true;$('#explorer').hidden=false;if(!spin)spin=initSpin($('#explorer'),new URL('./spin/',import.meta.url));else spin.reset();panel.innerHTML='<button class="primary" id="open-menu">EXPLORAR LAS EXPERIENCIAS</button>';$('#open-menu').onclick=menu;if(keepFocus)$('#open-menu').focus({preventScroll:true})}
+function showStudio(){++navigation;stop();setState('studio');$('#hero').hidden=true;$('#explorer').hidden=false;if(!spin)spin=initSpin($('#explorer'),new URL('./spin/',import.meta.url));else spin.reset();panel.replaceChildren()}
 async function centerCamera(){const camera=spin?.getState();if(camera&&(Math.abs((camera.displayPosition-45+108)%72-36)>.02||camera.zoom>1.01||!camera.cameraAtRest))return await spin.center();return true}
 async function menu(){const ticket=++navigation;if(state==='studio'&&!(await centerCamera()))return;if(ticket!==navigation)return;stop();setState('menu');$('#hero').hidden=true;$('#explorer').hidden=false;if(!spin)spin=initSpin($('#explorer'),new URL('./spin/',import.meta.url));else spin.reset();panel.innerHTML='<h2 id="menu-title" tabindex="-1">¿Qué quieres explorar?</h2><div class="grid">'+missions.map((m,i)=>`<button data-mission="${i}" aria-label="${m.name}${visited.has(m.id)?' · Explorada':''}" class="${visited.has(m.id)?'is-visited':''}">${missionIcon(m.id)}<span class="mission-label"><span class="card-number">0${i+1}</span><span class="card-name">${missionLabels[m.id]}</span></span></button>`).join('')+'</div>';for(const b of panel.querySelectorAll('[data-mission]'))b.onclick=()=>mission(+b.dataset.mission)}
 function syncSpeaker(){const quiet=video.muted;const button=$('#sound-toggle');button.dataset.muted=String(quiet);button.setAttribute('aria-label',quiet?'Activar sonido':'Silenciar sonido');button.setAttribute('aria-pressed',String(!quiet))}
@@ -141,11 +141,14 @@ function splash(){
  splashFadeTimer=setTimeout(()=>{if(state==='splash')$('#splash').classList.add('fading')},splashDuration-300);
  splashTimer=setTimeout(()=>{if(state==='splash')intro()},splashDuration);
 }
-// The revealed button is optional: let the intro play unless the viewer chooses the menu.
-$('#explore-intro').addEventListener('click',event=>{
- if(state!=='intro'||$('#explore-intro').hidden)return;
- void menu();
- if(event.detail===0)$('#menu-title')?.focus({preventScroll:true});
+// The stage is a shortcut only after the landing and only while the intro is playing.
+exploreButton.addEventListener('click',async event=>{
+ if(exploreButton.hidden||(state!=='intro'&&state!=='studio'))return;
+ await menu();
+ if(event.detail===0&&state==='menu')$('#menu-title')?.focus({preventScroll:true});
+});
+introTapZone.addEventListener('click',()=>{
+ if(state==='intro'&&!introTapZone.hidden)void menu();
 });
 $('#splash-audio-hint').addEventListener('click',()=>{if(state==='splash'){muted=false;needsAudioGesture=false;intro()}});
 async function loadBookingContact() {
