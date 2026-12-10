@@ -1,5 +1,5 @@
 {
-  "release": "tasman-after-landing-v1",
+  "release": "tasman-full-intro-v1",
   "clips": {
     "intro": {
       "file": "media/intro.d3eeb5eb5b686606.mp4",
@@ -47,13 +47,13 @@
   "files": {
     "contacto.txt": "e0f0c7906c69e691f95ae707ae288766a21fac9fdfd19ef3b4b90ac555cb0efd",
     "experience.css": "329aabd50f5093d6517de650a37a86e0b0ab69d296edcf16956bcef44ea04829",
-    "experience.js": "ccc6603377b29d0782be8e926955010ff065b1ae21c95a7b65b0a188aa390638",
+    "experience.js": "c94334dd593f418243ceb0b1e1a896586505c4cc936e2da80512a500f835407d",
     "explorer.css": "2e4f62f9080e7043987439387cd6815a80d06c3b4c706801c38330088fe1ff07",
     "fonts/KiaSignatureBold-latin.woff2": "d105c55cec2353cebbd0a48771ba6acdcf2ee453eb5955b6252918001a878763",
     "fonts/KiaSignatureLight-latin.woff2": "3634c7c798ddab6fddbd567abf9bf2f69c99d397f131f53dde9e26e28f947a08",
     "fonts/KiaSignatureRegular-latin.woff2": "cbeafbc2f47b366072c41a9cd941c06015ce1e631db03f1b4aaf005ee23fe597",
     "haptics.js": "8bcc4c6935b855a8715d16f17cc0ed6cf78cc747c4f6efa30f769dd9d4313a3b",
-    "index.html": "eb885a7482f4fdc08c556133253808680ed8cadf21654ad1d6dfb5836ea59c8b",
+    "index.html": "3c23162f37c352c70bb920e0c99062a04882cde10ee55320b3eaad03aa206f3b",
     "media/intro.d3eeb5eb5b686606.mp4": "d3eeb5eb5b686606f553871f91df7c5b1892f7c5512ad8d2fa3d6dd20d0dda06",
     "media/kia-logo.svg": "dcc3f0f351b90a32be6732783dd20175f8001695ca01a7790d2f5941dd55b3ea",
     "media/master.webp": "8a972120312859d2864398fd9f0b1386a0581f4407b840be7434d3dc0f483a34",
