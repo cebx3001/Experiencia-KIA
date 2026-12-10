@@ -120,16 +120,17 @@ body[data-state=studio] #explorer #detail{bottom:18px;pointer-events:none}
 /* Intro: one responsive flow. No sticky layer can cover the headline or copy. */
 body[data-state=intro] #campaign{
  --intro-gap:clamp(16px,2.85svh,24px);
- /* Match the clear space outside the two CTAs, including the note below booking. */
+ /* Keep the full action group nearer the video and give the footer real breathing room. */
  --intro-booking-note-line:15.6px;
  --intro-booking-note-gap:6px;
- --intro-edge-space:calc(clamp(30px,4.05svh,36px) + env(safe-area-inset-bottom,0px));
+ --intro-edge-top:clamp(12px,1.95svh,16px);
+ --intro-edge-bottom:calc(clamp(24px,3.25svh,29px) + env(safe-area-inset-bottom,0px));
  min-height:0;overflow-y:auto;
 }
 body[data-state=intro] #scene{min-height:clamp(156px,29svh,255px)}
 body[data-state=intro] #explore-position{
- height:calc(var(--action-height) + var(--intro-edge-space));
- padding-top:var(--intro-edge-space);
+ height:calc(var(--action-height) + var(--intro-edge-top));
+ padding-top:var(--intro-edge-top);
 }
 body[data-state=intro] #panel{
  width:var(--action-width);margin-inline:auto;
@@ -142,15 +143,15 @@ body[data-state=intro] #panel h1+p{margin:0;line-height:1.5}
 body[data-state=intro] #campaign footer{
  position:relative;bottom:auto;padding-top:0;
  gap:var(--intro-booking-note-gap);
- padding-bottom:calc(var(--intro-edge-space) - var(--intro-booking-note-gap) - var(--intro-booking-note-line));
+ padding-bottom:var(--intro-edge-bottom);
 }
 body[data-state=intro] #campaign footer .booking-bonus{line-height:var(--intro-booking-note-line)}
 
 /* Quiet, text-only actions; experience cards keep their original styles. */
-#campaign :is(#explore-position #explore-experiences,footer #book-drive){
+:is(#campaign #explore-position #explore-experiences,#campaign footer #book-drive,#splash .splash-content #splash-audio-hint){
  justify-content:center;padding-inline:16px;
  border-color:#86978e;background:transparent;color:#eef1e9;
  box-shadow:none;font-weight:400;text-align:center;
 }
-#campaign :is(#explore-position #explore-experiences,footer #book-drive)::after{content:none}
-#campaign :is(#explore-position #explore-experiences,footer #book-drive):is(:hover,:focus-visible){background:transparent;border-color:#eef1e9}
+:is(#campaign #explore-position #explore-experiences,#campaign footer #book-drive,#splash .splash-content #splash-audio-hint)::after{content:none}
+:is(#campaign #explore-position #explore-experiences,#campaign footer #book-drive,#splash .splash-content #splash-audio-hint):is(:hover,:focus-visible){background:transparent;border-color:#eef1e9}
