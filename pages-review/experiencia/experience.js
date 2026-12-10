@@ -21,13 +21,34 @@ function tick(_,metadata){checkImpact(metadata.mediaTime);alignTrailer(metadata.
 if('requestVideoFrameCallback'in video)frameCallback=video.requestVideoFrameCallback(tick);else video.addEventListener('timeupdate',()=>{checkImpact(video.currentTime);alignTrailer(video.currentTime);if(state==='intro'&&video.currentTime>=mediaCues.introHandoffSeconds)showStudio()});
 const videoPool=new Map([['intro',video]]);
 let warmupStarted=false;
+let introMediaReady=null;
+const startButton=$('#start-video');
+function hideStartButton(){startButton.hidden=true}
+function offerStart(){if(['intro','mission'].includes(state)){startButton.textContent=state==='intro'?'Iniciar experiencia':'Reproducir video';startButton.hidden=false}}
+async function loadIntro(element){
+ try{
+  const response=await fetch(mediaSource('intro'),{cache:'force-cache',signal:AbortSignal.timeout(12000)});
+  if(!response.ok)throw Error('Intro HTTP '+response.status);
+  const bytes=await response.blob();if(bytes.size<1024)throw Error('Intro incompleta');
+  element.src=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));
+ }catch{element.src=mediaSource('intro')}
+ element.preload='auto';element.dataset.prepared='true';element.load();
+}
+startButton.addEventListener('click',()=>{
+ hideStartButton();
+ if(state==='splash'){intro();return}
+ if(!['intro','mission'].includes(state))return;
+ if(video.readyState===0)video.load();
+ video.muted=muted;
+ video.play().catch(()=>{video.muted=true;video.play().catch(offerStart)});
+});
 function mediaSource(scene){return new URL(mediaSources[scene].file,import.meta.url).href}
 function bindVideo(element,scene){
  element.addEventListener('pause',()=>{if(element===video)cancelHaptic()});
  element.addEventListener('seeking',()=>{if(element===video)cancelHaptic()});
  element.addEventListener('seeked',()=>{if(element===video){lastMediaTime=element.currentTime;if(lastMediaTime>=IMPACT)impactFired=true}});
  element.addEventListener('volumechange',()=>{if(element===video)syncSpeaker()});
- element.addEventListener('playing',()=>{if(element===video&&scene==='intro')warmMissions()});
+ element.addEventListener('playing',()=>{if(element===video){hideStartButton();status.textContent='';if(scene==='intro')warmMissions()}});
  element.onended=()=>{if(element!==video)return;if(state==='intro')showStudio();else if(state==='mission'){visited.add(missions[current].id);menu()}};
  element.onerror=()=>{if(element===video&&element.getAttribute('src'))status.textContent='No se pudo cargar el video. Revisa tu conexión y toca el video para reintentar.'};
  element.addEventListener('pointerdown',()=>{if(element!==video||!['intro','mission'].includes(state))return;if(element.error)element.load();if(element.paused)element.play().catch(()=>{})});
@@ -57,7 +78,7 @@ function activateVideo(scene){
  else video.addEventListener('timeupdate',()=>{if(next===video){checkImpact(video.currentTime);alignTrailer(video.currentTime)}});
 }
 bindVideo(video,'intro');
-function stop({keepMedia=false}={}){waitingForIntroTouch=false;spin?.stop();++playToken;video.pause();cancelHaptic();video.hidden=true;if(trailerHandoff){video.setAttribute('poster',trailerHandoff.poster);trailerHandoff=null;video.style.removeProperty('object-position')}// Keep source and buffered bytes for the next visit.
+function stop({keepMedia=false}={}){hideStartButton();waitingForIntroTouch=false;spin?.stop();++playToken;video.pause();cancelHaptic();video.hidden=true;if(trailerHandoff){video.setAttribute('poster',trailerHandoff.poster);trailerHandoff=null;video.style.removeProperty('object-position')}// Keep source and buffered bytes for the next visit.
 }
 function showStudio(){++navigation;stop();warmMissions();setState('studio');$('#hero').hidden=true;$('#explorer').hidden=false;if(!spin)spin=initSpin($('#explorer'),new URL('./spin/',import.meta.url));else spin.reset();panel.innerHTML='<button class="primary" id="open-menu">EXPLORAR LAS EXPERIENCIAS</button>';$('#open-menu').onclick=menu}
 async function centerCamera(){const camera=spin?.getState();if(camera&&(Math.abs((camera.displayPosition-45+108)%72-36)>.02||camera.zoom>1.01||!camera.cameraAtRest))return await spin.center();return true}
@@ -67,7 +88,7 @@ function syncSpeaker(){const quiet=video.muted;const button=$('#sound-toggle');b
 $('#sound-toggle').onclick=()=>{muted=!video.muted;video.muted=muted;needsAudioGesture=false;syncSpeaker()};
 syncSpeaker();
 async function play(scene, studioBounds){
- const token=++playToken;activateVideo(scene);const playingVideo=video;video.hidden=false;$('#hero').hidden=true;$('#explorer').hidden=true;video.controls=false;video.muted=muted;
+ const token=++playToken;if(scene==='intro'&&introMediaReady){video.hidden=false;await introMediaReady;if(token!==playToken)return}activateVideo(scene);const playingVideo=video;video.hidden=false;$('#hero').hidden=true;$('#explorer').hidden=true;video.controls=false;video.muted=muted;
  if(studioBounds?.width){
   const bounds=video.getBoundingClientRect();
   trailerHandoff={offset:(studioBounds.top+studioBounds.bottom-bounds.top-bounds.bottom)/2,width:bounds.width,poster:video.getAttribute('poster')};
@@ -75,8 +96,13 @@ async function play(scene, studioBounds){
   alignTrailer(0);
  }
  if(video.currentTime>.01)video.currentTime=0;
- try{await playingVideo.play();if(token!==playToken){if(playingVideo!==video)playingVideo.pause();return}needsAudioGesture=false;}
- catch(error){if(token!==playToken)return;if(error.name==='NotAllowedError'){needsAudioGesture=true;video.muted=true;status.textContent='';video.play().catch(()=>{if(token===playToken)status.textContent='Toca el video para continuar.'})}else status.textContent='Toca el video para continuar.'}
+ const watchdog=setTimeout(()=>{if(token===playToken&&playingVideo.currentTime===0)offerStart()},3500);
+ try{
+  try{await playingVideo.play()}catch(error){if(token!==playToken)return;if(error.name!=='NotAllowedError')throw error;needsAudioGesture=true;playingVideo.muted=true;await playingVideo.play()}
+  if(token!==playToken){if(playingVideo!==video)playingVideo.pause();return}
+  needsAudioGesture=false;hideStartButton();
+ }catch{if(token===playToken)offerStart()}
+ finally{clearTimeout(watchdog)}
 }
 
 function intro(){++navigation;const fromSplash=state==='splash';if(fromSplash)introStartedAt=performance.now();stop({keepMedia:fromSplash});setState('intro');current=null;impactFired=false;skipped=false;lastMediaTime=0;panel.innerHTML='<p class="eyebrow">KIA TASMAN</p><h1>Explora lo que te mueve.</h1><p>Descubre cada detalle.</p>';play('intro')}
@@ -86,12 +112,12 @@ let resumeOnVisible=false;
 document.addEventListener('visibilitychange',()=>{if(document.hidden){resumeOnVisible=!video.paused;video.pause();cancelHaptic()}else if(resumeOnVisible&&['intro','mission'].includes(state)){resumeOnVisible=false;video.play().catch(()=>{video.muted=true;video.play().catch(()=>{})})}});
 function splash(){
  ++navigation;stop();setState('splash');splashStartedAt=performance.now();$('#splash').hidden=false;$('#splash').classList.remove('fading');$('#campaign').inert=true;$('#hero').hidden=true;$('#explorer').hidden=true;
- video.preload='auto';video.src=mediaSource('intro');video.dataset.prepared='true';video.load();
+ introMediaReady=loadIntro(video);
  splashFadeTimer=setTimeout(()=>{if(state==='splash')$('#splash').classList.add('fading')},splashDuration-300);
  splashTimer=setTimeout(()=>{if(state==='splash')intro()},splashDuration);
 }
 // Plain-text instruction only on the splash. Any optional touch primes audio.
-$('#splash').addEventListener('pointerdown',()=>{if(state!=='splash')return;muted=false;video.muted=false;needsAudioGesture=false;video.play().then(()=>{if(state==='splash'){video.pause();video.currentTime=0;$('#splash-audio-hint').textContent='Sonido activado'}}).catch(()=>{})});
+$('#splash').addEventListener('pointerdown',()=>{if(state!=='splash')return;muted=false;needsAudioGesture=false;intro()});
 async function loadBookingContact() {
  const response = await fetch(new URL('./contacto.txt', import.meta.url), {cache:'no-cache'});
  if (!response.ok) return;
