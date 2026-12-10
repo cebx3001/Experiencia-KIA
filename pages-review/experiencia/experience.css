@@ -89,12 +89,12 @@ body[data-state=menu] #panel{padding-top:14px;padding-bottom:14px}
 
 
 /* Keep the same button outside the video and the free-spin surface. */
-#campaign{--explore-height:52px;--intro-explore-top:25px}
+#campaign{--explore-height:52px}
 #intro-tap-zone{position:absolute;inset:0;z-index:4;cursor:pointer;touch-action:manipulation}
 #explore-position{display:flex;justify-content:center;align-items:flex-start;flex:none}
-body[data-state=intro] #explore-position{height:calc(var(--intro-explore-top) + var(--explore-height));padding-top:var(--intro-explore-top)}
+
 body[data-state=studio] #explore-position{padding:14px 0 12px}
-body[data-state=intro] #panel{height:auto;min-height:calc(232px - var(--intro-explore-top) - var(--explore-height));padding-top:0;padding-bottom:4px}
+
 body[data-state=studio] #panel{display:none}
 body[data-state=studio] #explorer #detail{bottom:18px;pointer-events:none}
 
@@ -124,3 +124,25 @@ body[data-state=studio] #explorer #detail{bottom:18px;pointer-events:none}
 #campaign #panel .grid .card-name{color:currentColor;font:inherit;letter-spacing:inherit}
 #campaign #panel .grid button.is-visited::after{position:static;width:19px;height:19px;background:currentColor}
 #campaign #panel .grid .is-visited .card-number::after{content:'';display:inline-block;width:5px;height:5px;margin-left:5px;vertical-align:middle;border-radius:50%;background:#415851}
+
+/* Intro: one responsive flow. No sticky layer can cover the headline or copy. */
+body[data-state=intro] #campaign{
+ --intro-gap:clamp(16px,2.85svh,24px);
+ min-height:0;overflow-y:auto;
+}
+body[data-state=intro] #scene{min-height:clamp(168px,33svh,270px)}
+body[data-state=intro] #explore-position{
+ height:calc(var(--action-height) + var(--intro-gap));
+ padding-top:var(--intro-gap);
+}
+body[data-state=intro] #panel{
+ width:var(--action-width);margin-inline:auto;
+ height:auto;min-height:0;
+ padding:var(--intro-gap) 0 clamp(14px,2.5svh,22px);
+}
+body[data-state=intro] #panel .eyebrow{margin:0 0 8px}
+body[data-state=intro] #panel h1{font-size:clamp(30px,4.85svh,40px);line-height:1.03;margin:0 0 9px}
+body[data-state=intro] #panel h1+p{margin:0;line-height:1.5}
+body[data-state=intro] #campaign footer{
+ position:relative;bottom:auto;padding-top:0;
+}

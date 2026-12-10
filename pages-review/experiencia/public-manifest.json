@@ -1,5 +1,5 @@
 {
-  "release": "tasman-kia-buttons-v1",
+  "release": "tasman-intro-layout-v1",
   "clips": {
     "intro": {
       "file": "media/intro.d3eeb5eb5b686606.mp4",
@@ -46,14 +46,14 @@
   },
   "files": {
     "contacto.txt": "e0f0c7906c69e691f95ae707ae288766a21fac9fdfd19ef3b4b90ac555cb0efd",
-    "experience.css": "21b258f919e3667e83d02d8e658918d66c349ce9895b6948e87c4ccd53c481bb",
+    "experience.css": "014cc9c2f0b23f8073ed1fab9e4747b5be1db978a40e98116c1cd722d74a80be",
     "experience.js": "5076a45e9d67681ee0885e81e9e6b8d48f65819a1e9e9b187da7146465e15bc5",
     "explorer.css": "55215f0766c4ff2f9d742fceea24280bbf94e557dbf99afacfdb8b8944c830e1",
     "fonts/KiaSignatureBold-latin.woff2": "d105c55cec2353cebbd0a48771ba6acdcf2ee453eb5955b6252918001a878763",
     "fonts/KiaSignatureLight-latin.woff2": "3634c7c798ddab6fddbd567abf9bf2f69c99d397f131f53dde9e26e28f947a08",
     "fonts/KiaSignatureRegular-latin.woff2": "cbeafbc2f47b366072c41a9cd941c06015ce1e631db03f1b4aaf005ee23fe597",
     "haptics.js": "8bcc4c6935b855a8715d16f17cc0ed6cf78cc747c4f6efa30f769dd9d4313a3b",
-    "index.html": "fde5358b288e8fea9b629646efc4486c7f1679cddc39669124c82103c37e4183",
+    "index.html": "99a9391c866237c43d8a032a834984911a31da542fd0013422b24e9a1fa58411",
     "media/intro.d3eeb5eb5b686606.mp4": "d3eeb5eb5b686606f553871f91df7c5b1892f7c5512ad8d2fa3d6dd20d0dda06",
     "media/kia-logo.svg": "dcc3f0f351b90a32be6732783dd20175f8001695ca01a7790d2f5941dd55b3ea",
     "media/master.webp": "8a972120312859d2864398fd9f0b1386a0581f4407b840be7434d3dc0f483a34",
