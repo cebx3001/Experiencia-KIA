@@ -145,3 +145,12 @@ body[data-state=intro] #campaign footer{
  padding-bottom:calc(var(--intro-edge-space) - var(--intro-booking-note-gap) - var(--intro-booking-note-line));
 }
 body[data-state=intro] #campaign footer .booking-bonus{line-height:var(--intro-booking-note-line)}
+
+/* Quiet, text-only actions; experience cards keep their original styles. */
+#campaign :is(#explore-position #explore-experiences,footer #book-drive){
+ justify-content:center;padding-inline:16px;
+ border-color:#86978e;background:transparent;color:#eef1e9;
+ box-shadow:none;font-weight:400;text-align:center;
+}
+#campaign :is(#explore-position #explore-experiences,footer #book-drive)::after{content:none}
+#campaign :is(#explore-position #explore-experiences,footer #book-drive):is(:hover,:focus-visible){background:transparent;border-color:#eef1e9}
