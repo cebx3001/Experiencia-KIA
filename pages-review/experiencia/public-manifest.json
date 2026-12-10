@@ -1,5 +1,5 @@
 {
-  "release": "tasman-carga-f433be8de6d9",
+  "release": "tasman-carga-4f7359c37d70",
   "clips": {
     "intro": {
       "file": "media/intro.d3eeb5eb5b686606.mp4",
@@ -26,10 +26,10 @@
       "label": "Corrección 4"
     },
     "cargo": {
-      "file": "media/cargo.f433be8de6d95fae.mp4",
-      "sha256": "f433be8de6d95fae4262b345db14ca08c476129b5be99ae47366102a8b147419",
-      "reviewVersion": "revision-f433be8de6d95fae",
-      "label": "Corrección 4"
+      "file": "media/cargo.4f7359c37d709d7f.mp4",
+      "sha256": "4f7359c37d709d7fb090ae03a6fa0de549d98a7aa0372167c11c429369b42a77",
+      "reviewVersion": "revision-4f7359c37d709d7f",
+      "label": "Corrección 5"
     },
     "trailer": {
       "file": "media/trailer.3fee0b93010d1ffb.mp4",
@@ -47,13 +47,13 @@
   "files": {
     "contacto.txt": "e0f0c7906c69e691f95ae707ae288766a21fac9fdfd19ef3b4b90ac555cb0efd",
     "experience.css": "4fd3587c72b8a2cb35ecb94fe103a1acda1a1972732751835d4d46dbc08f4fcc",
-    "experience.js": "3fd3ad064ba96dcc5c5fe3bd62769e6b8919038eb7a5c68b652a09cf92845d4b",
+    "experience.js": "816fb7d63dba1e1fd21be415a98e1e1e38eacc708a48c58c7a1b067c0d947c54",
     "explorer.css": "2e4f62f9080e7043987439387cd6815a80d06c3b4c706801c38330088fe1ff07",
     "fonts/KiaSignatureBold-latin.woff2": "d105c55cec2353cebbd0a48771ba6acdcf2ee453eb5955b6252918001a878763",
     "fonts/KiaSignatureLight-latin.woff2": "3634c7c798ddab6fddbd567abf9bf2f69c99d397f131f53dde9e26e28f947a08",
     "fonts/KiaSignatureRegular-latin.woff2": "cbeafbc2f47b366072c41a9cd941c06015ce1e631db03f1b4aaf005ee23fe597",
     "haptics.js": "8bcc4c6935b855a8715d16f17cc0ed6cf78cc747c4f6efa30f769dd9d4313a3b",
-    "index.html": "49a1e52b554a07259138b4f1b5a9450377ee3f9003f673dddcff56e23995e938",
+    "index.html": "11695d5376f81994542fb68ee45496f82e065934dc7ccc2324dd87247fbd0f2a",
     "media/interior.f93e391253970578.mp4": "f93e391253970578a9aaf1bb4f1dd60e0c667868c92db3d6ea379f39a830e268",
     "media/intro.d3eeb5eb5b686606.mp4": "d3eeb5eb5b686606f553871f91df7c5b1892f7c5512ad8d2fa3d6dd20d0dda06",
     "media/kia-logo.svg": "dcc3f0f351b90a32be6732783dd20175f8001695ca01a7790d2f5941dd55b3ea",
@@ -65,8 +65,8 @@
     "media/vadeo.6a78a968455b14a6.mp4": "6a78a968455b14a6a68e6902e14614e9efc0dd805afe77141adec8758068ca61",
     "media/xtrek.0477550516af9fd9.mp4": "0477550516af9fd9fed1c690daf19b3d0d75c535bde042b3b5a79563a6ed6ce1",
     "media-cues.js": "f4bea421c93e321f7f1607ffb41eae7d2123b9656399bbbc9c0dca5d972e62b0",
-    "media-release.json": "e8b5da2fdfd00d396990f7792ef02d9e9485c520c2ab74d89c69a5c16afd9ad9",
-    "media-sources.js": "1bc6dd64320d2d62175b17dc53f14fda75c184cb1c36a60c07f217cdd9a49f8b",
+    "media-release.json": "70a0954e6f7d8079da5b67266d5552d93d0e857d38e72b1afd57669229c67846",
+    "media-sources.js": "1ad3dec42b01a8e8fd019d37773e56417f11ec45130b390e866c993dd67ab03c",
     "qr.html": "2b7092859b51d98a21407cd29a63465b0395a5b8bf7fa08f91fd6ecf1081582f",
     "qr.js": "682ffda2f933ea30bff1b7060f8d88cdb8bc2c9e4b466f306bf4778cdcd72e7c",
     "spin/scan-frames/00.webp": "f2cd5ec1d858aa002327a98455863e6bae082467256efc500826e381d9335aab",
@@ -146,6 +146,6 @@
     "vendor/web-haptics/chunk-4NSAIXAB.mjs": "69b9504fe8771b44ea0049e83c3affdca39d6a0780af313cba64b6ba5f6ce68b",
     "vendor/web-haptics/index.mjs": "9af21dfec36ebf862b28b71b77b8257b38cba455b1ca2c43a91c71a87b11ddd8",
     "vendor/web-haptics/LICENSE": "4183c11b86099cd2f67eaea0ed682e4276a15c452fb0e5bb1ff66e99f4d146a0",
-    "media/cargo.f433be8de6d95fae.mp4": "f433be8de6d95fae4262b345db14ca08c476129b5be99ae47366102a8b147419"
+    "media/cargo.4f7359c37d709d7f.mp4": "4f7359c37d709d7fb090ae03a6fa0de549d98a7aa0372167c11c429369b42a77"
   }
 }
