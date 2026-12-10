@@ -87,9 +87,6 @@ body[data-state=menu] #panel{padding-top:14px;padding-bottom:14px}
 #start-video{position:absolute;z-index:5;top:50%;left:50%;transform:translate(-50%,-50%);padding:16px 24px;background:#edf1e9;color:#081010;border-radius:28px;font-size:16px;white-space:nowrap}#start-video[hidden]{display:none}
 
 /* Keep the optional intro exit visible without pushing down the campaign panel. */
-#splash #splash-audio-hint{display:block;margin:16px auto 0;min-height:44px}
-#splash #explore-splash,#campaign #explore-intro{min-height:48px;max-width:calc(100% - 32px);padding:12px 20px;border:1px solid #edf1e9;border-radius:999px;background:#edf1e9;color:#101916;font:400 12px/1.2 'Kia Signature',sans-serif;letter-spacing:.04em}
-#splash #explore-splash{margin-top:12px}
+#campaign #explore-intro{min-height:48px;max-width:calc(100% - 32px);padding:12px 20px;border:1px solid #edf1e9;border-radius:999px;background:#edf1e9;color:#101916;font:400 12px/1.2 'Kia Signature',sans-serif;letter-spacing:.04em}
 #campaign #explore-intro{position:absolute;z-index:6;left:50%;bottom:16px;width:max-content;transform:translateX(-50%)}
-#splash #explore-splash:focus-visible{outline:2px solid #97dbe1;outline-offset:4px}
-#campaign #explore-intro:hover,#splash #explore-splash:hover{background:#dceceb;color:#101916}
+#campaign #explore-intro:hover{background:#dceceb;color:#101916}

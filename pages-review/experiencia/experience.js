@@ -1,14 +1,14 @@
 import {mediaSources} from './media-sources.js?v=tasman-web-optimized-v1';
 import {createImpactHaptics} from './haptics.js?v=tasman-final-d47c30d06e68';
 import {mediaCues} from './media-cues.js?v=tasman-final-d47c30d06e68';
-import {initSpin,prefetchSpin} from './spin/spin.js?v=tasman-final-d47c30d06e68';
-const $=s=>document.querySelector(s),panel=$('#panel'),status=$('#status'),visited=new Set(),video=$('#film');let state='entry',current=null,muted=false,needsAudioGesture=false,impactFired=false,skipped=false,lastMediaTime=0,spin=null,frameCallback=null,playToken=0,spinPreloaded=false,navigation=0;const IMPACT=mediaCues.introImpactSeconds,haptics=createImpactHaptics();let waitingForIntroTouch=false,splashTimer=null,splashFadeTimer=null;const splashDuration=3000;let splashStartedAt=null,introStartedAt=null;
+import {initSpin} from './spin/spin.js?v=tasman-final-d47c30d06e68';
+const $=s=>document.querySelector(s),panel=$('#panel'),status=$('#status'),visited=new Set(),video=$('#film');let state='entry',current=null,muted=false,needsAudioGesture=false,impactFired=false,lastMediaTime=0,spin=null,frameCallback=null,playToken=0,navigation=0;const IMPACT=mediaCues.introImpactSeconds,MENU_AFTER_LANDING=IMPACT+.4,haptics=createImpactHaptics();let waitingForIntroTouch=false,splashTimer=null,splashFadeTimer=null;const splashDuration=3000;let splashStartedAt=null,introStartedAt=null;
 const missions=[{id:'xtrek',name:'X-TREK · Modo Roca',value:'X-TREK',unit:'+ Modo Roca',text:'Control y apoyos en terreno rocoso.',chips:'4WD 4L · e-LD · Ground View Monitor'},{id:'vadeo',name:'Vadeo',value:'800',unit:'mm',text:'Capacidad de vadeo según versión y condiciones.',chips:'A 7 km/h · Toma de aire elevada'},{id:'storm',name:'Control de estabilidad',value:'ESC',unit:'Control electrónico de estabilidad',text:'Ayuda a recuperar la trayectoria cuando se detecta pérdida de estabilidad.',chips:'Curva · Control de estabilidad'},{id:'cargo',name:'Carga en la paila',value:'1,2',unit:'toneladas',text:'Carga útil de hasta 1,2 t según versión.',chips:'Rieles ajustables · Gradas laterales'},{id:'trailer',name:'Remolque',value:'3.500',unit:'kg',text:'Con control integrado de freno de remolque.',chips:'Enganche · Conjunto en marcha'},{id:'interior',name:'Interior y tecnología',value:'5',unit:'asistentes ADAS',text:'Cabina original, panel panorámico y dos cargadores inalámbricos.',chips:'LFA 2 · FCA 2 · SCC · SVM 360° · BVM'}];
 const missionLabels={xtrek:'X-TREK',vadeo:'Vadeo',storm:'Estabilidad',cargo:'Carga',trailer:'Remolque',interior:'Interior'};
 function missionIcon(id){const shapes={xtrek:'<path d="m3 19 6-12 4 7 3-10 6 15H3Z"/>',vadeo:'<path d="M3 7q3-4 6 0t6 0t6 0M3 13q3-4 6 0t6 0t6 0M3 19q3-4 6 0t6 0t6 0"/>',storm:'<path d="m6 10 2-5h8l2 5M5 10h14v7H5zM8 17v3m8-3v3M8 13h1m6 0h1M2 5 1 8m21-3-1 3"/>',cargo:'<path d="m12 3 9 5v9l-9 5-9-5V8l9-5ZM3 8l9 5 9-5M12 13v9"/>',trailer:'<path d="M3 6h14v11H3zM17 13h5v4h-3"/><circle cx="6" cy="19" r="2"/><circle cx="14" cy="19" r="2"/>',interior:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="m4 8 6 3m10-3-6 3m-2 3v7"/>'};return `<svg class="mission-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${shapes[id]}</svg>`}
 function setState(next){state=next;document.body.dataset.state=next;status.textContent='';$('#explore-intro').hidden=next!=='intro';if(next!=='splash'){clearTimeout(splashTimer);clearTimeout(splashFadeTimer);$('#splash').hidden=true;$('#campaign').inert=false}}
 function cancelHaptic(){haptics.cancel();$('#scene').classList.remove('intro-impact')}
-function checkImpact(time){if(state!=='intro'||skipped||impactFired||video.paused||video.seeking)return;if(lastMediaTime<IMPACT&&time>=IMPACT){impactFired=true;haptics.impact(time);if(!matchMedia('(prefers-reduced-motion: reduce)').matches){$('#scene').classList.remove('intro-impact');void $('#scene').offsetWidth;$('#scene').classList.add('intro-impact')}}lastMediaTime=time}
+function checkImpact(time){if(state!=='intro'||impactFired||video.paused||video.seeking)return;if(lastMediaTime<IMPACT&&time>=IMPACT){impactFired=true;haptics.impact(time);if(!matchMedia('(prefers-reduced-motion: reduce)').matches){$('#scene').classList.remove('intro-impact');void $('#scene').offsetWidth;$('#scene').classList.add('intro-impact')}}lastMediaTime=time}
 let trailerHandoff=null;
 function alignTrailer(time){
  if(!trailerHandoff)return;
@@ -29,8 +29,8 @@ function onVideoFrame(time){
  if(!inPlayback())return;
  checkImpact(time);alignTrailer(time);
  if(state!=='intro')return;
- if(time>=13.5&&!spinPreloaded){spinPreloaded=true;prefetchSpin(new URL('./spin/',import.meta.url))}
- if(time>=mediaCues.introHandoffSeconds)showStudio();
+ // This timestamp is after the wheels touch down and before the filmed orbit.
+ if(time>=MENU_AFTER_LANDING&&!video.paused&&!video.seeking)finishIntro();
 }
 function watchVideoFrames(){
  if(!video.requestVideoFrameCallback||frameCallback!==null)return;
@@ -96,16 +96,22 @@ video.addEventListener('volumechange',syncSpeaker);
 video.addEventListener('playing',()=>{if(inPlayback()){hideStartButton();status.textContent=''}});
 video.addEventListener('ended',()=>{
  if(!inPlayback()||!video.ended)return;
- if(state==='intro')showStudio();
+ if(state==='intro')finishIntro();
  else{visited.add(activeScene);void menu()}
 });
 video.addEventListener('error',()=>{
  if(!inPlayback()||!video.error)return;
- status.textContent=state==='intro'?'No se pudo cargar la intro. Puedes reintentar o explorar las experiencias.':'No se pudo cargar el video. Revisa tu conexión y toca el video para reintentar.';
+ status.textContent=state==='intro'?'No se pudo cargar la intro. Toca «Reproducir intro» para reintentar.':'No se pudo cargar el video. Revisa tu conexión y toca el video para reintentar.';
  offerStart();
 });
 video.addEventListener('pointerdown',()=>{if(state==='mission'&&(video.paused||video.error))void requestPlayback({retry:true})});
-function showStudio(){++navigation;stop();setState('studio');$('#hero').hidden=true;$('#explorer').hidden=false;if(!spin)spin=initSpin($('#explorer'),new URL('./spin/',import.meta.url));else spin.reset();panel.innerHTML='<button class="primary" id="open-menu">EXPLORAR LAS EXPERIENCIAS</button>';$('#open-menu').onclick=menu}
+let focusMenuOnLanding=false;
+function finishIntro(){
+ if(state!=='intro')return;
+ const focus=focusMenuOnLanding||document.activeElement===$('#explore-intro');
+ void menu();
+ if(focus)$('#menu-title')?.focus({preventScroll:true});
+}
 async function centerCamera(){const camera=spin?.getState();if(camera&&(Math.abs((camera.displayPosition-45+108)%72-36)>.02||camera.zoom>1.01||!camera.cameraAtRest))return await spin.center();return true}
 async function menu(){const ticket=++navigation;if(state==='studio'&&!(await centerCamera()))return;if(ticket!==navigation)return;stop();setState('menu');$('#hero').hidden=true;$('#explorer').hidden=false;if(!spin)spin=initSpin($('#explorer'),new URL('./spin/',import.meta.url));else spin.reset();panel.innerHTML='<h2 id="menu-title" tabindex="-1">¿Qué quieres explorar?</h2><div class="grid">'+missions.map((m,i)=>`<button data-mission="${i}" aria-label="${m.name}${visited.has(m.id)?' · Explorada':''}" class="${visited.has(m.id)?'is-visited':''}">${missionIcon(m.id)}<span class="mission-label"><span class="card-number">0${i+1}</span><span class="card-name">${missionLabels[m.id]}</span></span></button>`).join('')+'</div>';for(const b of panel.querySelectorAll('[data-mission]'))b.onclick=()=>mission(+b.dataset.mission)}
 function syncSpeaker(){const quiet=video.muted;const button=$('#sound-toggle');button.dataset.muted=String(quiet);button.setAttribute('aria-label',quiet?'Activar sonido':'Silenciar sonido');button.setAttribute('aria-pressed',String(!quiet))}
@@ -124,7 +130,7 @@ function play(scene,studioBounds){
  void requestPlayback();
 }
 
-function intro(){++navigation;const fromSplash=state==='splash';if(fromSplash)introStartedAt=performance.now();stop({keepMedia:fromSplash});setState('intro');current=null;impactFired=false;skipped=false;lastMediaTime=0;panel.innerHTML='<p class="eyebrow">KIA TASMAN</p><h1>Explora lo que te mueve.</h1><p>Descubre cada detalle.</p>';play('intro')}
+function intro(){++navigation;const fromSplash=state==='splash';if(fromSplash)introStartedAt=performance.now();stop({keepMedia:fromSplash});setState('intro');current=null;impactFired=false;focusMenuOnLanding=false;lastMediaTime=0;panel.innerHTML='<p class="eyebrow">KIA TASMAN</p><h1>Explora lo que te mueve.</h1><p>Descubre cada detalle.</p>';play('intro')}
 async function mission(i){const ticket=++navigation;if((state==='studio'||state==='menu')&&!(await centerCamera()))return;if(ticket!==navigation)return;const m=missions[i];const studioBounds=m.id==='trailer'?$('#car').getBoundingClientRect():null;stop();current=i;setState('mission');panel.innerHTML=`<p class="eyebrow">${String(i+1).padStart(2,'0')} / 06 · ${m.name}</p><h2 class="value">${m.value} <small>${m.unit}</small></h2><p>${m.text}</p><p class="chips">${m.chips}</p>`;play(m.id,studioBounds)}
 
 document.addEventListener('visibilitychange',()=>{
@@ -140,22 +146,14 @@ function splash(){
  splashFadeTimer=setTimeout(()=>{if(state==='splash')$('#splash').classList.add('fading')},splashDuration-300);
  splashTimer=setTimeout(()=>{if(state==='splash')intro()},splashDuration);
 }
-// A tap skips straight to the menu; dedicated sound and playback controls keep their own actions.
-function exploreNow(event){
- if(state!=='splash'&&state!=='intro')return;
- skipped=true;
- void menu();
- if(event.detail===0)$('#menu-title')?.focus({preventScroll:true});
-}
-$('#explore-splash').addEventListener('click',exploreNow);
-$('#explore-intro').addEventListener('click',exploreNow);
+// Neither tapping the intro nor the CTA can skip the landing.
+$('#explore-intro').addEventListener('click',event=>{
+ if(state!=='intro')return;
+ focusMenuOnLanding=event.detail===0;
+ if(video.paused||video.error)void requestPlayback({retry:true});
+ else status.textContent='Las experiencias se abren al aterrizar.';
+});
 $('#splash-audio-hint').addEventListener('click',()=>{if(state==='splash'){muted=false;needsAudioGesture=false;intro()}});
-for(const [selector,phase] of [['#splash','splash'],['#campaign','intro']]){
- $(selector).addEventListener('click',event=>{
-  if(state!==phase||event.target.closest('button,a,input,select,textarea'))return;
-  exploreNow(event);
- });
-}
 async function loadBookingContact() {
  const response = await fetch(new URL('./contacto.txt', import.meta.url), {cache:'no-cache'});
  if (!response.ok) return;
@@ -171,4 +169,4 @@ async function loadBookingContact() {
 
 loadBookingContact().catch(() => {});
 splash();
-window.__tasmanExperience={enter:intro,skipIntro:()=>{skipped=true;showStudio()},menu,showMission:mission,getState:()=>({state,current,splashDurationMs:splashDuration,splashStartedAt,introStartedAt,impactAt:IMPACT,completed:[...visited],impactFired,videoTime:video.currentTime,muted:video.muted,userMuted:muted,waitingForIntroTouch,haptics:haptics.getState(),audioNeedsGesture:needsAudioGesture,mediaVersions:mediaSources,bufferedVideos:activeScene?[{scene:activeScene,readyState:video.readyState,buffered:video.buffered.length?video.buffered.end(0):0}]:[],spin:spin?.getState()})};
+window.__tasmanExperience={enter:intro,menu:()=>{if(state!=='splash'&&state!=='intro')return menu()},showMission:i=>{if(state!=='splash'&&state!=='intro')return mission(i)},getState:()=>({state,current,splashDurationMs:splashDuration,splashStartedAt,introStartedAt,impactAt:IMPACT,menuAfterLandingAt:MENU_AFTER_LANDING,completed:[...visited],impactFired,videoTime:video.currentTime,muted:video.muted,userMuted:muted,waitingForIntroTouch,haptics:haptics.getState(),audioNeedsGesture:needsAudioGesture,mediaVersions:mediaSources,bufferedVideos:activeScene?[{scene:activeScene,readyState:video.readyState,buffered:video.buffered.length?video.buffered.end(0):0}]:[],spin:spin?.getState()})};
