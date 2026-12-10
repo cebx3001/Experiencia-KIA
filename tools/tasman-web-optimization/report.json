@@ -1,0 +1,32 @@
+{
+  "vadeo": {
+    "before": 114502360,
+    "after": 10212294,
+    "sha256": "7658950e7158763001f098f3087d5f428c04755390694baea024263241e4a7d7",
+    "file": "media/vadeo.7658950e71587630.mp4"
+  },
+  "storm": {
+    "before": 106929222,
+    "after": 10652504,
+    "sha256": "ec3b70c207750b26e8c427c7d051b5c9802169ac2afb2b6e667af16b73df8dc4",
+    "file": "media/storm.ec3b70c207750b26.mp4"
+  },
+  "cargo": {
+    "before": 81101805,
+    "after": 8971541,
+    "sha256": "2e4bb79e19909a404429416be7e87a12d6742a840676d19971d3f4b4c33b2e11",
+    "file": "media/cargo.2e4bb79e19909a40.mp4"
+  },
+  "trailer": {
+    "before": 35191924,
+    "after": 3069264,
+    "sha256": "55ac6c863b5f5fa9932a3ca97e6fede3b41a3392deef276aa773444742802f19",
+    "file": "media/trailer.55ac6c863b5f5fa9.mp4"
+  },
+  "interior": {
+    "before": 61201112,
+    "after": 7879688,
+    "sha256": "4c0cb445d79a716a29043877eefb467cd06aae6d5fbc0fc6860eee197a9cbef9",
+    "file": "media/interior.4c0cb445d79a716a.mp4"
+  }
+}
