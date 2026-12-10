@@ -24,10 +24,10 @@ export const mediaSources = {
     "label": "Corrección 4"
   },
   "cargo": {
-    "file": "media/cargo.4f7359c37d709d7f.mp4",
-    "sha256": "4f7359c37d709d7fb090ae03a6fa0de549d98a7aa0372167c11c429369b42a77",
-    "reviewVersion": "revision-4f7359c37d709d7f",
-    "label": "Corrección 5"
+    "file": "media/cargo.071a83a9dea4674d.mp4",
+    "sha256": "071a83a9dea4674d4448bf89e1d1d6314ffc974a7abe526a52ad35461c2ed699",
+    "reviewVersion": "revision-071a83a9dea4674d",
+    "label": "Corrección 6"
   },
   "trailer": {
     "file": "media/trailer.3fee0b93010d1ffb.mp4",
