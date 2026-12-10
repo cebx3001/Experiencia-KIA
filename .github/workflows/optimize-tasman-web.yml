@@ -1,0 +1,58 @@
+name: Optimize and publish Tasman web media
+on:
+  push:
+    branches: [feat/tasman-experiencia-cines]
+    paths: ['.github/workflows/optimize-tasman-web.yml', 'tools/tasman-web-optimization/**']
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: tasman-review-pages
+  cancel-in-progress: false
+jobs:
+  optimize:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}experiencia/
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch seven active LFS assets only
+        run: |
+          git lfs install --local
+          includes=$(python3 -c 'import json; print(",".join("pages-review/experiencia/"+v["file"] for v in json.load(open("pages-review/experiencia/media-release.json"))["clips"].values()))')
+          git lfs pull --include="$includes" --exclude=""
+      - name: Encode five clips and verify format and identical audio
+        run: |
+          if ! command -v ffmpeg; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
+          python3 tools/tasman-web-optimization/optimize.py tools/tasman-web-optimization
+      - name: Test all seven videos and transitions in mobile Chromium
+        run: |
+          npm install --no-save playwright@1.56.1
+          python3 -m http.server --bind 127.0.0.1 --directory pages-review 8765 > /tmp/tasman-http.log 2>&1 &
+          TASMAN_URL=http://127.0.0.1:8765/experiencia/ node tools/tasman-web-optimization/test.cjs
+      - name: Save optimized copies and manifests without altering masters
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add pages-review/experiencia tools/tasman-web-optimization/report.json
+          git commit -m 'Optimize Tasman web playback and five active media files'
+          git push origin HEAD:refs/heads/feat/tasman-experiencia-cines
+          cp -a pages-review "$RUNNER_TEMP/tasman-pages"
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          folder=Path(os.environ['RUNNER_TEMP'])/'tasman-pages/experiencia'
+          live={folder/v['file'] for v in json.loads((folder/'media-release.json').read_text())['clips'].values()}
+          for path in (folder/'media').glob('*.mp4'):
+              if path not in live: path.unlink()
+          PY
+          cat tools/tasman-web-optimization/report.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/tasman-pages
+      - uses: actions/deploy-pages@v4
+        id: deployment
