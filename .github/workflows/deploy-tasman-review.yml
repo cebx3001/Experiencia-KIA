@@ -19,8 +19,23 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}experiencia/
     steps:
       - uses: actions/checkout@v4
-        with:
-          lfs: true
+      - name: Prepare only the seven active videos for Pages
+        run: |
+          includes=$(python3 -c 'import json; print(",".join("pages-review/experiencia/"+v["file"] for v in json.load(open("pages-review/experiencia/media-release.json"))["clips"].values()))')
+          git lfs pull --include="$includes" --exclude=""
+          python3 - <<'PYTHON'
+          import hashlib, json
+          from pathlib import Path
+          root = Path("pages-review/experiencia")
+          clips = json.loads((root / "media-release.json").read_text())["clips"]
+          active = {root / clip["file"] for clip in clips.values()}
+          for clip in clips.values():
+              with (root / clip["file"]).open("rb") as video:
+                  assert hashlib.file_digest(video, "sha256").hexdigest() == clip["sha256"], clip["file"]
+          for path in (root / "media").glob("*.mp4"):
+              if path not in active:
+                  path.unlink()
+          PYTHON
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
