@@ -128,12 +128,16 @@ body[data-state=studio] #explorer #detail{bottom:18px;pointer-events:none}
 /* Intro: one responsive flow. No sticky layer can cover the headline or copy. */
 body[data-state=intro] #campaign{
  --intro-gap:clamp(16px,2.85svh,24px);
+ /* Match the clear space outside the two CTAs, including the note below booking. */
+ --intro-booking-note-line:15.6px;
+ --intro-booking-note-gap:6px;
+ --intro-edge-space:calc(clamp(30px,4.05svh,36px) + env(safe-area-inset-bottom,0px));
  min-height:0;overflow-y:auto;
 }
-body[data-state=intro] #scene{min-height:clamp(168px,33svh,270px)}
+body[data-state=intro] #scene{min-height:clamp(156px,29svh,255px)}
 body[data-state=intro] #explore-position{
- height:calc(var(--action-height) + var(--intro-gap));
- padding-top:var(--intro-gap);
+ height:calc(var(--action-height) + var(--intro-edge-space));
+ padding-top:var(--intro-edge-space);
 }
 body[data-state=intro] #panel{
  width:var(--action-width);margin-inline:auto;
@@ -145,4 +149,7 @@ body[data-state=intro] #panel h1{font-size:clamp(30px,4.85svh,40px);line-height:
 body[data-state=intro] #panel h1+p{margin:0;line-height:1.5}
 body[data-state=intro] #campaign footer{
  position:relative;bottom:auto;padding-top:0;
+ gap:var(--intro-booking-note-gap);
+ padding-bottom:calc(var(--intro-edge-space) - var(--intro-booking-note-gap) - var(--intro-booking-note-line));
 }
+body[data-state=intro] #campaign footer .booking-bonus{line-height:var(--intro-booking-note-line)}
