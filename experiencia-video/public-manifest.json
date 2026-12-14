@@ -3,7 +3,7 @@
   "files": {
     "contacto.txt": "9601b7965d40a08de2e123bf6e733b8581278c4952d97e8255048a35bee88926",
     "design-review.json": "4dcd16239610a819f1eaccfeba0fc9931da668462495213fd27e4c58f9d19c1f",
-    "experience.css": "c052711656e9a868a0e2dc181a0b37064bea4c8dfde6a72546eb472be221167e",
+    "experience.css": "b3dc99fe5278b127b16b223a8197bf9c2d2ec222eafadcd54190606be8ae3b45",
     "experience.js": "8eebde14372fe9357e32d4fcf1c1c502fb512fba4e8d72cbb141fc9c3ff130b3",
     "explorer.css": "cbf0aa44d8c87e1ebb881a34d843c7b7e494ee40ff6f7b46bbe85a7ff3a6f6f3",
     "fonts/KiaSignatureBold-latin.woff2": "d105c55cec2353cebbd0a48771ba6acdcf2ee453eb5955b6252918001a878763",
@@ -19,7 +19,7 @@
     "fonts/latin-subsets.json": "0936f5669b524f0bba8d538f1df64275d0add7bce86077d5b9c0682bbd653710",
     "fonts/official-sources.json": "27ab848e57c53db4da609dcaa88638bc0644356cf0b1c5c0c807f2c32063547e",
     "haptics.js": "dd0d68421c964336cbb1b9e37da2a88982333f7e4b4b33d94664a0eeb7f856d0",
-    "index.html": "74de95084158840a665ec6162b20e2bcef5414aae12ee8476d12bd94978e3cec",
+    "index.html": "5c27f1f6a2ace7fd6b080117b4bc88b432886af32d0230d9c002ab4d7fa25b36",
     "media/cargo.mp4": "08722078eb1569d5c5dfcdfb3c7acf05a5bce826e9ccce0d858eefd5e3bcdba6",
     "media/client-watermark.svg": "f87cccb2afb18dcc67a2cb834d75abeaba762b133ac6887944e8940a8e6b28fd",
     "media/interior.mp4": "0073639989cb28ea4544509e81622c4dac3c8e95326b9d96ba604ec4d82d18a5",
