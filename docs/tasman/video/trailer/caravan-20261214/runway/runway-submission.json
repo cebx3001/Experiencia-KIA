@@ -1,0 +1,32 @@
+{
+  "reference_commit": "192f4c72840099eb91f0edbcd57dcc38da8a1901",
+  "model": "aleph2",
+  "seed": 2026111506,
+  "promptText": "Edit this continuous 10-second automotive shot. Replace the small trailer with the enclosed expedition caravan in the guides. Keep the Cityscape Green Kia Tasman rigid and identical throughout: same body, bed, logos, lamps, wheels and proportions. Keep the original camera path, scenery, light and mint-green holograms. 0–2.7s: start on the exact black-studio master, pull back toward side profile as the green highway forms. 2.7–6s: a single drawbar attaches behind the truck, screen left. Green mesh builds one cream caravan, then resolves into solid panels. Two tandem axles sit slightly aft of the cabin center, both tires on the road. A mounted front spare stays off the ground. 6–7.7s: the connected pair rolls right in the same wide profile. 7.7–10s: dissolve road and caravan in green, push back into the exact opening studio pose, scale and lighting. Keep one uninterrupted take with the same framing, timing and rightward movement.",
+  "video": {
+    "file": "source-green-10s.mp4",
+    "sha256": "770363f2edb0878ab58a3ab386c5e3dcf9b14709d75b04c87fc59d9fa6ccd07f"
+  },
+  "keyframes": [
+    {
+      "file": "01-maestro-estudio.jpg",
+      "seconds": 0,
+      "sha256": "b59c8eadf8ee4f5c7706a09b170f74cbb9d32739182e1e659e12160939df9bd7"
+    },
+    {
+      "file": "assembly-guide.jpg",
+      "seconds": 4.625,
+      "sha256": "04fa2a0e659b5a5ffa133d32999d510671f55434bc6371709cecbca699eb6243"
+    },
+    {
+      "file": "caravan-guide.jpg",
+      "seconds": 6.5,
+      "sha256": "0113f0068fa47e02ebf1a2b3c41873b13bff41a2d2ca97b34c0c74877238a25d"
+    },
+    {
+      "file": "01-maestro-estudio.jpg",
+      "seconds": 9.958333333333334,
+      "sha256": "b59c8eadf8ee4f5c7706a09b170f74cbb9d32739182e1e659e12160939df9bd7"
+    }
+  ]
+}
