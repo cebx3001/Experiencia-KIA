@@ -197,7 +197,7 @@ def conform(config, source):
     filters = (
         f"setpts=(PTS-STARTPTS)/{playback},"
         "minterpolate=fps=24:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,"
-        "tpad=stop_mode=clone:stop_duration=0.25"
+        "tpad=stop_mode=clone:stop_duration=0.5,trim=end_frame=480,setpts=N/(24*TB)"
     )
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(source), "-i", str(audio_master),
                     "-map", "0:v:0", "-map", "1:a:0", "-vf", filters, "-t", "20",
