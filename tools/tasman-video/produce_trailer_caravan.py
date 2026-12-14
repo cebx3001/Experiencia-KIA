@@ -118,8 +118,8 @@ def obtain(config, body):
             raise RuntimeError("Invalid saved job identifier")
         job = json.loads(core.request(core.API + "/videos/" + job["id"], authenticated=True))
     else:
-        if intent.exists() or os.environ.get("GITHUB_RUN_ATTEMPT") != "1":
-            raise RuntimeError("An existing intent or repeated run needs reconciliation before sending")
+        if intent.exists():
+            raise RuntimeError("The existing submission intent requires reconciliation before sending")
         report = preflight(config, body)
         if os.environ.get("GITHUB_REF") != BRANCH:
             raise RuntimeError("Wrong branch for the authorized paid request")
