@@ -1,7 +1,7 @@
 """One authorized horizontal Trailer regeneration and the existing 20s editorial conform."""
 
 import argparse
-import base64
+import importlib.util
 from decimal import Decimal, ROUND_CEILING
 import hashlib
 import json
@@ -20,15 +20,27 @@ BRANCH = "refs/heads/codex/tasman-remolque-casa-rodante"
 core.OUT = FOLDER
 
 
+def load_pipeline(name, path):
+    spec = importlib.util.spec_from_file_location(name, ROOT / path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+historical = load_pipeline("historical_production", "tools/tasman-vadeo/produce.py")
+editorial = load_pipeline("historical_export", "tools/tasman-preview/export_mobile.py")
+GREEN_MASTER = ROOT / "pages-review/experiencia/spin/scan-frames/45.webp"
+
+
 def load(filename):
     return json.loads((FOLDER / filename).read_text())
 
 
 def checked_body(config):
     manifest = load("reference-manifest.json")
-    historical = FOLDER.parent
+    archive = FOLDER.parent
     for item in manifest["historical_assets"]:
-        path = (historical / item["file"]).resolve()
+        path = (archive / item["file"]).resolve()
         if not path.is_relative_to(ROOT) or core.digest(path) != item["sha256"]:
             raise RuntimeError(f"A historical reference changed: {item['file']}")
     if config["max_accepted_jobs"] != 1 or config["duration"] != 10:
@@ -40,19 +52,15 @@ def checked_body(config):
             raise RuntimeError("Historical Trailer conditioning uses local JPEG references")
         if core.digest(path) != item["sha256"]:
             raise RuntimeError(f"Conditioning reference changed: {item['file']}")
-        data_url = "data:image/jpeg;base64," + base64.b64encode(path.read_bytes()).decode("ascii")
-        references.append({"type": "image_url", "image_url": {"url": data_url}})
+        references.append(path)
     if len(references) != 9:
         raise RuntimeError("Expected the historical layout of nine visual inputs")
-    fields = ("model", "duration", "resolution", "aspect_ratio", "seed", "generate_audio")
-    return dict(
-        {key: config[key] for key in fields},
-        input_references=references,
-        prompt=(FOLDER / "prompt.txt").read_text(),
+    return historical.historical_reference_payload(
+        dict(config, model_id=config["model"]), references, (FOLDER / "prompt.txt").read_text()
     )
 
 
-def preflight(config, body):
+def preflight(config, body, key, secret_name):
     catalog = json.loads(core.request(core.API + "/videos/models", authenticated=True))["data"]
     model = next(m for m in catalog if m["id"] == config["model"])
     for field in ("duration", "resolution", "aspect_ratio"):
@@ -60,7 +68,6 @@ def preflight(config, body):
             raise RuntimeError(f"The live catalog does not support {field}={body[field]}")
     if not model.get("seed") or not model.get("generate_audio"):
         raise RuntimeError("The historical seed or audio setting is no longer supported")
-    key = json.loads(core.request(core.API + "/key", authenticated=True))["data"]
     sku = "video_tokens" if body["generate_audio"] else "video_tokens_without_audio"
     rate = Decimal(str(model["pricing_skus"][sku]))
     if rate <= 0:
@@ -80,14 +87,50 @@ def preflight(config, body):
         "usd_per_video_token": float(rate), "estimated_usd": float(estimate),
         "reserved_usd": float(reserve), "authorized_budget_usd": float(ceiling),
         "key_limit_remaining_usd": float(remaining) if remaining is not None else None,
-        "reference_images": len(body["input_references"]),
+        "reference_images": len(body["input_references"]), "credential_name": secret_name,
     }
     core.write("budget-preflight.json", report)
     print(json.dumps(report), flush=True)
-    if reserve > ceiling or remaining is not None and Decimal(str(remaining)) < reserve:
-        raise RuntimeError("The estimated reservation exceeds the authorized or key budget")
+    if reserve > ceiling:
+        raise RuntimeError("The estimated reservation exceeds the authorized budget")
+    if remaining is not None and Decimal(str(remaining)) < reserve:
+        raise InsufficientKeyBudget("The authorized render does not fit this key's remaining limit")
     return report
 
+
+class InsufficientKeyBudget(RuntimeError):
+    pass
+
+
+def select_credential(config, body, resume_name=None):
+    # Examine only the two secret names used by this project's Actions.
+    # GitHub still supplies the values through its secret context.
+    names = ("OPENROUTER_API_KEY", "OPEN_ROUTER_ACCESS")
+    options = [(name, os.environ.get(name)) for name in names]
+    issues = []
+    for name, token in options:
+        if resume_name and name != resume_name:
+            continue
+        if not token:
+            issues.append(f"{name} unavailable")
+            continue
+        os.environ["OPENROUTER_API_KEY"] = token
+        try:
+            key = json.loads(core.request(core.API + "/key", authenticated=True))["data"]
+        except core.RequestRejected as error:
+            if error.status_code not in (401, 402, 403):
+                raise
+            issues.append(f"{name} authentication HTTP {error.status_code}")
+            continue
+        if resume_name:
+            return name, None
+        try:
+            report = preflight(config, body, key, name)
+        except InsufficientKeyBudget:
+            issues.append(f"{name} insufficient remaining credit")
+            continue
+        return name, report
+    raise RuntimeError("OpenRouter preflight did not submit a job: " + "; ".join(issues))
 
 def checkpoint(message, *names):
     if os.environ.get("GITHUB_ACTIONS") != "true" or os.environ.get("GITHUB_REF") != BRANCH:
@@ -113,6 +156,7 @@ def obtain(config, body):
         saved = load("job.json")
         if saved["request_sha256"] != body_hash:
             raise RuntimeError("The accepted job already has a different request fingerprint")
+        credential_name, _ = select_credential(config, body, resume_name=saved.get("credential_name", "OPENROUTER_API_KEY"))
         job = saved["job"]
         if not re.fullmatch(r"[A-Za-z0-9_-]+", job["id"]):
             raise RuntimeError("Invalid saved job identifier")
@@ -120,12 +164,13 @@ def obtain(config, body):
     else:
         if intent.exists():
             raise RuntimeError("The existing submission intent requires reconciliation before sending")
-        report = preflight(config, body)
+        credential_name, report = select_credential(config, body)
         if os.environ.get("GITHUB_REF") != BRANCH:
             raise RuntimeError("Wrong branch for the authorized paid request")
         core.write("submission-intent.json", {
             "request_sha256": body_hash, "run_id": os.environ["GITHUB_RUN_ID"],
             "status": "sending_exactly_once", "reserved_usd": report["reserved_usd"],
+            "credential_name": credential_name,
         })
         checkpoint("Reserve one OpenRouter Trailer generation [skip ci]", "budget-preflight.json", "submission-intent.json")
         try:
@@ -140,7 +185,7 @@ def obtain(config, body):
             raise
         if not re.fullmatch(r"[A-Za-z0-9_-]+", job.get("id", "")):
             raise RuntimeError("Job submission returned no verifiable ID; the intent was retained")
-        core.write("job.json", {"request_sha256": body_hash, "job": core.safe_job(job)})
+        core.write("job.json", {"request_sha256": body_hash, "job": core.safe_job(job), "credential_name": credential_name})
         checkpoint("Record the accepted OpenRouter Trailer job [skip ci]", "job.json")
     status_url = core.API + "/videos/" + job["id"]
     until = time.monotonic() + 26 * 60
@@ -150,7 +195,7 @@ def obtain(config, body):
         if status != last_status:
             print(f"OpenRouter Trailer job {job['id']}: {status}", flush=True)
             last_status = status
-        core.write("job.json", {"request_sha256": body_hash, "job": core.safe_job(job)})
+        core.write("job.json", {"request_sha256": body_hash, "job": core.safe_job(job), "credential_name": credential_name})
         if status in ("completed", "failed", "cancelled", "expired"):
             checkpoint("Record final OpenRouter Trailer status [skip ci]", "job.json")
             if status != "completed":
@@ -192,17 +237,27 @@ def conform(config, source):
         audio_master.write_bytes(core.request(track_url))
     if core.digest(audio_master) != reference["sha256"]:
         raise RuntimeError("The old published audio source changed")
+    viewer_manifest = json.loads((GREEN_MASTER.parent.parent / "scan-frames.json").read_text())
+    if viewer_manifest["initial_angle_index"] != 45 or core.digest(GREEN_MASTER) != viewer_manifest["frames"][45]["sha256"]:
+        raise RuntimeError("The published green studio anchor at view 45 does not match its manifest")
+    with_master = FOLDER / "trailer-caravan-mastered-10s.mp4"
+    historical.render_historical_master_ends(config, source, with_master, GREEN_MASTER)
     playback = config["duration"] / config["delivery_duration_seconds"]
     output = FOLDER / "Tasman-Remolque-Casa-Rodante-20s-16x9.mp4"
-    filters = (
-        f"setpts=(PTS-STARTPTS)/{playback},"
-        "minterpolate=fps=24:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,"
-        "tpad=stop_mode=clone:stop_duration=0.5,trim=end_frame=480,setpts=N/(24*TB)"
-    )
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(source), "-i", str(audio_master),
+    filters = ",".join(editorial.editorial_picture_filters(playback, tail=0.5) + [
+        "trim=end_frame=480", "setpts=N/(24*TB)"
+    ])
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(with_master), "-i", str(audio_master),
                     "-map", "0:v:0", "-map", "1:a:0", "-vf", filters, "-t", "20",
                     "-c:v", "libx264", "-preset", "fast", "-crf", "18",
                     "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", str(output)], check=True)
+    integration = FOLDER / "trailer-caravan-20s-mobile.mp4"
+    portrait_filters = ",".join(editorial.portrait_picture_filters(video))
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(output), "-map", "0:v:0", "-map", "0:a:0",
+                    "-vf", portrait_filters, "-c:v", "libx264", "-preset", "fast", "-crf", "18",
+                    "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", str(integration)], check=True)
+    if audio_digest(integration) != audio_digest(audio_master):
+        raise RuntimeError("The mobile export must retain the published AAC track")
     final = stream_info(output)
     video = next(s for s in final["streams"] if s["codec_type"] == "video")
     if [video["width"], video["height"]] != config["delivery_size"] or video["nb_frames"] != "480":
@@ -215,6 +270,8 @@ def conform(config, source):
         "fps": 24, "frame_count": 480, "audio_unchanged": True, "audio_sha256": audio_digest(output),
         "native_sha256": core.digest(source), "delivery_sha256": core.digest(output),
         "editorial_filter": filters, "visual_review": "pending",
+        "viewer_angle": 45, "studio_master_sha256": core.digest(GREEN_MASTER),
+        "mobile_sha256": core.digest(integration),
     })
 
 
@@ -229,8 +286,6 @@ def main():
         print(f"Valid historical set: {len(body['input_references'])} references, {body['duration']}s, {body['resolution']}")
         return
     if args.mode == "run":
-        if not os.environ.get("OPENROUTER_API_KEY"):
-            raise RuntimeError("GitHub Actions did not receive OPENROUTER_API_KEY")
         source = obtain(config, body)
     else:
         if not args.source:

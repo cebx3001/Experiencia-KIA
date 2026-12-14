@@ -14,6 +14,22 @@ TITLES={'intro':'Introducción','xtrek':'X-TREK','vadeo':'Vadeo','storm':'Storm'
 def digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def editorial_picture_filters(rate, tail=0.25):
+    if abs(rate - 1) <= .001:
+        return []
+    return [
+        f'setpts=(PTS-STARTPTS)/{rate}',
+        'minterpolate=fps=24:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1',
+        f'tpad=stop_mode=clone:stop_duration={tail}',
+    ]
+
+
+def portrait_picture_filters(stream):
+    if stream['height'] > stream['width']:
+        return ['scale=720:1280']
+    return ['scale=720:406', 'pad=720:1280:0:437:black']
+
+
 def package(scene):
     if scene not in TITLES:raise ValueError('Unknown scene')
     folder=VIDEO/scene;out=folder/'mobile';out.mkdir(exist_ok=True)
@@ -28,11 +44,7 @@ def package(scene):
     stream=next(s for s in probe['streams'] if s['codec_type']=='video')
     local_effects=folder/'effects.wav' if scene=='intro' and source.name!='intro-final-r6.mp4' else None
     audio=any(s['codec_type']=='audio' for s in probe['streams']) or bool(local_effects and local_effects.exists())
-    vf=[]
-    if abs(rate-1)>.001:
-        vf+=[f'setpts=(PTS-STARTPTS)/{rate}', 'minterpolate=fps=24:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1','tpad=stop_mode=clone:stop_duration=0.25']
-    if stream['height']>stream['width']:vf+=['scale=720:1280']
-    else:vf+=['scale=720:406','pad=720:1280:0:437:black']
+    vf=editorial_picture_filters(rate) + portrait_picture_filters(stream)
     inputs=['-i',str(source)]+(['-i',str(local_effects)] if local_effects and local_effects.exists() else [])
     audio_map='1:a:0' if local_effects and local_effects.exists() else '0:a?'
     if len(vf)>3 and 'minterpolate' in vf[1]:

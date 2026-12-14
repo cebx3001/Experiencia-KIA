@@ -104,10 +104,14 @@ def payload(config):
     factory = VIDEO / 'intro/references'
     refs = [MASTER, *(factory / f'Tan-Beige_TAM_{a:02}.png' for a in (36, 45, 54)),
             *(OUT / 'references' / f'{n}.jpg' for n in config.get('references', ('wireframe', 'entry', 'crossing', 'exit')))]
-    body = {k: config[k] for k in ('duration', 'resolution', 'aspect_ratio', 'seed', 'generate_audio')}
+    return historical_reference_payload(config, refs, (OUT / 'prompt.txt').read_text())
+
+
+def historical_reference_payload(config, refs, prompt):
+    body = {key: config[key] for key in ('duration', 'resolution', 'aspect_ratio', 'seed', 'generate_audio')}
     body['model'] = config['model_id']
-    body['input_references'] = [image_ref(p) for p in refs]
-    body['prompt'] = (OUT / 'prompt.txt').read_text()
+    body['input_references'] = [image_ref(path) for path in refs]
+    body['prompt'] = prompt
     return body
 
 
@@ -159,17 +163,7 @@ def process(config, source):
                    'visual_and_audio_review': 'REQUIRED: identity throughout, screenplay-specific action, synchronized effects; not an automatic creative approval'})
         core.write('status.json', {'state': 'EN VALIDACIÓN; NO APROBADA AUTOMÁTICAMENTE', 'video': output.name, 'next_video_authorized': False})
         return
-    close = config['duration'] - 0.5
-    graph = (
-        '[1:v]scale=1280:720,format=rgba,split=2[s][e];'
-        '[s]trim=duration=0.5,setpts=PTS-STARTPTS,fade=t=out:st=0.08:d=0.34:alpha=1[start];'
-        f'[e]trim=duration=0.5,setpts=PTS-STARTPTS,fade=t=in:st=0:d=0.34:alpha=1,setpts=PTS+{close}/TB[end];'
-        '[0:v][start]overlay=eof_action=pass[first];[first][end]overlay=eof_action=pass[v]'
-    )
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(source), '-loop', '1', '-framerate', '24',
-                    '-i', str(MASTER), '-filter_complex', graph, '-map', '[v]', '-map', '0:a?',
-                    '-t', str(config['duration']), '-c:v', 'libx264', '-preset', 'fast', '-crf', '18',
-                    '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', str(output)], check=True)
+    render_historical_master_ends(config, source, output, MASTER)
     info = json.loads(subprocess.check_output(['ffprobe', '-v', 'error', '-show_streams', '-show_format',
                                                '-of', 'json', str(output)]))
     video = next(s for s in info['streams'] if s['codec_type'] == 'video')
@@ -181,6 +175,20 @@ def process(config, source):
                                   'height': video['height'], 'audio': any(s['codec_type'] == 'audio' for s in info['streams']),
                                   'sha256': core.digest(output), 'master_sha256': core.digest(MASTER)})
     core.write('status.json', {'state': 'EN VALIDACIÓN', 'video': output.name, 'next_video_authorized': False})
+
+
+def render_historical_master_ends(config, source, output, master):
+    close = config['duration'] - 0.5
+    graph = (
+        '[1:v]scale=1280:720,format=rgba,split=2[s][e];'
+        '[s]trim=duration=0.5,setpts=PTS-STARTPTS,fade=t=out:st=0.08:d=0.34:alpha=1[start];'
+        f'[e]trim=duration=0.5,setpts=PTS-STARTPTS,fade=t=in:st=0:d=0.34:alpha=1,setpts=PTS+{close}/TB[end];'
+        '[0:v][start]overlay=eof_action=pass[first];[first][end]overlay=eof_action=pass[v]'
+    )
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(source), '-loop', '1', '-framerate', '24',
+                    '-i', str(master), '-filter_complex', graph, '-map', '[v]', '-map', '0:a?',
+                    '-t', str(config['duration']), '-c:v', 'libx264', '-preset', 'fast', '-crf', '18',
+                    '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', str(output)], check=True)
 
 
 def run():
