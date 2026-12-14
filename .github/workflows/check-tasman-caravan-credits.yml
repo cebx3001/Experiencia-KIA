@@ -1,0 +1,41 @@
+name: Check Trailer account credits without generating
+on:
+  push:
+    branches: [codex/tasman-remolque-casa-rodante]
+    paths: ['.github/workflows/check-tasman-caravan-credits.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - name: Verify only the balance categories needed for the Trailer
+        env:
+          OPENROUTER_TRAILER_TOKEN: ${{ secrets.OPENROUTER_ }}
+        run: |
+          python - <<'PYTHON'
+          import json
+          import os
+          import urllib.error
+          import urllib.request
+
+          token = os.environ.get('OPENROUTER_TRAILER_TOKEN')
+          if not token:
+              raise SystemExit('The Actions secret was not supplied.')
+          api = 'https://openrouter.ai/api/v1/'
+          def fetch(route):
+              request = urllib.request.Request(api + route, headers={'Authorization': 'Bearer ' + token}, method='GET')
+              with urllib.request.urlopen(request, timeout=20) as response:
+                  return json.load(response)['data']
+          key = fetch('key')
+          print('Key authenticated; spending limit covers the 2.50 USD estimate:',
+                key.get('limit_remaining') is None or float(key['limit_remaining']) >= 2.50)
+          try:
+              info = fetch('credits')
+              remaining = float(info['total_credits']) - float(info['total_usage'])
+              print('Account balance covers the 2.50 USD estimate:', remaining >= 2.50)
+              print('Account balance covers the 7.00 USD authorized ceiling:', remaining >= 7.00)
+          except urllib.error.HTTPError as error:
+              print('Account balance is unavailable to this credential, HTTP', error.code)
+          PYTHON
