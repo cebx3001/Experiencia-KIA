@@ -1,0 +1,206 @@
+{
+  "published_source": {
+    "url": "https://cebx3001.github.io/Experiencia-KIA/experiencia/media/trailer.55ac6c863b5f5fa9.mp4",
+    "sha256": "55ac6c863b5f5fa9932a3ca97e6fede3b41a3392deef276aa773444742802f19"
+  },
+  "historical_assets": [
+    {
+      "file": "prompt.txt",
+      "sha256": "105683fb24fdebb713fd297f37d3e76a1a6788bdc02b20542047a6118d4d2d4f"
+    },
+    {
+      "file": "production.json",
+      "sha256": "09d2b70f5796dfe88a386e479d6017ecc5e777aec468f4cf2da3a152d944df3e"
+    },
+    {
+      "file": "job.json",
+      "sha256": "9efa657125231f87fad3dae8863ad1e2317aac7b3bc9cffc24a331827058d780"
+    },
+    {
+      "file": "validation.json",
+      "sha256": "07d08977d25de0264997a6eb3e0fcb7c3b00b467bbaf668ffc29f780379060be"
+    },
+    {
+      "file": "references/README.md",
+      "sha256": "cdd5db676deb127d2fa9b95e5886f4e1c0dd1ae773ad81234b04358d27da8f4e"
+    },
+    {
+      "file": "references/storyboard.png",
+      "sha256": "08886ff263778bb55982fbfa56e304af49455e7fe9b6ee7fcb96c08021e533f5"
+    },
+    {
+      "file": "references/floor.jpg",
+      "sha256": "17d8c61d7b764049423269bb430698e4d48513f72f149a24be6cfe91c1702519"
+    },
+    {
+      "file": "references/road.jpg",
+      "sha256": "c6f23d144b80813e91bd80edf76e69b28f2290da12652bb016241bf3469adda5"
+    },
+    {
+      "file": "references/hitch.jpg",
+      "sha256": "084fa1be6d9e49c6a1a72203f98fa4fb5f88a084454d6ae6fff1fa430e0df2f7"
+    },
+    {
+      "file": "references/loaded.jpg",
+      "sha256": "ae3755e56ac2332e5c78a59ebc5342b11f9ec4e0aef0a0618a79cf24d0bcec29"
+    },
+    {
+      "file": "references/side-profile.jpg",
+      "sha256": "b7736c59427c89f197f388e772fdfb1493b11e8784157316b7fdf5d708a3606b"
+    },
+    {
+      "file": "trailer-source.mp4",
+      "sha256": "7dde43e5cf2dadf1fbd1930706924bcfe099d30e1287979884f3b626e6e79f2e"
+    },
+    {
+      "file": "trailer-roof-clean.mp4",
+      "sha256": "d39e59f06a7e1c7c11f992589a6d71ba5584f5c7289868a16ddf92ff7902e713"
+    },
+    {
+      "file": "mobile/master.png",
+      "sha256": "87def8c90c3196e87d695e6dc4956921bf3f69a77bbcc49d67794fbc7781e4a2"
+    },
+    {
+      "file": "../intro/references/Tan-Beige_TAM_36.png",
+      "sha256": "9e06129a9e6deff6c530fb4b6b2834c4b1bac9f7c8cd590d968c8b6bff201650"
+    },
+    {
+      "file": "../intro/references/Tan-Beige_TAM_45.png",
+      "sha256": "36c8abc8e91f2df51e53754fbeb292c473a4a02d5be1e3a638b7a72b9cbb9006"
+    },
+    {
+      "file": "../intro/references/Tan-Beige_TAM_54.png",
+      "sha256": "f31aa6b8cc888331dba7aeef01ec4e6000855fcb5e8e5a65134274aa57ac08cf"
+    },
+    {
+      "file": "../intro/master.png",
+      "sha256": "3417854db8f1997061efbf7979feb294b5318158802bc47040a437456946ac79"
+    }
+  ],
+  "conditioning_assets": [
+    {
+      "file": "references/01-maestro-estudio.jpg",
+      "type": "image_url",
+      "role": "pose de entrada y cierre, iluminación de estudio",
+      "source": "pages-review/experiencia/spin/scan-frames/45.webp",
+      "sha256": "b59c8eadf8ee4f5c7706a09b170f74cbb9d32739182e1e659e12160939df9bd7"
+    },
+    {
+      "file": "references/02-kia-green-36.jpg",
+      "type": "image_url",
+      "role": "geometría oficial Cityscape Green, ángulo 36",
+      "source": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_36.png",
+      "sha256": "3c94cdfc921ed4f15c12a4489ee029365f69a7adcd7328d9ee56b1cbb3ee1180",
+      "original_sha256": "a33f161f1e1c0a788caf7f5b1f15f15dc7b19835ceb58c815d6dec2128ae587d"
+    },
+    {
+      "file": "references/03-kia-green-45.jpg",
+      "type": "image_url",
+      "role": "geometría oficial Cityscape Green, ángulo 45",
+      "source": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_45.png",
+      "sha256": "8ec31ffc78368da0673062dbfaab85052010c3ec41179f05058f400597c696b2",
+      "original_sha256": "9b996d4f145d67fc11aca71fe828a728b3c1bafde5d32ba7213a974858388736"
+    },
+    {
+      "file": "references/04-kia-green-54.jpg",
+      "type": "image_url",
+      "role": "geometría oficial Cityscape Green, ángulo 54",
+      "source": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_54.png",
+      "sha256": "8d50449b31e5b06f575d7788cfbdcb3b954daa2588b736e4e27abfd5c0259e47",
+      "original_sha256": "92f1309c0b6efbfd0114b2a44e3487701e67577f907cf8eeb2b6d925ca774315"
+    },
+    {
+      "file": "references/05-floor.jpg",
+      "type": "image_url",
+      "role": "piso del estudio y primeras líneas verdes",
+      "source": "Remolque vigente, fotograma 44",
+      "sha256": "e03dd822aa5a614a50a89f72ab68d643bc3a775f4b13c4e8ecd12fa5a6e9227b"
+    },
+    {
+      "file": "references/06-road.jpg",
+      "type": "image_url",
+      "role": "carretera y alejamiento hacia perfil",
+      "source": "Remolque vigente, fotograma 152",
+      "sha256": "21bbbf967f20255e2d437d90ead2f8f286e016d5910f6bd00b8944e11c89964a"
+    },
+    {
+      "file": "references/07-hitch.jpg",
+      "type": "image_url",
+      "role": "wireframe verde del enganche y la casa rodante, ángulos traseros originales",
+      "source": "Remolque vigente, fotograma 222, con referencia oficial de Kia 27 y 18",
+      "sha256": "679a54f7e273540652f86b6f0c0d1789ca1dd4b2fbaeaf8f772bfca9e5c5158b",
+      "official_views": [
+        "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_27.png",
+        "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_18.png"
+      ]
+    },
+    {
+      "file": "references/08-loaded.jpg",
+      "type": "image_url",
+      "role": "materialización de la caja de expedición y diseño del conjunto",
+      "source": "Remolque vigente, fotograma 289, silueta de la casa rodante de la referencia del encargo",
+      "sha256": "09988ccd8fa424b58dafb493e698a488db4df592746bd4b0156bf4e0fc34f563"
+    },
+    {
+      "file": "references/09-side-profile.jpg",
+      "type": "image_url",
+      "role": "conjunto completo de perfil, en marcha a la derecha",
+      "source": "Remolque vigente, composición de perfil y diseño revisado",
+      "sha256": "38e6173d279dd89dd43ba304d49ac7faf15076fbd64387e0c99c3bf4e71165e2"
+    }
+  ],
+  "editorial_references": [
+    {
+      "file": "references/03-kia-green-27.jpg",
+      "type": "image_url",
+      "role": "tres cuartos posterior y paila",
+      "source": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_27.png",
+      "original_sha256": "99968cc51902ba2939f77b806e91cfdb1da9e8d9d04b9fc7af58d5cb89975fac",
+      "sha256": "f3b6abae8169f183edd88c3f28a135653b1a63770a52387a4eb313b63e95cb56"
+    },
+    {
+      "file": "references/04-kia-green-18.jpg",
+      "type": "image_url",
+      "role": "portón trasero y logotipo en relieve",
+      "source": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_18.png",
+      "original_sha256": "d56ea7dabd0d1b4b8c677278d6fd33c196936b1ac7207a251dcdd8e74f49fdb3",
+      "sha256": "be8411268433b6cace0865a81e99df9644959037533638428ee349763258a954"
+    },
+    {
+      "file": "references/05-kia-green-54.jpg",
+      "type": "image_url",
+      "role": "vista frontal, parrilla y logotipo",
+      "source": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_54.png",
+      "original_sha256": "92f1309c0b6efbfd0114b2a44e3487701e67577f907cf8eeb2b6d925ca774315",
+      "sha256": "8dc214a6cd8e0e8001272d79c1482b393a50b9911bd2ef8e848bab87f290907f"
+    },
+    {
+      "file": "references/06-casa-rodante.jpg",
+      "type": "image_url",
+      "role": "diseño de referencia, caja de expedición y enganche hacia la derecha",
+      "source": "Lámina de diseño elaborada a partir de la imagen proporcionada en el encargo. La fotografía del chat se usó como referencia visual; esta lámina aísla la caja y descarta la camioneta y la costa.",
+      "sha256": "149a3c5867bcb16b3208d4d94eb51ec24fc77cd4c33869402abf64403e43c06a"
+    },
+    {
+      "file": "references/07-storyboard-revisado.jpg",
+      "type": "image_url",
+      "role": "seis momentos en orden, leer de izquierda a derecha y de arriba abajo",
+      "source": "Montaje publicado de Remolque y lámina nueva. Sustituye las referencias floor, road, hitch, loaded y side-profile, con el mismo orden de acciones.",
+      "sha256": "24f48e5a292a71e6e77fde7b2030927d0a20b931fc986727a99d87371e7d583e"
+    },
+    {
+      "file": "references/08-holograma-verde.jpg",
+      "type": "image_url",
+      "role": "tinte y estructura luminosa del efecto verde, solo estilo del holograma",
+      "source": "Recorte sin carrocería en el segundo 9,33 de la versión publicada",
+      "sha256": "1766f46507d0443c2482ac1a28ea627652344599504e864d4b2b46b87f9995ab"
+    },
+    {
+      "file": "references/09-guia-movimiento.mp4",
+      "type": "video_url",
+      "role": "duración relativa, movimiento, encuadre, iluminación y continuidad; su remolque debe reemplazarse",
+      "source": "Versión vigente, recorte del cuadro horizontal y guía acelerada 2×; 10,0 s 640 × 360 sin audio.",
+      "sha256": "339062838640cdcc454e32f7fc95bd904e3e073280b6390dce875db95799dbe7"
+    }
+  ]
+}
