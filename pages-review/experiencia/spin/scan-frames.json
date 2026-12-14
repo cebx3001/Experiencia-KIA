@@ -1,0 +1,515 @@
+{
+  "source": "https://www.kia.com/ec/showroom/Tasman0/features.html",
+  "paint": "Cityscape Green",
+  "frame_count": 72,
+  "width": 960,
+  "height": 540,
+  "initial_angle_index": 45,
+  "handoff_anchor": "Official angle 45, aligned with the last Intro pose",
+  "frames": [
+    {
+      "angle_index": 0,
+      "file": "00.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_00.png",
+      "source_sha256": "1aba18a189bf568cfe6b6dccf9df1bf45e5750828c6e21049dbb29ef2d1bfd7d",
+      "sha256": "1833735a5a098747f3718dbf6a639a7a1fec9b3cbc12017ac783df02f5bc3f2b"
+    },
+    {
+      "angle_index": 1,
+      "file": "01.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_01.png",
+      "source_sha256": "4d0d254cf0f7da0008bb187fa032410dc33fe1ca52614ea8a57105ecd4fb837b",
+      "sha256": "3c9e3710998fa3b82f2dd266d667f30dfb6847b26847c759483576f167165081"
+    },
+    {
+      "angle_index": 2,
+      "file": "02.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_02.png",
+      "source_sha256": "6a6092d3856d4a4315697d23f90670b9e72d89bb6713f5af7c066e99824d25a7",
+      "sha256": "10ec2f9e2df82b8daa505571e82d6b71198b52b6b608e9551c8b06e2b00abf61"
+    },
+    {
+      "angle_index": 3,
+      "file": "03.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_03.png",
+      "source_sha256": "1db91b873ca324dc733df130a1211f497255bdd9bf892279f925ea7b8668a241",
+      "sha256": "aaf3bb541da8d0ab3732dbf9dc575e65a1824ee5e28a4c98241817939bb0e0f7"
+    },
+    {
+      "angle_index": 4,
+      "file": "04.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_04.png",
+      "source_sha256": "0b7df47266c3fff30c268f3aafa18728066f829b2cdd69d43005d6451293f768",
+      "sha256": "a034663b051ae9c7fc0dd683a1ce142acc7bc5d4fe8433e4ddc0ce89839b810d"
+    },
+    {
+      "angle_index": 5,
+      "file": "05.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_05.png",
+      "source_sha256": "62d546504f09e5114217fec33929a24b75915e7b84554b3b7e6f8e4d18ab2988",
+      "sha256": "9254913b2500734fbf2d42aa2e4f8cf5ffb7a256ce75e02d477570cbfad0e001"
+    },
+    {
+      "angle_index": 6,
+      "file": "06.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_06.png",
+      "source_sha256": "d3cc9283b72c81026bf0457e6144bb1d619535718cd0f417ccea1aa4ec2ee11e",
+      "sha256": "117e3be08adfb7863bc56061c80db11156868d70060fd92ba007643914adcf15"
+    },
+    {
+      "angle_index": 7,
+      "file": "07.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_07.png",
+      "source_sha256": "423accb9a0896220f57b8ee5b85d5aa5ecbfc82a619d95dfa786eb1df0698e6f",
+      "sha256": "9aafc5874140b335b2270fcfc810431f8c13db52ad5027eac9edd20ec549e86e"
+    },
+    {
+      "angle_index": 8,
+      "file": "08.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_08.png",
+      "source_sha256": "c29703244115be29c0cfc207f0fe9eed0f92d295991adaa0a23e5ff4839b3829",
+      "sha256": "ff9d4411cd853c260c7fe18edf91018125a1d8db6634041009855c00b07a8444"
+    },
+    {
+      "angle_index": 9,
+      "file": "09.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_09.png",
+      "source_sha256": "cccbb63559e738d7b0649782d47e619fb40d5a85a14c1dc1961ec879e6fd10d1",
+      "sha256": "62037219af31811694ed85261e8b05df36ec2daeedd6ef20f68faf9ebffd115b"
+    },
+    {
+      "angle_index": 10,
+      "file": "10.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_10.png",
+      "source_sha256": "ae2e665fb5e8e5524991bd6ddc3a6d13ba68f28dbe0c1a824707096d7373f7ec",
+      "sha256": "15fa8e5efd3a8ae6ae942afc4b020bfe29fad54d110b5e0fd250fa4c2fb5ba0a"
+    },
+    {
+      "angle_index": 11,
+      "file": "11.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_11.png",
+      "source_sha256": "4e7aea6fddf1a397476c454533d447665b1f48395fae1c0ffeb9e7f54594722c",
+      "sha256": "9d51c5c2224d617e0cf2d673dda432afc27908542ff8112312785157a1f979b2"
+    },
+    {
+      "angle_index": 12,
+      "file": "12.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_12.png",
+      "source_sha256": "072ce4066371c9c6f81c9aa6fb6ac700e3b2d374d6729c5416cada9f09b30a67",
+      "sha256": "d81f202a7509d673152c15a561b374a5e1799a462f322b7240cb3684dea2b53f"
+    },
+    {
+      "angle_index": 13,
+      "file": "13.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_13.png",
+      "source_sha256": "9a6c0aa946797ae7ebdf92f29020639e64fb85e098187f226106ed74f63ad368",
+      "sha256": "3abbb19d3dc87b351c19cfaf687be1b96b7d594c20e25e80a7a673c6f3dcaa28"
+    },
+    {
+      "angle_index": 14,
+      "file": "14.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_14.png",
+      "source_sha256": "17f32bdd2faf01517d51dafbea94f8a5112a018bd1045ce77eee448ba9b43a19",
+      "sha256": "687085fc266b476603b4bb160199a51dc985b7db59db14c5892dd4ebe5825ba3"
+    },
+    {
+      "angle_index": 15,
+      "file": "15.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_15.png",
+      "source_sha256": "59720d9aac647cb8ea8d7083f5ead5278e65a3758597c0639e521da90827bfee",
+      "sha256": "a0a58db31f7c7053b89c57227b2ec427cdbf366121975d1d4b57c83ab2c54c79"
+    },
+    {
+      "angle_index": 16,
+      "file": "16.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_16.png",
+      "source_sha256": "220a71db0a284d450497bd37d3ba906c356ca2c0a150b693f2238a425f879462",
+      "sha256": "819909e08be5d5a8479ea663bb20412ba6565fefdc5cc2066d9d1acb69d0b2df"
+    },
+    {
+      "angle_index": 17,
+      "file": "17.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_17.png",
+      "source_sha256": "a145f829208808759385b663a46a33efba5e1fef51bfa9f2eb8279a1c403b81b",
+      "sha256": "57bfdb343bcd96c0ef180fe3b364508fb92d72d86879474536b1c005b4f15b6a"
+    },
+    {
+      "angle_index": 18,
+      "file": "18.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_18.png",
+      "source_sha256": "d56ea7dabd0d1b4b8c677278d6fd33c196936b1ac7207a251dcdd8e74f49fdb3",
+      "sha256": "389cb6e288881e1e3869dc7e739d9bb13a9a6e062452c2d2817441006a5bfe51"
+    },
+    {
+      "angle_index": 19,
+      "file": "19.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_19.png",
+      "source_sha256": "27916664611ef86ede5a2bfbf5288a6e6b3ff9b2033e31cc2b911d5b8b2e7b98",
+      "sha256": "2cd943dd5c5e12a78bb2f072472fef1caef6d9b8c25079548f682a855d473221"
+    },
+    {
+      "angle_index": 20,
+      "file": "20.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_20.png",
+      "source_sha256": "d3c2bad5f74be46694fa003bb3bd700ced69f80f090d5aa4021ecd985367dc08",
+      "sha256": "02190ed8b501917b7f96d08693e7fdbee85b99904bb971871b6d8b27b9101d6f"
+    },
+    {
+      "angle_index": 21,
+      "file": "21.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_21.png",
+      "source_sha256": "d098498ef3f56d17e72f82b727f59b92f6ab2c577ffa0207f22d578f1010237d",
+      "sha256": "0709b48eab419171f70bbe45b114e91ad3a4aec9138b11a87098ef2b724c1ca6"
+    },
+    {
+      "angle_index": 22,
+      "file": "22.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_22.png",
+      "source_sha256": "17918b5529ae90355398af73858a8640cecebda52b6f2b7fb041a9b9613091d0",
+      "sha256": "f340562336ef65b51991f1e75924a49c16b0e8eebc1bb1ac6ebc063dc8a15c94"
+    },
+    {
+      "angle_index": 23,
+      "file": "23.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_23.png",
+      "source_sha256": "f1445da843fa32390bdbaa660e818a32e029af2039f6194a50ae820932c2534e",
+      "sha256": "0691ba335d1773ea715ea41a2afe8ef790e793bdcece06885646b75d32f55b4a"
+    },
+    {
+      "angle_index": 24,
+      "file": "24.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_24.png",
+      "source_sha256": "d0ef32d1771b1a31d38e3802c71fd1fd48a1c1ff738d0ac60e5699d3ecfbbf0a",
+      "sha256": "10a7f30a3a9e7aa2865903421de4125decd1de38ce2258bef53254166f55b9f9"
+    },
+    {
+      "angle_index": 25,
+      "file": "25.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_25.png",
+      "source_sha256": "961236b5f2592e81541103fc5338bef226a3e1dc107d5f75e215dee1835767df",
+      "sha256": "6aeb584cf4833be566524817a8d2282d5e4b2223ff44bcb772b55913caaa9382"
+    },
+    {
+      "angle_index": 26,
+      "file": "26.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_26.png",
+      "source_sha256": "f1933fd53a084528e30a5d2094f0a8d234870eb1518912d336174002b7b9a9a4",
+      "sha256": "aff3b4e9ea11d897379d7e3d93d10c591158c17af669b85136384d2c2327d030"
+    },
+    {
+      "angle_index": 27,
+      "file": "27.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_27.png",
+      "source_sha256": "99968cc51902ba2939f77b806e91cfdb1da9e8d9d04b9fc7af58d5cb89975fac",
+      "sha256": "e113124812a6fa9bd6983d7cae87c96aef32e05c1e49aef9bf3e1cd0ffc0536f"
+    },
+    {
+      "angle_index": 28,
+      "file": "28.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_28.png",
+      "source_sha256": "52d405280f9ff6b19400d9736ffaf97a6527b8728f6bfbcffc75941c89247eb9",
+      "sha256": "dee0ed79413c2e34321485ebe22d51fe75a5fc4c77ea84067d6a7720f2a43c90"
+    },
+    {
+      "angle_index": 29,
+      "file": "29.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_29.png",
+      "source_sha256": "1b6a0822c0ba7285770c6e305a10a9bb9cfb64cb6f8acc43c491c91805d6822f",
+      "sha256": "7e41610088f1f710bdcf4eae270f430d7e373a1591e153811abf7107573565b5"
+    },
+    {
+      "angle_index": 30,
+      "file": "30.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_30.png",
+      "source_sha256": "bad86f0e687c7cfe6513bbb416dfdbb05dd55e649ec567aeeb77bf705f061319",
+      "sha256": "cd66b1931c6fda0d72dcbc4f9ab4014684288c567596394f1f9001d8ab835121"
+    },
+    {
+      "angle_index": 31,
+      "file": "31.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_31.png",
+      "source_sha256": "ea8a3dff34f41e7696925053f7051947ae52074252ef91c5433b752f0081a5d6",
+      "sha256": "0f0a31aebf4adf2bf7bfba69e410ce37d9f96475e5c083c3968f0b398d9b3412"
+    },
+    {
+      "angle_index": 32,
+      "file": "32.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_32.png",
+      "source_sha256": "65f9adf5556ae1e512da241ae7f83087ee75fe4693b501aea00a6f9393f0e055",
+      "sha256": "c418ae064cdbabb50a592514ef89a3e03ebf4bba201cbf9442cfd149bf047a5e"
+    },
+    {
+      "angle_index": 33,
+      "file": "33.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_33.png",
+      "source_sha256": "780a3465effb0ae0df8100310b536d715068a9a10416ed888076aaca47a615d5",
+      "sha256": "987a6ebc645db092b7d235a29f86d61d2cd8aa3f5a8191e8aece82ba6098c846"
+    },
+    {
+      "angle_index": 34,
+      "file": "34.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_34.png",
+      "source_sha256": "54db091a1ed74ab7fc6b5a2af7b9d3c4e5a3e2bfc24d319b356dfd6203826756",
+      "sha256": "37333256d7193488b05393de33b80b1309419c07573b12d16a738f8afbba55f2"
+    },
+    {
+      "angle_index": 35,
+      "file": "35.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_35.png",
+      "source_sha256": "fac82a5013aca29291d5495b5f31de989f08ed3f7e3ceaa4396c74d76a72b669",
+      "sha256": "113e249c381d89ff24f12884b183fcdf07f280cb6f89e57fe7b9dea4bd5edb00"
+    },
+    {
+      "angle_index": 36,
+      "file": "36.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_36.png",
+      "source_sha256": "a33f161f1e1c0a788caf7f5b1f15f15dc7b19835ceb58c815d6dec2128ae587d",
+      "sha256": "10dcead3696b73c8fffedd7caa4f9544d94caa6363d364a75fe20ff00728c0d4"
+    },
+    {
+      "angle_index": 37,
+      "file": "37.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_37.png",
+      "source_sha256": "6ae2a3bd4f51795a2236e84c5901d812be5b248d1e8f2cfc5a9264eaf9875f85",
+      "sha256": "2aae435ad07584487042c2892cda4683d690e86b4cdbb9b0c03982887e649190"
+    },
+    {
+      "angle_index": 38,
+      "file": "38.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_38.png",
+      "source_sha256": "faf3d6390c36793a7008a88b096629d6435dd30c16a60df233b146ef80427989",
+      "sha256": "0625f5965dd69ed47461ec73365cd558904c4f1407e23ad5b5fe6bb136c63a71"
+    },
+    {
+      "angle_index": 39,
+      "file": "39.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_39.png",
+      "source_sha256": "4eb7f262d4d9b51de42d52aa267b7a1eb5c83116319f6bf80212562cceca0db0",
+      "sha256": "c4c59a6b2d44b26842b5589cebb2b7700daa5550d2c888233230483f0a83d58f"
+    },
+    {
+      "angle_index": 40,
+      "file": "40.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_40.png",
+      "source_sha256": "03f61b3fa081ed4e78f0f74b8ed065d633dc208368b0cf7f89f6489a2bfa8852",
+      "sha256": "79f5e348e2df044323193f1bb90535dafac967f643832e34370e1919199d3127"
+    },
+    {
+      "angle_index": 41,
+      "file": "41.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_41.png",
+      "source_sha256": "c26b4d2295ef9e74c70d0af288cd514563c81be8735e39db556459090ebdc16e",
+      "sha256": "d1e86c970ea80b97980d401b316ec1101f29a9977d4a412eea299a2ef5b90542"
+    },
+    {
+      "angle_index": 42,
+      "file": "42.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_42.png",
+      "source_sha256": "84bcc1de91af194fd429c52f107c3791cd72e46918dd950271881e7dbee96f0e",
+      "sha256": "01035925c70156954dff2ad6da2fd941c3fbbbec5b21e7a925bee9fec4f2dcdb"
+    },
+    {
+      "angle_index": 43,
+      "file": "43.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_43.png",
+      "source_sha256": "f40d798ecf02865b076d9ff50e667cc39293fba942b2c808cd395baeac8883dd",
+      "sha256": "6d69872895b690538bac3171c8180c9825a62f824fc5643640db6a5d9cb15810"
+    },
+    {
+      "angle_index": 44,
+      "file": "44.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_44.png",
+      "source_sha256": "c051ae8b2dc16ca2e1783416dd2cb7abf7af24696f3195173910208490ff3e32",
+      "sha256": "853f93d5f815652ec100a90150956c1f5701ef1768b7bfd974aee85b20a4afa8"
+    },
+    {
+      "angle_index": 45,
+      "file": "45.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_45.png",
+      "source_sha256": "9b996d4f145d67fc11aca71fe828a728b3c1bafde5d32ba7213a974858388736",
+      "sha256": "981e8b872ae0149691d9a5356da02743717f7e3604fe3439fc5ae036f31c5c22"
+    },
+    {
+      "angle_index": 46,
+      "file": "46.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_46.png",
+      "source_sha256": "f47c6538b04438b2065ab45a8523fcd13683d1b12c3b269560ee6ecf9fa58852",
+      "sha256": "0dc865a4ab9b13d13c6f2107b884d569f16e2db49b374f2640b1d2796fd0263f"
+    },
+    {
+      "angle_index": 47,
+      "file": "47.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_47.png",
+      "source_sha256": "9ac8bed85483e101cf44cf76c0d10a468b9d806cae7294a11c2375c1e9189a93",
+      "sha256": "66d6e1e7cbd6904d1ffc352ce0a74a0785b4512552194484be9f67e76c981bdc"
+    },
+    {
+      "angle_index": 48,
+      "file": "48.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_48.png",
+      "source_sha256": "cbc1738052e3215a9998264b863088227ba1f89e5aec4461da22d0e274d8f51d",
+      "sha256": "c60252232ec85bba5cf79a556ca51feb87772d8c639312b842cde9250d9942d5"
+    },
+    {
+      "angle_index": 49,
+      "file": "49.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_49.png",
+      "source_sha256": "1f042f2cb1cf0fbf648288988026967e1df494740c5c17fc3fdf85a3e654d53f",
+      "sha256": "b0ae16293be46ef6634f59d3548be05181e2cd6c4b0c18475f95f6be75780024"
+    },
+    {
+      "angle_index": 50,
+      "file": "50.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_50.png",
+      "source_sha256": "3616d80940b741794d6dfa3e186543588f7c700c7517b01b69b7b97bfe2795ea",
+      "sha256": "e76d3a2498994a8f5b597e56ac0792a981a91baf54a45b7752c278fe3cb81137"
+    },
+    {
+      "angle_index": 51,
+      "file": "51.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_51.png",
+      "source_sha256": "5050fc7468766df0874eed6a20f149f1aad543200f1aab8a834f2661004c36c2",
+      "sha256": "6f8b658bc09b9f0cf3a53d96733f0d398a31dfe1be7c454c07e863219f7fa309"
+    },
+    {
+      "angle_index": 52,
+      "file": "52.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_52.png",
+      "source_sha256": "f07ef45d69a2f5b0eb44387569a6f89f47e977fe3e4e1d847e1bcbf815cbb449",
+      "sha256": "ef9e05b9179fde931ea0f07a0018e852dd0acbae02bc37cac4e91a2999cbe521"
+    },
+    {
+      "angle_index": 53,
+      "file": "53.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_53.png",
+      "source_sha256": "e7abba08d6101cb8f24de5604652b79052e976c9ead75ad824f32d8e6cf9f357",
+      "sha256": "eb88b0f88291773f262bb0a25b8d7992ec80474d4474491f878577c15410e089"
+    },
+    {
+      "angle_index": 54,
+      "file": "54.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_54.png",
+      "source_sha256": "92f1309c0b6efbfd0114b2a44e3487701e67577f907cf8eeb2b6d925ca774315",
+      "sha256": "80355b5f017c00678f9762673c786254b8da76a25776739a41466600f2fea526"
+    },
+    {
+      "angle_index": 55,
+      "file": "55.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_55.png",
+      "source_sha256": "c83f58fb697c0911ecd830a9646300904578037e1a15a50ee47122f5105d09b7",
+      "sha256": "98d73b2a2a45e8d572eb8ee5b04f9dffa25626bc96cf571ee4c1beda1aff8c9a"
+    },
+    {
+      "angle_index": 56,
+      "file": "56.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_56.png",
+      "source_sha256": "a3dca5fd6cb218c3269aab61150d53cdad292ccf823fadaae457aa5e4a79e287",
+      "sha256": "1bf87dfee4313ab9cb741a1da93797b8cb64fefd76ff11b7ac5fcc884f7cbfa1"
+    },
+    {
+      "angle_index": 57,
+      "file": "57.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_57.png",
+      "source_sha256": "3c6ceb1a46d3b0cf4739a5cdef5ed4b1bb21d28fbd5f110e590d747891fcf147",
+      "sha256": "234881c8590a4ed250030e7c69c61a08834f85229fa4d21a4eb708560f12d0e4"
+    },
+    {
+      "angle_index": 58,
+      "file": "58.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_58.png",
+      "source_sha256": "9a091d2a0bc6b970bb11af171e56a12275dae127b7b3fa42ac27319753c1722f",
+      "sha256": "37a9d8812d5c98abc619230835626084c665faf71fa449167f9e4cc62b4ee2cf"
+    },
+    {
+      "angle_index": 59,
+      "file": "59.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_59.png",
+      "source_sha256": "58bfce5cf97c0f90c2a9852f81429b62d4adf006c6d440e9af78f325d60bd7a3",
+      "sha256": "53fe7977c925e68135acaa769de808e7cb6f87d00315658776189cf20503c329"
+    },
+    {
+      "angle_index": 60,
+      "file": "60.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_60.png",
+      "source_sha256": "9f2a6b06a88e738a9464e638bcec1296e7ce0b1aae47a2eee3c52e907dc9a27a",
+      "sha256": "1be97822b97ff2862f300ea82cce04702c81daaa0e0349a1bdd0b87b1e1058cb"
+    },
+    {
+      "angle_index": 61,
+      "file": "61.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_61.png",
+      "source_sha256": "c79f45ffd539210916b34d872b4945f2e30f2e20f19cdd17fc297b5036cade92",
+      "sha256": "f1b04fd0e7b16f5b70f535808d1f392a288d8b1009ad84c0c30239e844681464"
+    },
+    {
+      "angle_index": 62,
+      "file": "62.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_62.png",
+      "source_sha256": "6a34dcbc46245a9ac850922c7e7a504b1543bb0b3e6651aabb5971f34c8f5bad",
+      "sha256": "7a3e8dd978232a11d95828c4f93fc90c088d0484c999b00d75dc5b301658e46f"
+    },
+    {
+      "angle_index": 63,
+      "file": "63.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_63.png",
+      "source_sha256": "240e7bc3947ab14fe534dd26af0dd2bfd69c8f0f625b548d5a2cf5b1da11a391",
+      "sha256": "e30efe053a3465efd5f746470c22e4966982387e6e841118e7a12a8fec1d949d"
+    },
+    {
+      "angle_index": 64,
+      "file": "64.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_64.png",
+      "source_sha256": "18a9b48376113e0f606f2c235ecadabe4f5a2632330ac5843f41c7aac3cfb786",
+      "sha256": "f3b800ed875b6b9c7fd467f129bd7b15558f6e1375e43675488f37f599dfe2de"
+    },
+    {
+      "angle_index": 65,
+      "file": "65.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_65.png",
+      "source_sha256": "cafbad76cd886a64ce5bcec32e671b35dfae150659bb9988b0e4186b6f16e109",
+      "sha256": "12270c62eb301a5d9870bd6b927448eae23ffc0c20d8470e8484a9cfab806d27"
+    },
+    {
+      "angle_index": 66,
+      "file": "66.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_66.png",
+      "source_sha256": "6e929fea26976df09240d9e3e5d26d3e8fc77f9edfac5c5276ecb7bcb4059d66",
+      "sha256": "37d62c3d3a2d942b0f63e583adc56cf54b4bcf0c1be593b30d34df5d01bd4762"
+    },
+    {
+      "angle_index": 67,
+      "file": "67.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_67.png",
+      "source_sha256": "4fb8498bc1f05d01a0c5331c92381e14cf6675a9700f437f5531b7e29c8f4a88",
+      "sha256": "de8da3ecf0207008804717f27cff6a06ace2fdbe7c1d3cb2887940a69e5d6baf"
+    },
+    {
+      "angle_index": 68,
+      "file": "68.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_68.png",
+      "source_sha256": "babd65e1e089254b06b0c99b80e24eac83a9d839cceb4d954e96ce53a6ecdcf3",
+      "sha256": "08c2f4cf69663a052b65b29fbf2b21ae3e145b437464bedca286aae035f66534"
+    },
+    {
+      "angle_index": 69,
+      "file": "69.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_69.png",
+      "source_sha256": "f9329e33a57fd322aae632ac880bfb77d842b60f312c88332db0a8c356659ea6",
+      "sha256": "dddb1a504236d71bba300fc40096bb961591b20fd2fa341b0aa60496776c81ed"
+    },
+    {
+      "angle_index": 70,
+      "file": "70.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_70.png",
+      "source_sha256": "38afc2cf19c92596a7d51925cee1785b89e77e11d77a30c32274ab9e79c79596",
+      "sha256": "b9e2a824afd0dd6ed45df185b3ce09225242b1c3b8285cf2db061b70f371ee94"
+    },
+    {
+      "angle_index": 71,
+      "file": "71.webp",
+      "source_url": "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_71.png",
+      "source_sha256": "23a29457a35d3195c73450844cc04bbaaa1a03349a4c39641d66ff07cb71fee3",
+      "sha256": "e79b208287ce123fe1dcbb6b7ec5b558014db87741d910e984a2ff9f768aa297"
+    }
+  ]
+}

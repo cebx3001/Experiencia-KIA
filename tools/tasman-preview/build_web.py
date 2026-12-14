@@ -28,13 +28,6 @@ def main():
     portrait.save(OUT/'media/opening.png')
     subprocess.run(['ffmpeg','-v','error','-y','-sseof','-0.1','-i',str(OUT/'media/intro.mp4'),'-vf','reverse','-frames:v','1',str(OUT/'media/scan-handoff.png')],check=True)
     handoff=Image.open(OUT/'media/scan-handoff.png').convert('RGB');handoff.save(OUT/'media/scan-handoff.webp','WEBP',lossless=True,method=6)
-    handoff.crop((0,437,720,843)).resize((960,540),Image.Resampling.LANCZOS).save(OUT/'spin/scan-frames/45.webp','WEBP',lossless=True,method=6)
-    spin_manifest=OUT/'spin/scan-frames.json'
-    if spin_manifest.exists():
-        data=json.loads(spin_manifest.read_text());data['handoff_anchor']='Final encoded intro frame, same pose and appearance as displayed video'
-        for frame in data['frames']:
-            if frame['angle_index']==45:frame['sha256']=hashlib.sha256((OUT/'spin/scan-frames/45.webp').read_bytes()).hexdigest()
-        spin_manifest.write_text(json.dumps(data,indent=2)+'\n')
     cues=json.loads((VIDEO/'intro/drop-composite.json').read_text()) if (VIDEO/'intro/drop-composite.json').exists() else {'impact_seconds':14/24}
     (OUT/'media-cues.js').write_text('export const mediaCues = '+json.dumps({'introImpactSeconds':cues['impact_seconds'],'introHandoffSeconds':19.5})+';\n')
     for name in ('master','opening'):
