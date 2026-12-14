@@ -1,0 +1,12 @@
+{
+  "model": "bytedance/seedance-2.5",
+  "duration": 10,
+  "pricing_sku": "video_tokens",
+  "usd_per_video_token": 1.07e-05,
+  "estimated_usd": 2.32083,
+  "reserved_usd": 2.5,
+  "authorized_budget_usd": 7.0,
+  "key_limit_remaining_usd": 50.0,
+  "reference_images": 9,
+  "credential_name": "OPENROUTER_"
+}
