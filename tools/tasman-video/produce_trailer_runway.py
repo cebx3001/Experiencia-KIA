@@ -1,6 +1,7 @@
 """Run the authorized Runway edit and reuse the historical Trailer conform."""
 
 import argparse
+import base64
 import json
 import os
 from pathlib import Path
@@ -10,6 +11,7 @@ import subprocess
 import time
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
+from uuid import uuid4
 
 import produce_trailer_caravan as trailer
 
@@ -40,9 +42,38 @@ def api(path, body=None):
             return json.load(result)
     except HTTPError as error:
         detail = error.read(8000).decode(errors="replace").replace(key, "[credential]")
-        detail = re.sub(r"https?://[^\s\"']+", "[URL]", detail)[:800]
+        detail = re.sub(r"(?:https?|runway|data):[^\s\"']+", "[URL]", detail)[:800]
         trailer.core.write("runway-error.json", {"http_status": error.code, "detail": detail})
         raise RuntimeError(f"Runway HTTP {error.code}: {detail}") from None
+
+
+def upload_video(path):
+    upload = api("/uploads", {"filename": path.name, "type": "ephemeral"})
+    boundary = uuid4().hex
+    parts = []
+    for name, value in upload["fields"].items():
+        parts.append(
+            f'--{boundary}\r\nContent-Disposition: form-data; name="{name}"\r\n\r\n{value}\r\n'.encode()
+        )
+    parts.append(
+        f'--{boundary}\r\nContent-Disposition: form-data; name="file"; filename="{path.name}"\r\n'
+        'Content-Type: video/mp4\r\n\r\n'.encode()
+    )
+    parts.extend((path.read_bytes(), f"\r\n--{boundary}--\r\n".encode()))
+    request = Request(upload["uploadUrl"], data=b"".join(parts), headers={
+        "Content-Type": f"multipart/form-data; boundary={boundary}",
+    })
+    try:
+        with urlopen(request, timeout=90):
+            pass
+    except HTTPError as error:
+        raise RuntimeError(f"Runway temporary storage rejected the video (HTTP {error.code}).") from None
+    return upload["runwayUri"]
+
+
+def image_data(path):
+    return "data:image/jpeg;base64," + base64.b64encode(path.read_bytes()).decode()
+
 
 
 def submission():
@@ -56,29 +87,15 @@ def submission():
     if (video["width"], video["height"], video["nb_frames"]) != (1280, 720, "240"):
         raise RuntimeError("Expected the 720p, 240-frame reference.")
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=trailer.ROOT, text=True).strip()
-    base = f"https://raw.githubusercontent.com/cebx3001/Experiencia-KIA/{commit}/"
-
-    def public(path):
-        url = base + path.relative_to(trailer.ROOT).as_posix()
-        with urlopen(url, timeout=45) as result:
-            if result.read(len(path.read_bytes()) + 1) != path.read_bytes():
-                raise RuntimeError(f"Public reference differs from the committed file: {path.name}")
-        return url
-
-    master = public(REVISION / "references/01-maestro-estudio.jpg")
-    body = {
-        "model": MODEL,
-        "videoUri": public(source),
-        "seed": CONFIG["seed"],
-        "promptText": (OUT / "prompt.txt").read_text().strip(),
-        "keyframes": [
-            {"uri": master, "seconds": 0},
-            {"uri": public(OUT / "assembly-guide.jpg"), "seconds": 222 / 48},
-            {"uri": public(OUT / "caravan-guide.jpg"), "seconds": 312 / 48},
-            {"uri": master, "seconds": 239 / 24},
-        ],
-    }
-    if len(body["promptText"]) > 1000:
+    master = REVISION / "references/01-maestro-estudio.jpg"
+    guides = [
+        (master, 0),
+        (OUT / "assembly-guide.jpg", 222 / 48),
+        (OUT / "caravan-guide.jpg", 312 / 48),
+        (master, 239 / 24),
+    ]
+    prompt = (OUT / "prompt.txt").read_text().strip()
+    if len(prompt) > 1000:
         raise RuntimeError("Runway edit prompt exceeds its 1000-character limit.")
 
     credits = api("/organization")["creditBalance"]
@@ -89,7 +106,21 @@ def submission():
     if CREDITS / 100 > CONFIG["budget_ceiling_usd"] or credits < CREDITS:
         raise RuntimeError(f"Runway has {credits} credits. The edit requires {CREDITS} credits.")
 
-    trailer.core.write("runway-submission.json", {"reference_commit": commit, "request": body})
+    body = {
+        "model": MODEL,
+        "videoUri": upload_video(source),
+        "seed": CONFIG["seed"],
+        "promptText": prompt,
+        "keyframes": [{"uri": image_data(path), "seconds": seconds} for path, seconds in guides],
+    }
+    trailer.core.write("runway-submission.json", {
+        "reference_commit": commit, "model": MODEL, "seed": CONFIG["seed"], "promptText": prompt,
+        "video": {"file": source.name, "sha256": trailer.core.digest(source)},
+        "keyframes": [
+            {"file": path.name, "seconds": seconds, "sha256": trailer.core.digest(path)}
+            for path, seconds in guides
+        ],
+    })
     trailer.checkpoint("Record the authorized Runway caravan submission", "runway-budget.json", "runway-submission.json")
     response = api("/video_to_video", body)
     job = response["id"]
