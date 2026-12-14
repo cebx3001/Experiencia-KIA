@@ -28,6 +28,7 @@ jobs:
         run: python3 tools/tasman-video/produce_trailer_caravan.py check
       - name: Verify price and generate or resume the authorized Trailer
         env:
+          OPENROUTER_: ${{ secrets.OPENROUTER_ }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           OPEN_ROUTER_ACCESS: ${{ secrets.OPEN_ROUTER_ACCESS }}
         run: python3 tools/tasman-video/produce_trailer_caravan.py run

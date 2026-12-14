@@ -103,9 +103,9 @@ class InsufficientKeyBudget(RuntimeError):
 
 
 def select_credential(config, body, resume_name=None):
-    # Examine only the two secret names used by this project's Actions.
+    # Check the explicitly supplied name first, then the existing Actions names.
     # GitHub still supplies the values through its secret context.
-    names = ("OPENROUTER_API_KEY", "OPEN_ROUTER_ACCESS")
+    names = ("OPENROUTER_", "OPENROUTER_API_KEY", "OPEN_ROUTER_ACCESS")
     options = [(name, os.environ.get(name)) for name in names]
     issues = []
     for name, token in options:
