@@ -128,7 +128,7 @@
       "type": "image_url",
       "role": "wireframe verde del enganche y la casa rodante, ángulos traseros originales",
       "source": "Remolque vigente, fotograma 222, con referencia oficial de Kia 27 y 18",
-      "sha256": "679a54f7e273540652f86b6f0c0d1789ca1dd4b2fbaeaf8f772bfca9e5c5158b",
+      "sha256": "5b7dd40cce8fc0198750336341e513ae866d585d9d7abb771640b825c6abd6a1",
       "official_views": [
         "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_27.png",
         "https://www.kia.com/content/dam/kwcms/gt/en/images/showroom/Tasman-TK-26my/Features/360vr/ext/cityscape-green/Cityscape-Green_CGE_18.png"
@@ -139,7 +139,7 @@
       "type": "image_url",
       "role": "materialización de la caja de expedición y diseño del conjunto",
       "source": "Remolque vigente, fotograma 289, silueta de la casa rodante de la referencia del encargo",
-      "sha256": "09988ccd8fa424b58dafb493e698a488db4df592746bd4b0156bf4e0fc34f563"
+      "sha256": "8e8111c6718f2864690fe37b8c3ca2234b1adaeb8493592efe14e450cf99fa01"
     },
     {
       "file": "references/09-side-profile.jpg",
