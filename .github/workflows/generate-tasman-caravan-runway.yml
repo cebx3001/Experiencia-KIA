@@ -24,11 +24,11 @@ jobs:
             sudo apt-get update -qq
             sudo apt-get install -y ffmpeg
           fi
-      - name: Upload references, render or resume in Runway, and apply the original conform
+      - name: Recover the accepted Runway render
         env:
           RUNWAY_API_KEY: ${{ secrets.RUNWAY || secrets.RUNWAY_API_KEY }}
           PYTHONDONTWRITEBYTECODE: '1'
-        run: python3 tools/tasman-video/produce_trailer_runway.py
+        run: python3 tools/tasman-video/produce_trailer_runway.py --recover-only
       - name: Preserve render and verification files
         if: always()
         uses: actions/upload-artifact@v4

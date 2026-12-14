@@ -75,7 +75,6 @@ def image_data(path):
     return "data:image/jpeg;base64," + base64.b64encode(path.read_bytes()).decode()
 
 
-
 def submission():
     if (OUT / "runway-job.json").exists():
         return read("runway-job.json")["id"]
@@ -162,12 +161,22 @@ def download(job, path):
 
 def main():
     args = argparse.ArgumentParser()
+    args.add_argument("--recover-only", action="store_true", help="Download the accepted task without submitting.")
     args.add_argument("--conform", type=Path, help="Conform an already-downloaded Runway take.")
     options = args.parse_args()
     trailer.FOLDER = OUT
     trailer.core.OUT = OUT
     shutil.copyfile(REVISION / "reference-manifest.json", OUT / "reference-manifest.json")
     source = options.conform or OUT / "trailer-caravan-runway-10s.mp4"
+    if options.recover_only:
+        download(read("runway-job.json")["id"], source)
+        metadata = trailer.stream_info(source)
+        trailer.core.write("runway-native-metadata.json", metadata)
+        video = next(stream for stream in metadata["streams"] if stream["codec_type"] == "video")
+        print({key: video.get(key) for key in ("width", "height", "duration", "nb_frames", "avg_frame_rate")})
+        trailer.checkpoint("Archive the accepted Runway render without a new generation",
+                           source.name, "runway-result.json", "runway-native-metadata.json")
+        return
     if options.conform is None:
         download(submission(), source)
     trailer.conform(CONFIG, source)
