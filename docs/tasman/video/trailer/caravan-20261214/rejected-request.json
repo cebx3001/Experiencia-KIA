@@ -1,0 +1,6 @@
+{
+  "http_status": 402,
+  "validation_message": "HTTP 402: This request's maximum cost exceeds your available credits. Add credits, or request a shorter or lower-resolution video.",
+  "accepted": false,
+  "request_sha256": "33456f4278863c5e1420763d34e0a3fad2d6ec45bb8a4d68f5ed8a0bf3328054"
+}
