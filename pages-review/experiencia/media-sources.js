@@ -1,7 +1,7 @@
 export const mediaSources = {
   "intro": {
-    "file": "media/intro.f377d233cc840c05.mp4",
-    "sha256": "f377d233cc840c05ec8657cf7e67ea7cc498a6448401122f8606d0b2cbf5421e",
+    "file": "media/intro.cf1d4bcd3c92d3f7.mp4",
+    "sha256": "cf1d4bcd3c92d3f7dd5ac96de42025366ec57569c2bdd5a095fda9aa8131ba90",
     "reviewVersion": "aprobacion-final",
     "label": "Versión aprobada"
   },
