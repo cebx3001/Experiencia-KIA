@@ -1,0 +1,29 @@
+{
+  "request_sha256": "d34de4d5f8bc69f40744fdc1c9f158bcdc6294f4aed8f4ea33af647c356299a6",
+  "input_sha256": "a63a4490a4923ac84384190008c327965a5b39a08f2b6edc7df049159132745c",
+  "source_sha256": "0477550516af9fd9fed1c690daf19b3d0d75c535bde042b3b5a79563a6ed6ce1",
+  "source_window": [
+    2,
+    10
+  ],
+  "model": "aleph2",
+  "promptText": "Match the source shot and the timed guides. From 3.80 to 6.30 seconds, the front tire nearest the camera is clearly OFF the ground. Keep a broad, unmistakable band of visible air directly beneath its entire tread throughout that interval. While that one front tire is still in the air, the Tasman continuously crawls forward relative to the rocks. Both rear tires and the opposite front tire stay firmly planted. The locked rear differential keeps the truck moving through the planted rear wheels. The lifted front tire returns to the ground after the interval. Keep the full Cityscape Green truck in the original framing. Preserve the existing camera movement, terrain, lighting, tires and emerald holograms.",
+  "keyframes": [
+    {
+      "seconds": 0.0,
+      "sha256": "435f1def9b898446e993be8b3b7ac6857e41742c2510e98a8f6a385da47aac4d"
+    },
+    {
+      "seconds": 3.875,
+      "sha256": "cbc686ed21626e1c03c918ddfc39a004420623eeeb8830c6f2caf2952844f3b1"
+    },
+    {
+      "seconds": 6.125,
+      "sha256": "54291c36631df41e71d2c39d2e5323387bc432ae19febce62f6f03ea96075a4b"
+    },
+    {
+      "seconds": 7.916666666666667,
+      "sha256": "5f61a171d6c66e14c2873113f138e037eec066d5f9d55d15f391988eed41e5de"
+    }
+  ]
+}
