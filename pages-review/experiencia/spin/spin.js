@@ -1,13 +1,14 @@
 const assetRevision=new URL(import.meta.url).searchParams.get('v');
 const normalized=n=>(Math.round(n)%72+72)%72;
-const anchors=[0,-4,4,-8,8,-24,24,36,-16,16,-32,32,-12,12,-20,20,-28,28].map(n=>normalized(45+n));
+const introFrame=45;
+const anchors=[0,-4,4,-8,8,-24,24,36,-16,16,-32,32,-12,12,-20,20,-28,28].map(n=>normalized(introFrame+n));
 const warmed=new Map(),warming=new Map();
 let preloader=null;
 function asset(path,base){const url=new URL(path,base);if(assetRevision)url.searchParams.set('v',assetRevision);return url}
-function urlFor(n,base){return asset('scan-frames/'+String(n).padStart(2,'0')+'.webp',base)}
+function urlFor(n,base){return asset('intro-v1/'+String(n).padStart(2,'0')+'.webp',base)}
 export function prefetchSpin(base){
  if(preloader||navigator.connection?.saveData||/^(slow-)?2g$/.test(navigator.connection?.effectiveType||''))return preloader;
- const queue=[...anchors];
+ const queue=[introFrame,normalized(introFrame-1),normalized(introFrame+1),normalized(introFrame-3),normalized(introFrame+3)];
  const worker=async()=>{while(queue.length&&!document.hidden){
   const n=queue.shift(), key=urlFor(n,base).href;
   const work=(async()=>{try{
@@ -17,12 +18,12 @@ export function prefetchSpin(base){
   warming.set(key,work);
   await work;warming.delete(key);
  }};
- return preloader=Promise.all([worker(),worker(),worker()]);
+ return preloader=Promise.all([worker(),worker()]);
 }
-export function initSpin(root=document,base=new URL('.',import.meta.url)){
+export function initSpin(root=document,base=new URL('.',import.meta.url),{onGestureFrame=()=>{}}={}){
 const canvas=root.querySelector('#car'),ctx=canvas.getContext('2d',{alpha:false}),poster=root.querySelector('#poster'),status=root.querySelector('#loading'),detail=root.querySelector('#detail'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const count=72,maxDecoded=26,maxPending=4,cache=new Map(),pending=new Map(),failedFrames=new Set();
-let index=45,zoom=1,center={x:.5,y:.5},engaged=false,pointers=new Map(),pinch=null,motion=0,viewPosition=45,inertia=0,velocity=0,lastMove=0,displayPosition=45,paintedFrame=null,suspended=false,raf=0,lastRender=0,dirty=true,anchorCursor=0;
+let index=45,zoom=1,center={x:.5,y:.5},engaged=false,pointers=new Map(),pinch=null,motion=0,viewPosition=45,inertia=0,velocity=0,lastMove=0,displayPosition=45,paintedFrame=null,suspended=false,raf=0,lastRender=0,dirty=true,anchorCursor=0,preservePose=false,gesturePainted=false;
 const wrap=n=>(Math.round(n)%count+count)%count;
 const delta=(to,from)=>(to-from+108)%72-36;
 function trim(){
@@ -79,7 +80,7 @@ function paint(n){
  const image=cache.get(n);if(!image||!canvas.width||!canvas.height)return;
  cache.delete(n);cache.set(n,image);
  const p=geometry();ctx.fillStyle='#000';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(image,p.x,p.y,960*p.z,540*p.z);
- paintedFrame=n;detail.hidden=engaged;if(engaged)poster.hidden=true;
+ paintedFrame=n;detail.hidden=engaged||preservePose;if(engaged||preservePose)poster.hidden=true;
 }
 function render(){
  if(!suspended&&!raf)raf=requestAnimationFrame(draw);
@@ -98,6 +99,9 @@ function draw(now){
   const backward=dir&&paintedFrame!==null&&dir*delta(near,paintedFrame)<0&&pointers.size>0;
   if(!backward&&(near!==paintedFrame||dirty||(engaged&&!poster.hidden)))paint(near);
   dirty=false;status.textContent='';
+  if(preservePose&&engaged&&!gesturePainted&&paintedFrame!==null&&Math.abs(delta(paintedFrame,target))<=3){
+   gesturePainted=true;preservePose=false;onGestureFrame({index:paintedFrame});
+  }
  }else if(failedFrames.has(n)){
   status.textContent='No se pudo cargar la vista. Intenta girar de nuevo.';
  }
@@ -111,7 +115,12 @@ function coast(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||Math
 function engage(){suspended=false;engaged=true;dirty=true}
 function rotate(amount){stopInertia();++motion;engage();zoom=1;center={x:.5,y:.5};index=wrap(index+amount);viewPosition=index;root.querySelector('#detail').textContent='Desliza para girar';render()}
 function setZoom(value){stopInertia();viewPosition=wrap(displayPosition);index=viewPosition;engage();const next=Math.max(1,Math.min(3.5,value));if(next<zoom&&zoom>1){const scale=(next-1)/(zoom-1);center={x:.5+(center.x-.5)*scale,y:.5+(center.y-.5)*scale}}zoom=next;render()}
-function reset(){suspended=false;stopInertia();++motion;index=45;viewPosition=45;displayPosition=45;zoom=1;center={x:.5,y:.5};engaged=false;dirty=true;poster.hidden=false;root.querySelector('#detail').hidden=false;root.querySelector('#detail').textContent='Desliza para girar';render()}
+function reset({startAt=introFrame,preservePose:hold=false}={}){
+ suspended=false;stopInertia();++motion;
+ index=viewPosition=displayPosition=wrap(startAt);zoom=1;center={x:.5,y:.5};
+ engaged=false;preservePose=hold;gesturePainted=false;dirty=true;
+ poster.hidden=hold;detail.hidden=hold;detail.textContent='Desliza para girar';render();
+}
 // Internal return to the shared master before changing experience; no pose controls.
 async function centerCamera(){
  stopInertia();const ticket=++motion;engage();const oldZoom=zoom,oldCenter={...center};
@@ -121,8 +130,8 @@ async function centerCamera(){
  return true;
 }
 canvas.onpointerdown=e=>{stopInertia();lastMove=performance.now();failedFrames.clear();++motion;canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});pinch=null;};
-canvas.onpointermove=e=>{if(!pointers.has(e.pointerId))return;const old=pointers.get(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===2){const [a,b]=[...pointers.values()],distance=Math.hypot(a.x-b.x,a.y-b.y);velocity=0;if(pinch)setZoom(zoom*distance/pinch);pinch=distance;return;}pinch=null;const dx=e.clientX-old.x,dy=e.clientY-old.y;if(zoom>1.05){const rect=canvas.getBoundingClientRect(),p=geometry();center.x=Math.max(0,Math.min(1,center.x-dx/rect.width*canvas.width/(960*p.z)));center.y=Math.max(0,Math.min(1,center.y-dy/rect.height*canvas.height/(540*p.z)));engage();render();}else{const now=performance.now(),dt=Math.max(8,now-lastMove);velocity=Math.max(-.045,Math.min(.045,-dx/6.5/dt));lastMove=now;dragBy(-dx/6.5)}};
-canvas.addEventListener('pointerup',e=>{pointers.delete(e.pointerId);pinch=null;if(pointers.size===0&&zoom<=1.05){if(performance.now()-lastMove>100)velocity=0;coast()}});
+canvas.onpointermove=e=>{if(!pointers.has(e.pointerId))return;const old=pointers.get(e.pointerId);if(preservePose&&!engaged&&pointers.size===1&&Math.hypot(e.clientX-old.x,e.clientY-old.y)<5)return;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===2){const [a,b]=[...pointers.values()],distance=Math.hypot(a.x-b.x,a.y-b.y);velocity=0;if(pinch===null){pinch=distance;return}if(preservePose&&!engaged&&Math.abs(distance-pinch)<5)return;setZoom(zoom*distance/pinch);pinch=distance;return;}pinch=null;const dx=e.clientX-old.x,dy=e.clientY-old.y;if(zoom>1.05){const rect=canvas.getBoundingClientRect(),p=geometry();center.x=Math.max(0,Math.min(1,center.x-dx/rect.width*canvas.width/(960*p.z)));center.y=Math.max(0,Math.min(1,center.y-dy/rect.height*canvas.height/(540*p.z)));engage();render();}else{const now=performance.now(),dt=Math.max(8,now-lastMove);velocity=Math.max(-.045,Math.min(.045,-dx/6.5/dt));lastMove=now;dragBy(-dx/6.5)}};
+canvas.addEventListener('pointerup',e=>{pointers.delete(e.pointerId);pinch=null;if(pointers.size===0&&zoom<=1.05){if(performance.now()-lastMove>100)velocity=0;if(!preservePose||engaged)coast()}});
 for(const name of ['pointercancel','lostpointercapture'])canvas.addEventListener(name,e=>{pointers.delete(e.pointerId);pinch=null;if(name==='pointercancel'){stopInertia();if(zoom<=1.05)finishRotation()}});
 
 canvas.onkeydown=e=>{if(['ArrowLeft','ArrowRight','+','-','Home','Escape'].includes(e.key))e.preventDefault();if(e.key==='ArrowLeft')rotate(-1);if(e.key==='ArrowRight')rotate(1);if(e.key==='+')setZoom(zoom+.25);if(e.key==='-')setZoom(zoom-.25);if(e.key==='Home'||e.key==='Escape')centerCamera()};

@@ -1,7 +1,7 @@
 import {mediaSources} from './media-sources.js?v=tasman-porton-aprobado-v3';
 import {createImpactHaptics} from './haptics.js?v=tasman-final-d47c30d06e68';
 import {mediaCues} from './media-cues.js?v=tasman-final-d47c30d06e68';
-import {initSpin,prefetchSpin} from './spin/spin.js?v=kia-giro-fiel-v2';
+import {initSpin,prefetchSpin} from './spin/spin.js?v=kia-intro-360-v1';
 const $=s=>document.querySelector(s),panel=$('#panel'),status=$('#status'),visited=new Set(),video=$('#film');let state='entry',current=null,muted=false,needsAudioGesture=false,impactFired=false,lastMediaTime=0,spin=null,frameCallback=null,playToken=0,navigation=0,spinPreloaded=false;const IMPACT=mediaCues.introImpactSeconds,EXPLORE_AFTER_LANDING=IMPACT+.4,haptics=createImpactHaptics();let waitingForIntroTouch=false,splashTimer=null,splashFadeTimer=null;const splashDuration=3000;let splashStartedAt=null,introStartedAt=null;
 const missions=[{"id":"xtrek","name":"Bloqueo del diferencial","value":"Bloqueo","unit":"del diferencial","text":"Única en su segmento con bloqueo mecánico del diferencial, optimiza la tracción al permitir que ambas ruedas del eje giren a la misma velocidad, facilitando la conducción en terrenos difíciles","chips":"Bloqueo mecánico del diferencial"},{"id":"vadeo","name":"Vadeo","value":"800","unit":"mm","text":"Capacidad de vadeo según versión y condiciones.","chips":"A 7 km/h · Toma de aire elevada"},{"id":"cargo","name":"Carga en el balde","value":"1.2","unit":"toneladas","text":"Carga útil de hasta 1.2 t según versión.","chips":"Rieles ajustables · Gradas laterales"},{"id":"trailer","name":"Remolque","value":"3.5T*","unit":"","text":"Con control integrado de freno de remolque. *Capacidad según versión y condiciones.","chips":"Enganche · Casa rodante"},{"id":"interior","name":"Interior y tecnología","value":"Interior","unit":"y tecnología","text":"Arranca con un toque, carga tu celular sin cables y asegura la camioneta al estacionar.","chips":"Botón de encendido · Cargador inalámbrico · Freno de mano electrónico"}];
 const missionLabels={xtrek:'Bloqueo del diferencial',vadeo:'Vadeo',cargo:'Carga',trailer:'Remolque',interior:'Interior'};
@@ -28,19 +28,29 @@ function captureReturnPose(){
   return true;
  }catch{return false}
 }
+let returnFade=null;
+const SPIN_BASE=new URL('./spin/',import.meta.url);
+const INTRO_ANGLE=45;
+const RETURN_ANGLES={xtrek:46,trailer:46};
+function resetReturnFade(){
+ returnFade?.cancel();returnFade=null;
+}
+function fadeReturnPose(){
+ if(returnPose.hidden||returnFade||(state!=='menu'&&state!=='studio'))return;
+ if(reducedMotion.matches||!returnPose.animate){returnPose.hidden=true;return}
+ const fade=returnPose.animate([{opacity:1},{opacity:0}],{duration:180,easing:'ease-out',fill:'forwards'});
+ returnFade=fade;
+ fade.onfinish=()=>{if(returnFade===fade){returnPose.hidden=true;resetReturnFade()}};
+}
 function setMenuVehicle(){
- const explorer=$('#explorer');
- if(enteredExperience){
-  explorer.hidden=true;
-  explorer.classList.remove('handoff','revealing');
-  const stillReady=!!returnPose.dataset.scene;
-  returnPose.hidden=!stillReady;
-  $('#hero').hidden=stillReady;
-  return;
- }
- returnPose.hidden=true;$('#hero').hidden=true;explorer.hidden=false;
- if($('#poster').dataset.src&&!$('#poster').getAttribute('src'))$('#poster').src=$('#poster').dataset.src;
- if(!spin)spin=initSpin(explorer,new URL('./spin/',import.meta.url));else spin.reset();
+ resetReturnFade();
+ const stillReady=enteredExperience&&!!returnPose.dataset.scene;
+ returnPose.hidden=!stillReady;
+ hero.hidden=true;explorer.hidden=false;
+ if(!spin)spin=initSpin(explorer,SPIN_BASE,{onGestureFrame:fadeReturnPose});
+ // Begin each return at its matched angle, or the Intro’s approved hero angle.
+ const resumeAngle=stillReady?(RETURN_ANGLES[returnPose.dataset.scene]??INTRO_ANGLE):INTRO_ANGLE;
+ spin.reset({startAt:resumeAngle,preservePose:stillReady});
 }
 const stage=$('#scene'),explorer=$('#explorer'),hero=$('#hero');
 let bridge=null,stageMotion=null;
@@ -106,7 +116,7 @@ function onVideoFrame(time){
  if(state!=='intro')return;
  // Landing unlocks the button, without interrupting the intro or its filmed orbit.
  if(time>=EXPLORE_AFTER_LANDING&&!video.seeking){exploreButton.hidden=false;introTapZone.hidden=false;}
- if(time>=2&&video.readyState>=3&&!spinPreloaded){spinPreloaded=true;prefetchSpin(new URL('./spin/',import.meta.url))}
+ if(time>=2&&video.readyState>=3&&video.buffered.length&&video.buffered.end(video.buffered.length-1)-time>=4&&!spinPreloaded){spinPreloaded=true;prefetchSpin(SPIN_BASE)}
 }
 function watchVideoFrames(){
  if(!video.requestVideoFrameCallback||frameCallback!==null)return;
@@ -131,7 +141,7 @@ function activateVideo(scene){
  video.load();
 }
 function stop({keepMedia=false}={}){
- clearBridge();clearStageMotion();
+ clearBridge();clearStageMotion();resetReturnFade();
  hideStartButton();waitingForIntroTouch=false;resumeOnVisible=false;spin?.stop();++playToken;
  video.pause();cancelHaptic();video.hidden=true;
  if(frameCallback!==null){video.cancelVideoFrameCallback?.(frameCallback);frameCallback=null}
@@ -178,7 +188,7 @@ video.addEventListener('error',()=>{
  offerStart();
 });
 video.addEventListener('pointerdown',()=>{if(state==='mission'&&(video.paused||video.error))void requestPlayback({retry:true})});
-function showStudio(){returnPose.hidden=true;++navigation;stop();setState('studio');$('#hero').hidden=true;$('#explorer').hidden=false;if(!spin)spin=initSpin($('#explorer'),new URL('./spin/',import.meta.url));else spin.reset();panel.replaceChildren()}
+function showStudio(){++navigation;stop();setState('studio');setMenuVehicle();panel.replaceChildren()}
 async function centerCamera(){const camera=spin?.getState();if(camera&&(Math.abs((camera.displayPosition-45+108)%72-36)>.02||camera.zoom>1.01||!camera.cameraAtRest))return await spin.center();return true}
 async function menu(){const from=state==='mission'?stage.getBoundingClientRect().height:0;++navigation;stop();setState('menu');setMenuVehicle();panel.innerHTML='<h2 id="menu-title" tabindex="-1">¿Qué quieres explorar?</h2><div class="grid">'+missions.map((m,i)=>`<button data-mission="${i}" aria-label="${m.name}${visited.has(m.id)?' · Explorada':''}" class="${visited.has(m.id)?'is-visited':''}">${missionIcon(m.id)}<span class="mission-label"><span class="card-number">0${i+1}</span><span class="card-name">${missionLabels[m.id]}</span></span></button>`).join('')+'</div>';for(const b of panel.querySelectorAll('[data-mission]'))b.onclick=()=>mission(+b.dataset.mission);easeStageHeight(from)}
 function syncSpeaker(){const quiet=video.muted;const button=$('#sound-toggle');button.dataset.muted=String(quiet);button.setAttribute('aria-label',quiet?'Activar sonido':'Silenciar sonido');button.setAttribute('aria-pressed',String(!quiet))}
@@ -196,9 +206,10 @@ function intro(){++navigation;enteredExperience=false;returnPose.hidden=true;del
 async function mission(i){
  const m=missions[i];if(!m)return;
  const ticket=++navigation;
- if(!enteredExperience&&(state==='studio'||state==='menu'))await centerCamera();
+ if(!enteredExperience&&(state==='studio'||state==='menu')&&returnPose.hidden)await centerCamera();
  if(ticket!==navigation)return;
  const held=[returnPose,explorer,hero].find(el=>!el.hidden)??null;
+ if(held===returnPose)explorer.hidden=true;
  enteredExperience=true;stop();current=i;setState('mission',{holdLayout:!!held});
  const renderPanel=()=>{panel.innerHTML=`<p class="eyebrow">${String(i+1).padStart(2,'0')} / ${String(missions.length).padStart(2,'0')} · ${m.name}</p><h2 class="value">${m.value} <small>${m.unit}</small></h2><p>${m.text}</p><p class="chips">${m.chips}</p>`};
  if(held){held.classList.add('bridge-hold');stage.setAttribute('aria-busy','true');panel.querySelector(`[data-mission="${i}"]`)?.setAttribute('data-pending','true');bridge={held,epoch:mediaEpoch+1,renderPanel,revealed:false}}
@@ -245,4 +256,4 @@ async function loadBookingContact() {
 
 loadBookingContact().catch(() => {});
 splash();
-window.__tasmanExperience={enter:intro,menu:()=>{if(state!=='splash'&&state!=='intro')return menu()},showMission:i=>{if(state!=='splash'&&state!=='intro')return mission(i)},getState:()=>({state,current,openingVideo:!!bridge&&!bridge.revealed,returnPose:returnPose.hidden?null:returnPose.dataset.scene,canSpin:!enteredExperience&&(state==='studio'||state==='menu'),splashDurationMs:splashDuration,splashStartedAt,introStartedAt,impactAt:IMPACT,exploreAfterLandingAt:EXPLORE_AFTER_LANDING,completed:[...visited],impactFired,videoTime:video.currentTime,muted:video.muted,userMuted:muted,waitingForIntroTouch,haptics:haptics.getState(),audioNeedsGesture:needsAudioGesture,mediaVersions:mediaSources,bufferedVideos:activeScene?[{scene:activeScene,readyState:video.readyState,buffered:video.buffered.length?video.buffered.end(0):0}]:[],spin:spin?.getState()})};
+window.__tasmanExperience={enter:intro,menu:()=>{if(state!=='splash'&&state!=='intro')return menu()},showMission:i=>{if(state!=='splash'&&state!=='intro')return mission(i)},getState:()=>({state,current,openingVideo:!!bridge&&!bridge.revealed,returnPose:returnPose.hidden?null:returnPose.dataset.scene,canSpin:state==='studio'||state==='menu',splashDurationMs:splashDuration,splashStartedAt,introStartedAt,impactAt:IMPACT,exploreAfterLandingAt:EXPLORE_AFTER_LANDING,completed:[...visited],impactFired,videoTime:video.currentTime,muted:video.muted,userMuted:muted,waitingForIntroTouch,haptics:haptics.getState(),audioNeedsGesture:needsAudioGesture,mediaVersions:mediaSources,bufferedVideos:activeScene?[{scene:activeScene,readyState:video.readyState,buffered:video.buffered.length?video.buffered.end(0):0}]:[],spin:spin?.getState()})};
