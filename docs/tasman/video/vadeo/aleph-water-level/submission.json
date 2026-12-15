@@ -1,0 +1,13 @@
+{
+  "model": "aleph2",
+  "prompt": "Make the river deeper so the water reaches the upper edges of the tires, just beneath the wheel arches, matching the edited keyframe. Maintain natural water flow and contact around the moving truck. Preserve the truck, camera, surroundings and existing effects.",
+  "source_range": [
+    4,
+    13
+  ],
+  "keyframe_original_time": 7,
+  "keyframe_edit_time": 3,
+  "source_sha256": "e58f181231de2fa26a6313028161e9bd8ff5b2419958102662494065dcf1bf0f",
+  "guide_sha256": "1fd3acc7ef8eaa452f2129d22eb8f0b0fd8e549ac9183a4400cc9c9c8312dc14",
+  "original_sha256": "7658950e7158763001f098f3087d5f428c04755390694baea024263241e4a7d7"
+}
