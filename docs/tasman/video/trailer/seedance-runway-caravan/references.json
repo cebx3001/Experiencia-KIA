@@ -1,0 +1,38 @@
+[
+  {
+    "file": "references/01-01-maestro-estudio.jpg",
+    "sha256": "b59c8eadf8ee4f5c7706a09b170f74cbb9d32739182e1e659e12160939df9bd7"
+  },
+  {
+    "file": "references/02-02-kia-green-36.jpg",
+    "sha256": "3c94cdfc921ed4f15c12a4489ee029365f69a7adcd7328d9ee56b1cbb3ee1180"
+  },
+  {
+    "file": "references/03-03-kia-green-45.jpg",
+    "sha256": "8ec31ffc78368da0673062dbfaab85052010c3ec41179f05058f400597c696b2"
+  },
+  {
+    "file": "references/04-04-kia-green-54.jpg",
+    "sha256": "8d50449b31e5b06f575d7788cfbdcb3b954daa2588b736e4e27abfd5c0259e47"
+  },
+  {
+    "file": "references/05-floor.jpg",
+    "sha256": "f53462c2dbf2443506a4b764a0b46438db4f1d5b4be78de60010aa842728e796"
+  },
+  {
+    "file": "references/06-road.jpg",
+    "sha256": "0bdd6f57fd919856b9cbf1c27810e0950c9adec10e86b38d70157f943670b758"
+  },
+  {
+    "file": "references/07-hitch.jpg",
+    "sha256": "bd21d0a49dd48e8b3ac783747b5eff12cc395d57aebf088eaa91b615e20e857a"
+  },
+  {
+    "file": "references/08-loaded.jpg",
+    "sha256": "aa1f6e1db4ec1a7524fb2bd60a22dc8ff1d03e71870f592ce64e5f946b135899"
+  },
+  {
+    "file": "references/09-side-profile.jpg",
+    "sha256": "7f865a9c4908c5431ee21d41d54634b58861d4c20d9eced45a3e133a506f8db3"
+  }
+]
