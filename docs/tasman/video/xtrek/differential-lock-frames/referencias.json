@@ -1,0 +1,42 @@
+{
+  "source": {
+    "filename": "X-TREK-aprobado.mp4",
+    "sha256": "0477550516af9fd9fed1c690daf19b3d0d75c535bde042b3b5a79563a6ed6ce1",
+    "duration_seconds": 20
+  },
+  "runway": {
+    "endpoint": "/text_to_video",
+    "model": "seedance2_5",
+    "duration": 12,
+    "ratio": "720:1280",
+    "seed": 2026111616,
+    "audio": true,
+    "reference_images": [
+      {
+        "path": "frames/01-estudio.png",
+        "source_timestamp_seconds": 0.0,
+        "role": "Pose de estudio y Cityscape Green",
+        "sha256": "ff8d77edfcc6ac5658383cf7dca15ec830c7c763e9465b54c2eb1d8446fb9fc0"
+      },
+      {
+        "path": "frames/02-armado-holografico.png",
+        "source_timestamp_seconds": 4.5,
+        "role": "Filamentos verdes y armado del entorno",
+        "sha256": "a4e6914887813412f3d62253c93f6c05a64671a32930b425e087ad557f4a6d1f"
+      },
+      {
+        "path": "frames/03-antes-del-ascenso.png",
+        "source_timestamp_seconds": 7.25,
+        "role": "Encuadre, sendero y bosque antes de la maniobra",
+        "sha256": "c56231d9eba48266e574e90bc8fc1c756a55203207fc02e5c0fc341ce386fbd6"
+      },
+      {
+        "path": "frames/04-despues-del-ascenso.png",
+        "source_timestamp_seconds": 13.75,
+        "role": "Apoyos y encuadre después de la maniobra",
+        "sha256": "eacc5b661c244691009dff87c3f183f0eecb9a30fde798c618fd96dd6bdd44e2"
+      }
+    ]
+  },
+  "prompt_file": "Prompt-X-TREK-con-fotogramas-aprobados.txt"
+}

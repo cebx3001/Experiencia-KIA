@@ -1,0 +1,29 @@
+name: Generate X-TREK once from approved still frames
+on:
+  push:
+    branches: [codex/tasman-remolque-casa-rodante]
+    paths: ['.github/workflows/generate-xtrek-runway-approved-stills.yml']
+permissions:
+  contents: write
+concurrency:
+  group: tasman-xtrek-approved-stills
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: codex/tasman-remolque-casa-rodante
+      - run: command -v ffprobe >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+      - name: Generate once or resume the accepted task
+        env:
+          RUNWAY_API_KEY: ${{ secrets.RUNWAY_API }}
+        run: python3 tools/tasman-video/produce_xtrek_runway_frames.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tasman-xtrek-approved-stills
+          path: docs/tasman/video/xtrek/differential-lock-frames/
+          retention-days: 30
