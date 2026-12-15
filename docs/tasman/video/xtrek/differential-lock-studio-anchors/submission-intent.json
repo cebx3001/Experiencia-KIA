@@ -1,0 +1,25 @@
+{
+  "request_sha256": "53608ebfb5afe4d209cfde9239b7db48eb97d1874828eadb6e66c5f4b83a65ae",
+  "source_sha256": "0477550516af9fd9fed1c690daf19b3d0d75c535bde042b3b5a79563a6ed6ce1",
+  "endpoint": "/image_to_video",
+  "image_inputs": [
+    {
+      "path": "estudio-aprobado.png",
+      "sha256": "ff8d77edfcc6ac5658383cf7dca15ec830c7c763e9465b54c2eb1d8446fb9fc0",
+      "position": "first"
+    },
+    {
+      "path": "estudio-aprobado.png",
+      "sha256": "ff8d77edfcc6ac5658383cf7dca15ec830c7c763e9465b54c2eb1d8446fb9fc0",
+      "position": "last"
+    }
+  ],
+  "quoted_credits": 360,
+  "available_credits": 986,
+  "model": "seedance2_5",
+  "duration": 12,
+  "ratio": "720:1280",
+  "seed": 2026111616,
+  "audio": true,
+  "promptText": "One continuous 12-second vertical 9:16 automotive film. The same full, stock Cityscape Green Kia Tasman from the supplied studio master, facing right. The first and last frames match the supplied master exactly.\n\n0–2.7 s: Start with the entire truck, stationary in the exact black studio framing. Hold that view briefly. Fine emerald-green filaments build a forest trail from the tire contacts outward. Reveal dry, pale bedrock and a shallow diagonal washout across the near wheel track, with firm rock supporting the far wheel track. The camera eases open to a slightly side-biased, wheel-height front three-quarter view. The foreground below the near rear tire is low and open so the road directly beneath the tire is in view.\n\n2.7–8.2 s: Lock the camera. The truck crawls steadily uphill from left to right. The front wheels cross the washout first. As the rear axle reaches the dip, the far rear tire stays planted and the near rear tire hangs about 15 cm above the pale rock. Keep a clear, continuous strip of daylight between the bottom of that rear tire and the ground. Show the entire truck advance past the same stationary rock with that rear tire still suspended for about one and a half seconds. Its mechanical rear differential is locked, so the suspended rear tire turns slowly in step with the planted rear tire. The lifted tire then touches down and the truck continues along the trail. Keep the factory suspension, tires and body proportions physically consistent.\n\n8.2–12 s: Once the rear tire has regained contact, dissolve the distant forest and then the trail into fine emerald-green filaments as the camera returns smoothly to the full studio view. Hold the same clean studio pose at the end. Natural gravel, tire and engine sounds, with quiet material sounds during the holographic transitions."
+}
