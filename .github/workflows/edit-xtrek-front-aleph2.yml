@@ -1,0 +1,29 @@
+name: Edit the complete twelve-second X-TREK take with Aleph 2
+on:
+  push:
+    branches: [codex/tasman-remolque-casa-rodante]
+    paths: ['.github/workflows/edit-xtrek-front-aleph2.yml']
+permissions:
+  contents: write
+concurrency:
+  group: tasman-xtrek-front-aleph2
+  cancel-in-progress: false
+jobs:
+  edit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: codex/tasman-remolque-casa-rodante
+      - run: command -v ffprobe >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+      - name: Edit once or resume the existing task
+        env:
+          RUNWAY_API_KEY: ${{ secrets.RUNWAY_API }}
+        run: python3 tools/tasman-video/edit_xtrek_front_aleph2.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tasman-xtrek-front-aleph2
+          path: docs/tasman/video/xtrek/differential-lock-aleph2/
+          retention-days: 30
