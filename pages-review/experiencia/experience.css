@@ -158,3 +158,9 @@ body[data-state=intro] #campaign footer .booking-bonus{line-height:var(--intro-b
 
 /* Keep the frame from the finished experience, separate from the interactive turntable. */
 #return-pose{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;background:#000}
+
+/* The current pose covers the player until it has presented a decoded frame. */
+#scene .bridge-hold{z-index:3;pointer-events:none;background:#000}
+#scene .bridge-hold #detail,#scene .bridge-hold #loading{visibility:hidden}
+#scene.bridge-sizing{flex:none;min-height:0!important}
+[data-mission][data-pending]{cursor:progress}
