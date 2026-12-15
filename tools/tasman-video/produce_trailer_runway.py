@@ -16,7 +16,7 @@ from uuid import uuid4
 import produce_trailer_caravan as trailer
 
 REVISION = trailer.FOLDER
-OUT = REVISION / "runway"
+OUT = REVISION / "runway-aluminio"
 CONFIG = json.loads((REVISION / "production.json").read_text())
 MODEL = "aleph2"
 API = "https://api.dev.runwayml.com/v1"
@@ -81,7 +81,7 @@ def submission():
     if (OUT / "runway-submission.json").exists():
         raise RuntimeError("A submission was attempted already. Check Runway task history before retrying.")
 
-    source = OUT / "source-green-10s.mp4"
+    source = REVISION / "runway/source-green-10s.mp4"
     video = trailer.stream_info(source)["streams"][0]
     if (video["width"], video["height"], video["nb_frames"]) != (1280, 720, "240"):
         raise RuntimeError("Expected the 720p, 240-frame reference.")
@@ -89,7 +89,6 @@ def submission():
     master = REVISION / "references/01-maestro-estudio.jpg"
     guides = [
         (master, 0),
-        (OUT / "assembly-guide.jpg", 222 / 48),
         (OUT / "caravan-guide.jpg", 312 / 48),
         (master, 239 / 24),
     ]
@@ -168,8 +167,9 @@ def main():
     trailer.core.OUT = OUT
     shutil.copyfile(REVISION / "reference-manifest.json", OUT / "reference-manifest.json")
     source = options.conform or OUT / "trailer-caravan-runway-10s.mp4"
-    if options.recover_only:
-        download(read("runway-job.json")["id"], source)
+    if options.recover_only or options.conform is None:
+        job = read("runway-job.json")["id"] if options.recover_only else submission()
+        download(job, source)
         metadata = trailer.stream_info(source)
         trailer.core.write("runway-native-metadata.json", metadata)
         video = next(stream for stream in metadata["streams"] if stream["codec_type"] == "video")
@@ -177,8 +177,6 @@ def main():
         trailer.checkpoint("Archive the accepted Runway render without a new generation",
                            source.name, "runway-result.json", "runway-native-metadata.json")
         return
-    if options.conform is None:
-        download(submission(), source)
     trailer.conform(CONFIG, source)
 
 
