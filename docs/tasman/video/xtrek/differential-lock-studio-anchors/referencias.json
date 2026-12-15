@@ -1,0 +1,28 @@
+{
+  "source": {
+    "filename": "X-TREK-aprobado.mp4",
+    "sha256": "0477550516af9fd9fed1c690daf19b3d0d75c535bde042b3b5a79563a6ed6ce1"
+  },
+  "prompt_file": "prompt.txt",
+  "native_filename": "Tasman-Bloqueo-Diferencial-anclas-12s.mp4",
+  "runway": {
+    "endpoint": "/image_to_video",
+    "model": "seedance2_5",
+    "duration": 12,
+    "ratio": "720:1280",
+    "seed": 2026111616,
+    "audio": true,
+    "frame_images": [
+      {
+        "path": "estudio-aprobado.png",
+        "sha256": "ff8d77edfcc6ac5658383cf7dca15ec830c7c763e9465b54c2eb1d8446fb9fc0",
+        "position": "first"
+      },
+      {
+        "path": "estudio-aprobado.png",
+        "sha256": "ff8d77edfcc6ac5658383cf7dca15ec830c7c763e9465b54c2eb1d8446fb9fc0",
+        "position": "last"
+      }
+    ]
+  }
+}
