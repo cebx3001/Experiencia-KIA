@@ -1,0 +1,45 @@
+{
+  "model": "seedance2_5",
+  "duration": 10,
+  "ratio": "1280:720",
+  "seed": 2026111506,
+  "promptText": "Create one continuous premium automotive commercial in a 16:9 cinematic frame. Reference 1 is the exact black studio master, including the settled three-quarter pose, lighting, framing, wheels and paint. Images 2–4 show the original stock Cityscape Green Kia Tasman. Images 5–9 are the five ordered storyboard stills for the road reveal, front three-quarter to pure side profile camera motion, trailer build and the final loaded driving composition. These are references for one continuous shot. The pickup and trailer face and travel to screen right. The Tasman retains its stock grille, hood, lights, arches, wheels, flatbed and paint.\n\n0–2.7 seconds. Start on the studio master. From the tire contacts under and around the Tasman, fine green lines progressively form the asphalt of one straight highway. The road surface, lane markings and low roadside barrier take shape first. The camera steadily pulls back and shifts toward a true 90-degree side view, perpendicular to the highway, framed wide with room for the whole full-size caravan on the left. In the distance assemble an open landscape with grasses, low rolling hills and a natural late afternoon sky in separated depth layers. Natural landscape colors; every holographic line and particle is subtle pale green. Spacious open highway, no forest, no skyscrapers. Keep the moving Tasman aligned in its lane and grounded with wheels rotating.\n\n2.7–6.0 seconds. As the camera reaches lateral profile, the tow coupling takes shape in direct contact with the rear tow point. A full-size photorealistic rounded silver aluminum tandem-axle caravan behind it builds from fine green mesh to real aluminum panels, glass, chassis and tires. One consistent single rigid tow bar clearly connects the two. Reveal the enclosed caravan cabin, windows and door from contours to aluminum and glass in layers. The cabin retains its real dimensions and proportions. Show the whole combination, uninterrupted, with the trailer fixed directly behind the Tasman and all tires rolling on the same level plane; the trailer wheels rotate only as the roadway moves. No gold particles or sparks.\n\n6.0–7.7 seconds. Hold a clean pure side travel shot with the entire Tasman, tow bar and materialized caravan visible, rolling together towards the right. Use the lateral composition and small scale variation of the storyboard. The wheels and road marks show forward movement. Grasses and hills move in natural parallax.\n\n7.7–10.0 seconds. Outer hills, foreground roadside and markings begin to dissolve into green lines and particles in order from far to near. The caravan cabin, chassis and coupling disassemble last, as parts of the same projection. Smoothly push in and turn forward to the original studio angle while the single Tasman settles naturally. End on the same full-scale three-quarter master in the black studio, matching the first frame for the visual edit. No cuts, mirrored travel, ghosted duplicate silhouettes or teleports.\n\nSound only. Small dry grains and physical clicks during assembly and disassembly, low diesel engine and asphalt rolling, a short dry metallic coupling latch as it locks, subtle caravan and trailer running gear, open air. Fade into quiet studio. No music, speech or on-screen titles.\n",
+  "references": [
+    {
+      "file": "references/01-01-maestro-estudio.jpg",
+      "sha256": "b59c8eadf8ee4f5c7706a09b170f74cbb9d32739182e1e659e12160939df9bd7"
+    },
+    {
+      "file": "references/02-02-kia-green-36.jpg",
+      "sha256": "3c94cdfc921ed4f15c12a4489ee029365f69a7adcd7328d9ee56b1cbb3ee1180"
+    },
+    {
+      "file": "references/03-03-kia-green-45.jpg",
+      "sha256": "8ec31ffc78368da0673062dbfaab85052010c3ec41179f05058f400597c696b2"
+    },
+    {
+      "file": "references/04-04-kia-green-54.jpg",
+      "sha256": "8d50449b31e5b06f575d7788cfbdcb3b954daa2588b736e4e27abfd5c0259e47"
+    },
+    {
+      "file": "references/05-floor.jpg",
+      "sha256": "f53462c2dbf2443506a4b764a0b46438db4f1d5b4be78de60010aa842728e796"
+    },
+    {
+      "file": "references/06-road.jpg",
+      "sha256": "0bdd6f57fd919856b9cbf1c27810e0950c9adec10e86b38d70157f943670b758"
+    },
+    {
+      "file": "references/07-hitch.jpg",
+      "sha256": "bd21d0a49dd48e8b3ac783747b5eff12cc395d57aebf088eaa91b615e20e857a"
+    },
+    {
+      "file": "references/08-loaded.jpg",
+      "sha256": "aa1f6e1db4ec1a7524fb2bd60a22dc8ff1d03e71870f592ce64e5f946b135899"
+    },
+    {
+      "file": "references/09-side-profile.jpg",
+      "sha256": "7f865a9c4908c5431ee21d41d54634b58861d4c20d9eced45a3e133a506f8db3"
+    }
+  ]
+}
