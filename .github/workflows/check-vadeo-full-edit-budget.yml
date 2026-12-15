@@ -1,0 +1,39 @@
+name: Check full Vadeo edit budget without editing
+on:
+  push:
+    branches: [codex/tasman-remolque-casa-rodante]
+    paths: ['.github/workflows/check-vadeo-full-edit-budget.yml']
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: codex/tasman-remolque-casa-rodante
+      - name: Read balance only
+        env:
+          RUNWAY_API_KEY: ${{ secrets.RUNWAY }}
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          from pathlib import Path
+          sys.path.insert(0, 'tools/tasman-video')
+          import produce_trailer_runway as runway
+          folder = Path('docs/tasman/video/vadeo/aleph-full-edit')
+          runway.trailer.core.OUT = folder
+          balance = runway.api('/organization')['creditBalance']
+          report = {'available_credits': balance, 'quoted_seconds': 20,
+                    'required_credits': 560, 'required_usd': 5.60,
+                    'generation_submitted': False, 'credit_shortfall': max(0, 560-balance)}
+          (folder/'budget-check.json').write_text(json.dumps(report, indent=2)+'\n')
+          print(json.dumps(report))
+          PY
+      - name: Archive balance report
+        run: |
+          git add docs/tasman/video/vadeo/aleph-full-edit/budget-check.json
+          if ! git diff --cached --quiet; then
+            git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Record balance for full Vadeo edit without submitting a task"
+            git push origin HEAD:refs/heads/codex/tasman-remolque-casa-rodante
+          fi
