@@ -1,0 +1,28 @@
+name: Edit full native Vadeo master with Aleph
+on:
+  push:
+    branches: [codex/tasman-remolque-casa-rodante]
+    paths: ['.github/workflows/edit-tasman-vadeo-native-master.yml']
+permissions:
+  contents: write
+concurrency:
+  group: tasman-vadeo-native-master
+  cancel-in-progress: false
+jobs:
+  edit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: codex/tasman-remolque-casa-rodante
+      - run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+      - name: Submit one prompt-only edit of the entire master
+        env:
+          RUNWAY_API_KEY: ${{ secrets.RUNWAY }}
+        run: python3 tools/tasman-video/edit_vadeo_native_master.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tasman-vadeo-native-master
+          path: docs/tasman/video/vadeo/aleph-native-master/
