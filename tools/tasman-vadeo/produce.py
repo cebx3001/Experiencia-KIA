@@ -17,6 +17,8 @@ SCENE = sys.argv[1] if __name__ == '__main__' and len(sys.argv) > 1 else 'vadeo'
 if SCENE not in ('vadeo', 'storm', 'trailer', 'cargo', 'interior', 'xtrek'):
     raise ValueError('Escena no configurada')
 OUT = VIDEO / SCENE
+if SCENE == 'vadeo' and sys.argv[2:] == ['seedance-cityscape']:
+    OUT = OUT / 'seedance-cityscape'
 MASTER = VIDEO / 'intro/master.png'
 
 
@@ -222,6 +224,8 @@ def run():
         for field in ('duration', 'resolution', 'aspect_ratio'):
             if config[field] not in model[f'supported_{field}s']:
                 raise RuntimeError('Parámetro no disponible: ' + field)
+        if not {'first_frame', 'last_frame'}.issubset(model.get('supported_frame_images') or []):
+            raise RuntimeError('El modelo ya no admite ambos fotogramas maestros')
         core.write('budget-preflight.json', budget.preflight(SCENE, config['duration'], key, model))
         core.write('submission-intent.json', {'request_sha256': request_hash})
         try:
@@ -247,6 +251,11 @@ def run():
         job = json.loads(core.request(status_url, authenticated=True))
     raw = OUT / f'{SCENE}-source.mp4'
     raw.write_bytes(core.request(status_url + '/content', authenticated=True))
+    if config.get('review_native_before_delivery'):
+        scores = check_raw_endpoints(raw, config)
+        core.write('native-review.json', {'raw_endpoint_similarity': scores,
+                                          'visual_review': 'REQUIRED BEFORE DELIVERY'})
+        return
     process(config, raw)
 
 

@@ -6,7 +6,7 @@
   "scene_limits": {
     "intro": 6,
     "xtrek": 10,
-    "vadeo": 6,
+    "vadeo": 9,
     "storm": 8,
     "cargo": 5.5,
     "trailer": 2.5,
@@ -32,7 +32,7 @@
     "storm": 3,
     "xtrek": 2,
     "cargo": 2,
-    "vadeo": 2
+    "vadeo": 3
   },
   "client_corrections_20261116": {
     "scenes": [
@@ -50,6 +50,12 @@
     "single_generation_only": true,
     "reason": "Client requested a continuous visible camera return and removal of the transient roof device; original clip jumps from distant action to master.",
     "xtrek": "Preserve current video byte for byte at client request.",
+    "total_ceiling_unchanged": 45
+  },
+  "client_vadeo_cityscape_depth": {
+    "maximum_new_reserved_usd": 3,
+    "single_generation_only": true,
+    "reason": "Client requested one Seedance recreation using the same Vadeo setup, Cityscape Green paint, emerald reconstruction and deeper water.",
     "total_ceiling_unchanged": 45
   }
 }

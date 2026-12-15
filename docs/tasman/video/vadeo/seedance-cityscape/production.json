@@ -1,0 +1,32 @@
+{
+  "state": "ONE CLIENT-AUTHORIZED CITYSCAPE GREEN AND DEEP-WATER VADEO GENERATION",
+  "generation_enabled": true,
+  "model_id": "bytedance/seedance-2.5",
+  "duration": 12,
+  "resolution": "720p",
+  "aspect_ratio": "9:16",
+  "generate_audio": true,
+  "seed": 2026111617,
+  "master_sha256": "3417854db8f1997061efbf7979feb294b5318158802bc47040a437456946ac79",
+  "vertical_master_sha256": "5300bb9a1be7929ef71b9b4fb593ff5ce3f855b4b99826ea91bd08833b9daee8",
+  "identity_mode": "approved_master_only",
+  "editorial_delivery_seconds": 20,
+  "reserve_usd": 3.0,
+  "maximum_new_charge_reserved_usd": 3.0,
+  "automatic_paid_retry": false,
+  "correction_round": "client-20261116-vadeo-return",
+  "reference_commit": "a2dd63c",
+  "approved_reference_files": [
+    {
+      "path": "vadeo/seedance-cityscape/references/approved-tasman-view-45.jpg",
+      "kind": "image",
+      "sha256": "f87f4fd4e200ff18758d8a99b3d26d9491b91e7e0d7531b71554e81e6cc64f44"
+    },
+    {
+      "path": "vadeo/seedance-cityscape/references/approved-tasman-view-36.jpg",
+      "kind": "image",
+      "sha256": "ae8ee6aa7a62c44402b2eb9c8c5f5d1672022a1ce11d5e178a1ff030cec2083f"
+    }
+  ],
+  "review_native_before_delivery": true
+}
