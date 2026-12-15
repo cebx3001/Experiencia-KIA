@@ -1,0 +1,14 @@
+{
+  "request_sha256": "d229e0eead76915d4b36a35499f4c5e2ae8f6ae3880b520ce40650707cf8f4a0",
+  "input_sha256": "14207ce4fe54517565d27697033bffee5c47eb9bc4ef07d084c303c29255c8fa",
+  "source_sha256": "0477550516af9fd9fed1c690daf19b3d0d75c535bde042b3b5a79563a6ed6ce1",
+  "guide_sha256": "de58db130effb30e3042588ffd254eab4098bef5c595b9bdcf59053cb79df05b",
+  "keyframe_seconds": [
+    0,
+    6.75,
+    11.958333333333334
+  ],
+  "source_filter": "crop=720:405:0:414,scale=1280:720:flags=lanczos,setsar=1,setpts=0.6*(PTS-STARTPTS),fps=24",
+  "model": "aleph2",
+  "promptText": "Edit the approved shot only during the uphill maneuver around 6.75 seconds. The near-side front tire lifts clearly into the air. Show a distinct air gap beneath its tread while the Tasman visibly continues forward. Both rear tires and the other front tire stay firmly planted throughout. With the mechanical rear differential locked, the rear wheels maintain traction and drive the truck forward while that one front tire is suspended. Then the lifted tire returns to the ground. Preserve the full truck in the original framing, the existing terrain, continuous camera motion, Cityscape Green paint, emerald holograms and original studio opening and closing."
+}
