@@ -1,7 +1,7 @@
 import {mediaSources} from './media-sources.js?v=tasman-entrega-aprobada-v2';
 import {createImpactHaptics} from './haptics.js?v=tasman-final-d47c30d06e68';
 import {mediaCues} from './media-cues.js?v=tasman-final-d47c30d06e68';
-import {initSpin,prefetchSpin} from './spin/spin.js?v=kia-giro-fluido-v1';
+import {initSpin,prefetchSpin} from './spin/spin.js?v=kia-giro-fiel-v2';
 const $=s=>document.querySelector(s),panel=$('#panel'),status=$('#status'),visited=new Set(),video=$('#film');let state='entry',current=null,muted=false,needsAudioGesture=false,impactFired=false,lastMediaTime=0,spin=null,frameCallback=null,playToken=0,navigation=0,spinPreloaded=false;const IMPACT=mediaCues.introImpactSeconds,EXPLORE_AFTER_LANDING=IMPACT+.4,haptics=createImpactHaptics();let waitingForIntroTouch=false,splashTimer=null,splashFadeTimer=null;const splashDuration=3000;let splashStartedAt=null,introStartedAt=null;
 const missions=[{"id":"xtrek","name":"Bloqueo del diferencial","value":"Bloqueo","unit":"del diferencial","text":"Única en su segmento con bloqueo mecánico del diferencial, optimiza la tracción al permitir que ambas ruedas del eje giren a la misma velocidad, facilitando la conducción en terrenos difíciles","chips":"Bloqueo mecánico del diferencial"},{"id":"vadeo","name":"Vadeo","value":"800","unit":"mm","text":"Capacidad de vadeo según versión y condiciones.","chips":"A 7 km/h · Toma de aire elevada"},{"id":"cargo","name":"Carga en el balde","value":"1.2","unit":"toneladas","text":"Carga útil de hasta 1.2 t según versión.","chips":"Rieles ajustables · Gradas laterales"},{"id":"trailer","name":"Remolque","value":"3.5T*","unit":"","text":"Con control integrado de freno de remolque. *Capacidad según versión y condiciones.","chips":"Enganche · Casa rodante"},{"id":"interior","name":"Interior y tecnología","value":"Interior","unit":"y tecnología","text":"Arranca con un toque, carga tu celular sin cables y asegura la camioneta al estacionar.","chips":"Botón de encendido · Cargador inalámbrico · Freno de mano electrónico"}];
 const missionLabels={xtrek:'Bloqueo del diferencial',vadeo:'Vadeo',cargo:'Carga',trailer:'Remolque',interior:'Interior'};
@@ -32,7 +32,7 @@ function onVideoFrame(time){
  if(state!=='intro')return;
  // Landing unlocks the button, without interrupting the intro or its filmed orbit.
  if(time>=EXPLORE_AFTER_LANDING&&!video.seeking){exploreButton.hidden=false;introTapZone.hidden=false;}
- if(time>=13.5&&!spinPreloaded){spinPreloaded=true;prefetchSpin(new URL('./spin/',import.meta.url))}
+ if(time>=2&&video.readyState>=3&&!spinPreloaded){spinPreloaded=true;prefetchSpin(new URL('./spin/',import.meta.url))}
 }
 function watchVideoFrames(){
  if(!video.requestVideoFrameCallback||frameCallback!==null)return;

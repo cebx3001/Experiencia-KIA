@@ -1,25 +1,33 @@
-let preloadPromise;
 const assetRevision=new URL(import.meta.url).searchParams.get('v');
+const normalized=n=>(Math.round(n)%72+72)%72;
+const anchors=[0,-4,4,-8,8,-24,24,36,-16,16,-32,32,-12,12,-20,20,-28,28].map(n=>normalized(45+n));
+const warmed=new Map(),warming=new Map();
+let preloader=null;
 function asset(path,base){const url=new URL(path,base);if(assetRevision)url.searchParams.set('v',assetRevision);return url}
+function urlFor(n,base){return asset('scan-frames/'+String(n).padStart(2,'0')+'.webp',base)}
 export function prefetchSpin(base){
- if(!preloadPromise)preloadPromise=new Promise(resolve=>{
-  const image=new Image();
-  image.onload=()=>resolve(image);
-  image.onerror=()=>{preloadPromise=null;resolve(null)};
-  image.src=asset('rotation.webp',base);
- });
- return preloadPromise;
+ if(preloader||navigator.connection?.saveData||/^(slow-)?2g$/.test(navigator.connection?.effectiveType||''))return preloader;
+ const queue=[...anchors];
+ const worker=async()=>{while(queue.length&&!document.hidden){
+  const n=queue.shift(), key=urlFor(n,base).href;
+  const work=(async()=>{try{
+   const response=await fetch(key,{priority:'low',cache:'force-cache'});
+   if(response.ok){const blob=await response.blob();warmed.set(key,blob);return blob}
+  }catch{}})();
+  warming.set(key,work);
+  await work;warming.delete(key);
+ }};
+ return preloader=Promise.all([worker(),worker(),worker()]);
 }
 export function initSpin(root=document,base=new URL('.',import.meta.url)){
 const canvas=root.querySelector('#car'),ctx=canvas.getContext('2d',{alpha:false}),poster=root.querySelector('#poster'),status=root.querySelector('#loading'),detail=root.querySelector('#detail'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
-const count=72,maxDecoded=24,maxPending=4,cache=new Map(),pending=new Map(),failedFrames=new Set();
-let index=45,zoom=1,center={x:.5,y:.5},engaged=false,pointers=new Map(),pinch=null,motion=0,viewPosition=45,inertia=0,velocity=0,lastMove=0,displayPosition=45,paintedFrame=null,suspended=false,raf=0,lastRender=0,dirty=true,atlas=null,paintedPreview=false;
-prefetchSpin(base).then(image=>{atlas=image;dirty=true;render()});
+const count=72,maxDecoded=26,maxPending=4,cache=new Map(),pending=new Map(),failedFrames=new Set();
+let index=45,zoom=1,center={x:.5,y:.5},engaged=false,pointers=new Map(),pinch=null,motion=0,viewPosition=45,inertia=0,velocity=0,lastMove=0,displayPosition=45,paintedFrame=null,suspended=false,raf=0,lastRender=0,dirty=true,anchorCursor=0;
 const wrap=n=>(Math.round(n)%count+count)%count;
 const delta=(to,from)=>(to-from+108)%72-36;
 function trim(){
  while(cache.size>maxDecoded){
-  const victim=[...cache.keys()].find(n=>n!==paintedFrame&&n!==wrap(viewPosition)&&n!==45);
+  const victim=[...cache.keys()].find(n=>n!==paintedFrame&&n!==wrap(viewPosition)&&!anchors.includes(n));
   if(victim===undefined)return;
   cache.get(victim).close();cache.delete(victim);
  }
@@ -30,9 +38,15 @@ function frame(n,priority){
  pending.set(n,controller);
  (async()=>{
   try{
-   const response=await fetch(asset('scan-frames/'+String(n).padStart(2,'0')+'.webp',base),{signal:controller.signal,priority,cache:'force-cache'});
-   if(!response.ok)throw Error('No se pudo cargar esa vista');
-   const blob=await response.blob();
+   const url=urlFor(n,base).href;
+   let blob=warmed.get(url)||await warming.get(url);
+   if(controller.signal.aborted)return;
+   if(!blob){
+    const response=await fetch(url,{signal:controller.signal,priority,cache:'force-cache'});
+    if(!response.ok)throw Error('No se pudo cargar esa vista');
+    blob=await response.blob();
+   }
+   warmed.delete(url);
    const image=typeof createImageBitmap==='function'?await createImageBitmap(blob):await new Promise((resolve,reject)=>{
     const url=URL.createObjectURL(blob),img=new Image();
     img.onload=()=>{URL.revokeObjectURL(url);img.close=()=>{};resolve(img)};
@@ -49,21 +63,23 @@ function frame(n,priority){
  })();
 }
 function warm(target,direction){
- const wanted=[target,...(direction?[1,2,-1,3,-2,4,5,-3,6].map(n=>wrap(target+n*direction)):[1,-1,2,-2,3,-3,4,-4,5,-5,6,-6].map(n=>wrap(target+n)))];
- if(!cache.has(target)&&!pending.has(target)&&!failedFrames.has(target)&&pending.size>=maxPending){
-  const victim=[...pending.keys()].sort((a,b)=>Math.abs(delta(target,b))-Math.abs(delta(target,a)))[0];
-  if(Math.abs(delta(target,victim))>=5){pending.get(victim).abort();pending.delete(victim)}
+ // Reserve two slots for the exact angle and the next likely angle.
+ frame(target,'high');
+ if(direction){frame(wrap(target+2*direction),'high');frame(wrap(target+direction),'low')}
+ const idle=!pointers.size&&!inertia;
+ if(idle){
+  while(pending.size<maxPending&&anchorCursor<anchors.length){const n=anchors[anchorCursor++];frame(n,'low')}
+ }else if(pending.size<maxPending){
+  const n=anchors.find(n=>!cache.has(n)&&!pending.has(n)&&warmed.has(urlFor(n,base).href));
+  if(n!==undefined)frame(n,'low');
  }
- for(const [i,n] of wanted.entries())frame(n,i===0?'high':'low');
 }
 function geometry(){const w=canvas.width,h=canvas.height,base=w/960,z=base*zoom;return {z,x:w/2-center.x*960*z,y:h/2-center.y*540*z}}
-function paint(n,preview){
- const image=preview?atlas:cache.get(n);if(!image||!canvas.width||!canvas.height)return;
- if(!preview){cache.delete(n);cache.set(n,image)}
- const p=geometry();ctx.fillStyle='#000';ctx.fillRect(0,0,canvas.width,canvas.height);
- if(preview)ctx.drawImage(image,(n%8)*448,Math.floor(n/8)*252,448,252,p.x,p.y,960*p.z,540*p.z);
- else ctx.drawImage(image,p.x,p.y,960*p.z,540*p.z);
- paintedFrame=n;paintedPreview=preview;detail.hidden=engaged;if(engaged)poster.hidden=true;
+function paint(n){
+ const image=cache.get(n);if(!image||!canvas.width||!canvas.height)return;
+ cache.delete(n);cache.set(n,image);
+ const p=geometry();ctx.fillStyle='#000';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(image,p.x,p.y,960*p.z,540*p.z);
+ paintedFrame=n;detail.hidden=engaged;if(engaged)poster.hidden=true;
 }
 function render(){
  if(!suspended&&!raf)raf=requestAnimationFrame(draw);
@@ -74,20 +90,19 @@ function draw(now){
  const difference=delta(viewPosition,displayPosition),dir=Math.sign(difference);
  const next=Math.abs(difference)<.18||pointers.size>0||reduced.matches?viewPosition:(displayPosition+dir*Math.min(Math.abs(difference),Math.max(.7,Math.abs(difference)*.45)*dt/16.7)+72)%72;
  const n=wrap(next),target=wrap(viewPosition);
- const moving=!!inertia||(pointers.size>0&&zoom<=1.05)||Math.abs(delta(viewPosition,next))>.18;
- if(atlas){if(!moving||zoom>1.05){frame(n,'high');if(n===45)warm(n,0)}}
- else warm(n,dir||Math.sign(velocity));
- const preview=!!atlas&&(moving&&zoom<=1.05||!cache.has(n));
- const available=preview||cache.has(n);
- if(available){
+ warm(n,dir||Math.sign(velocity));
+ const exact=cache.has(n);
+ const near=exact?n:[...cache.keys()].reduce((best,i)=>best===null||Math.abs(delta(i,n))<Math.abs(delta(best,n))?i:best,null);
+ if(near!==null){
   displayPosition=next;
-  if(n!==paintedFrame||preview!==paintedPreview||dirty||(engaged&&!poster.hidden))paint(n,preview);
+  const backward=dir&&paintedFrame!==null&&dir*delta(near,paintedFrame)<0&&pointers.size>0;
+  if(!backward&&(near!==paintedFrame||dirty||(engaged&&!poster.hidden)))paint(near);
   dirty=false;status.textContent='';
  }else if(failedFrames.has(n)){
-  if(cache.has(target)){displayPosition=viewPosition;paint(target)}
-  else if(failedFrames.has(target)){viewPosition=displayPosition;index=wrap(displayPosition);status.textContent='No se pudo cargar la vista. Intenta girar de nuevo.'}
- }else if(dirty&&paintedFrame!==null){paint(paintedFrame,paintedPreview);dirty=false}
- if(available&&Math.abs(delta(viewPosition,displayPosition))>.02)render();
+  status.textContent='No se pudo cargar la vista. Intenta girar de nuevo.';
+ }
+ if((exact||near!==null)&&Math.abs(delta(viewPosition,displayPosition))>.02)render();
+ if(n!==target&&pending.size<maxPending)frame(target,'high');
 }
 function stopInertia(){cancelAnimationFrame(inertia);inertia=0;velocity=0}
 function dragBy(amount){engage();zoom=1;center={x:.5,y:.5};viewPosition=(viewPosition+amount+7200)%72;index=wrap(viewPosition);render()}
@@ -123,9 +138,9 @@ window.addEventListener('pagehide',event=>{
  pending.clear();for(const image of cache.values())image.close();cache.clear();
 });
 window.tasmanSpin={reset,center:centerCamera,stop:()=>{
- ++motion;suspended=true;viewPosition=displayPosition;stopInertia();pointers.clear();pinch=null;cancelAnimationFrame(raf);raf=0;
+ ++motion;suspended=true;viewPosition=displayPosition;anchorCursor=0;stopInertia();pointers.clear();pinch=null;cancelAnimationFrame(raf);raf=0;
  for(const controller of pending.values())controller.abort();pending.clear();
-},getState:()=>({index:wrap(displayPosition),desiredIndex:index,viewPosition,displayPosition,renderMode:'whole-frame',zoom,center:{...center},atlasReady:!!atlas,usingPreview:paintedPreview,decodedFrames:cache.size,pendingFrames:pending.size,engaged,isCoasting:!!inertia,cameraAtRest:!inertia&&Math.abs(delta(viewPosition,displayPosition))<.02})};
+},getState:()=>({index:paintedFrame??wrap(displayPosition),desiredIndex:index,viewPosition,displayPosition,renderMode:'whole-frame',zoom,center:{...center},exactAngle:paintedFrame===wrap(displayPosition),decodedFrames:cache.size,pendingFrames:pending.size,engaged,isCoasting:!!inertia,cameraAtRest:!inertia&&Math.abs(delta(viewPosition,displayPosition))<.02})};
 reset();
 
 return window.tasmanSpin;
