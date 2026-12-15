@@ -20,8 +20,30 @@ jobs:
       - run: command -v ffprobe >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
       - name: Generate the native twelve-second take once
         env:
-          OPENROUTER_API_KEY: ${{ secrets.OPEN_ROUTER_ACCESS || secrets.OPENROUTER_API_KEY || secrets.OPENROUTER_ }}
-        run: python3 tools/tasman-vadeo/produce.py vadeo seedance-cityscape
+          ORIGINAL_ROUTER_SECRET: ${{ secrets.OPEN_ROUTER_ACCESS }}
+          STANDARD_ROUTER_SECRET: ${{ secrets.OPENROUTER_API_KEY }}
+          ALTERNATE_ROUTER_SECRET: ${{ secrets.OPENROUTER_ }}
+        run: |
+          for slot in ORIGINAL_ROUTER_SECRET STANDARD_ROUTER_SECRET ALTERNATE_ROUTER_SECRET; do
+            candidate="${!slot}"
+            if [[ -z "$candidate" ]]; then
+              echo "$slot: empty"
+              continue
+            fi
+            status=$(curl -sS --max-time 20 -o /dev/null -w '%{http_code}' \
+              -H "Authorization: Bearer $candidate" https://openrouter.ai/api/v1/key)
+            echo "$slot: HTTP $status"
+            if [[ "$status" == 200 ]]; then
+              export OPENROUTER_API_KEY="$candidate"
+              break
+            fi
+          done
+          if [[ -z "${OPENROUTER_API_KEY:-}" ]]; then
+            echo "::error::No configured OpenRouter secret passed the read-only credential check."
+            exit 1
+          fi
+          rm -f docs/tasman/video/vadeo/seedance-cityscape/{api-error,status}.json
+          python3 tools/tasman-vadeo/produce.py vadeo seedance-cityscape
       - name: Archive output and receipts for review
         if: always()
         uses: actions/upload-artifact@v4
@@ -34,7 +56,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add docs/tasman/video/vadeo/seedance-cityscape/*.json
+          git add -A -- 'docs/tasman/video/vadeo/seedance-cityscape/*.json' 'docs/tasman/video/vadeo/seedance-cityscape/*.mp4'
           if ! git diff --cached --quiet; then
             git commit -m 'Archive Cityscape Green Vadeo generation receipt'
             git push origin HEAD:refs/heads/codex/tasman-remolque-casa-rodante
