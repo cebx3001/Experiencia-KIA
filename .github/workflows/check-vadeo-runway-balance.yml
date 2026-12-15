@@ -1,0 +1,22 @@
+name: Check Runway credits for the Vadeo take
+on:
+  push:
+    branches: [codex/tasman-remolque-casa-rodante]
+    paths: ['.github/workflows/check-vadeo-runway-balance.yml']
+permissions: {}
+jobs:
+  balance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Read the organization balance without generating
+        env:
+          RUNWAY_API_KEY: ${{ secrets.RUNWAY_API }}
+        run: |
+          if [[ -z "$RUNWAY_API_KEY" ]]; then
+            echo "::error::GitHub Actions did not receive Runway_api."
+            exit 1
+          fi
+          curl -fsS --max-time 20 -H "Authorization: Bearer $RUNWAY_API_KEY" \
+            -H 'X-Runway-Version: 2024-11-06' https://api.dev.runwayml.com/v1/organization |
+            jq -e '{available_credits: .creditBalance, required_credits: 360}'
