@@ -1,4 +1,4 @@
-import {mediaSources} from './media-sources.js?v=tasman-entrega-aprobada-v2';
+import {mediaSources} from './media-sources.js?v=tasman-porton-aprobado-v3';
 import {createImpactHaptics} from './haptics.js?v=tasman-final-d47c30d06e68';
 import {mediaCues} from './media-cues.js?v=tasman-final-d47c30d06e68';
 import {initSpin,prefetchSpin} from './spin/spin.js?v=kia-giro-fiel-v2';

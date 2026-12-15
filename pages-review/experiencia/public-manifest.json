@@ -1,9 +1,9 @@
 {
-  "release": "tasman-entrega-aprobada-v2",
+  "release": "tasman-porton-aprobado-v3",
   "clips": {
     "intro": {
-      "file": "media/intro.be88d18808f37c66.mp4",
-      "sha256": "be88d18808f37c6642860237f930add91eb617f05ad1c46a518b36398aebcfeb",
+      "file": "media/intro.f377d233cc840c05.mp4",
+      "sha256": "f377d233cc840c05ec8657cf7e67ea7cc498a6448401122f8606d0b2cbf5421e",
       "reviewVersion": "aprobacion-final",
       "label": "Versión aprobada"
     },
@@ -20,8 +20,8 @@
       "label": "Versión aprobada"
     },
     "cargo": {
-      "file": "media/cargo.16a7cd98b421f579.mp4",
-      "sha256": "16a7cd98b421f579d7820aba1cd86115abebfd9f6cd9abb4203e6a2e90290e27",
+      "file": "media/cargo.868d1c5be5763fc9.mp4",
+      "sha256": "868d1c5be5763fc921ac8a306afd0ae4883c3242545ef46994fda365df98a087",
       "reviewVersion": "aprobacion-final",
       "label": "Versión aprobada"
     },
@@ -41,20 +41,20 @@
   "files": {
     "contacto.txt": "e0f0c7906c69e691f95ae707ae288766a21fac9fdfd19ef3b4b90ac555cb0efd",
     "experience.css": "bbc423afff4d7bb852e4018a3c421082f77c8cfe24eca7094bcd1af3647ad19b",
-    "experience.js": "0329a87c5c6192818805eccc9514e44647af91e83f624002d32a58bcd0715663",
+    "experience.js": "f78a130b337ca8ae037cce16208febbb87ae2c00721d61266e4f1a69e0792aeb",
     "explorer.css": "55215f0766c4ff2f9d742fceea24280bbf94e557dbf99afacfdb8b8944c830e1",
     "fonts/KiaSignatureBold-latin.woff2": "d105c55cec2353cebbd0a48771ba6acdcf2ee453eb5955b6252918001a878763",
     "fonts/KiaSignatureLight-latin.woff2": "3634c7c798ddab6fddbd567abf9bf2f69c99d397f131f53dde9e26e28f947a08",
     "fonts/KiaSignatureRegular-latin.woff2": "cbeafbc2f47b366072c41a9cd941c06015ce1e631db03f1b4aaf005ee23fe597",
     "haptics.js": "8bcc4c6935b855a8715d16f17cc0ed6cf78cc747c4f6efa30f769dd9d4313a3b",
-    "index.html": "7416f7c37d5744358d391661a9d7681b50f92bb71a2def4e02b77aa8117d7186",
+    "index.html": "e33bfd79e8a5c404d833ba01b59128c3e3a9d74483d5ae620dbf0366972a16bb",
     "media/kia-logo.svg": "dcc3f0f351b90a32be6732783dd20175f8001695ca01a7790d2f5941dd55b3ea",
     "media/master.webp": "8a972120312859d2864398fd9f0b1386a0581f4407b840be7434d3dc0f483a34",
     "media/opening.webp": "0d43e7219addcfed10a1c10f1e195807eb572ea41c51b993d73b38cf0ab7459e",
     "media/scan-handoff.webp": "56ab2ae0abc1b3f8ce265a5cd6157b5f75b07fed043e689ec11757dfefa97fb4",
     "media-cues.js": "f4bea421c93e321f7f1607ffb41eae7d2123b9656399bbbc9c0dca5d972e62b0",
-    "media-release.json": "6bc0d80d6526db90030e54aa3ad55e543636fd5241aed9a1f8c3249f73b3b882",
-    "media-sources.js": "d83caab431c34956a057f28fb009c7498ef1a0ea029fed261cf411218364ead7",
+    "media-release.json": "90e67351506f389606f7c3a00565985d176a84d3e1fd344dce2d0305af472501",
+    "media-sources.js": "9c1266b8fa532da7870e5406599d2f050d874e963e0f7b0d5e09decf6f32d384",
     "qr.html": "2b7092859b51d98a21407cd29a63465b0395a5b8bf7fa08f91fd6ecf1081582f",
     "qr.js": "682ffda2f933ea30bff1b7060f8d88cdb8bc2c9e4b466f306bf4778cdcd72e7c",
     "spin/scan-frames/00.webp": "1833735a5a098747f3718dbf6a639a7a1fec9b3cbc12017ac783df02f5bc3f2b",
@@ -135,11 +135,11 @@
     "vendor/web-haptics/index.mjs": "9af21dfec36ebf862b28b71b77b8257b38cba455b1ca2c43a91c71a87b11ddd8",
     "vendor/web-haptics/LICENSE": "4183c11b86099cd2f67eaea0ed682e4276a15c452fb0e5bb1ff66e99f4d146a0",
     "spin/scan-frames.json": "5913b530468fdb386a52809db9112338a4855dfde797b82d8f709bc5a22bcc64",
-    "media/intro.be88d18808f37c66.mp4": "be88d18808f37c6642860237f930add91eb617f05ad1c46a518b36398aebcfeb",
     "media/vadeo.3fe4db7cac1ad79e.mp4": "3fe4db7cac1ad79e00648de650aad0db6b1ba1ef5534aabe098a687aa7c5081e",
-    "media/cargo.16a7cd98b421f579.mp4": "16a7cd98b421f579d7820aba1cd86115abebfd9f6cd9abb4203e6a2e90290e27",
     "media/trailer.18210b136e62d678.mp4": "18210b136e62d6787fd41a8430a3ae28ba3fb27cf087b0639c5a4a3d11700bae",
     "media/interior.6f3f7df63279bf32.mp4": "6f3f7df63279bf321a2c4a77d1d422f0023e09302e8ce377cc3570c8e75e497f",
-    "media/xtrek.db57267c809d0e1f.mp4": "db57267c809d0e1fa91397fbc221aa8a41862c65faf9ab64756401c9c1d5a2d2"
+    "media/xtrek.db57267c809d0e1f.mp4": "db57267c809d0e1fa91397fbc221aa8a41862c65faf9ab64756401c9c1d5a2d2",
+    "media/intro.f377d233cc840c05.mp4": "f377d233cc840c05ec8657cf7e67ea7cc498a6448401122f8606d0b2cbf5421e",
+    "media/cargo.868d1c5be5763fc9.mp4": "868d1c5be5763fc921ac8a306afd0ae4883c3242545ef46994fda365df98a087"
   }
 }
