@@ -1,7 +1,7 @@
 import {mediaSources} from './media-sources.js?v=tasman-porton-aprobado-v3';
 import {createImpactHaptics} from './haptics.js?v=tasman-final-d47c30d06e68';
 import {mediaCues} from './media-cues.js?v=tasman-final-d47c30d06e68';
-import {initSpin,prefetchSpin} from './spin/spin.js?v=kia-intro-360-v1';
+import {initSpin,prefetchSpin} from './spin/spin.js?v=tasman-continuidad-intro-v1';
 const $=s=>document.querySelector(s),panel=$('#panel'),status=$('#status'),visited=new Set(),video=$('#film');let state='entry',current=null,muted=false,needsAudioGesture=false,impactFired=false,lastMediaTime=0,spin=null,frameCallback=null,playToken=0,navigation=0,spinPreloaded=false;const IMPACT=mediaCues.introImpactSeconds,EXPLORE_AFTER_LANDING=IMPACT+.4,haptics=createImpactHaptics();let waitingForIntroTouch=false,splashTimer=null,splashFadeTimer=null;const splashDuration=3000;let splashStartedAt=null,introStartedAt=null;
 const missions=[{"id":"xtrek","name":"Bloqueo del diferencial","value":"Bloqueo","unit":"del diferencial","text":"Única en su segmento con bloqueo mecánico del diferencial, optimiza la tracción al permitir que ambas ruedas del eje giren a la misma velocidad, facilitando la conducción en terrenos difíciles","chips":"Bloqueo mecánico del diferencial"},{"id":"vadeo","name":"Vadeo","value":"800","unit":"mm","text":"Capacidad de vadeo según versión y condiciones.","chips":"A 7 km/h · Toma de aire elevada"},{"id":"cargo","name":"Carga en el balde","value":"1.2","unit":"toneladas","text":"Carga útil de hasta 1.2 t según versión.","chips":"Rieles ajustables · Gradas laterales"},{"id":"trailer","name":"Remolque","value":"3.5T*","unit":"","text":"Con control integrado de freno de remolque. *Capacidad según versión y condiciones.","chips":"Enganche · Casa rodante"},{"id":"interior","name":"Interior y tecnología","value":"Interior","unit":"y tecnología","text":"Arranca con un toque, carga tu celular sin cables y asegura la camioneta al estacionar.","chips":"Botón de encendido · Cargador inalámbrico · Freno de mano electrónico"}];
 const missionLabels={xtrek:'Bloqueo del diferencial',vadeo:'Vadeo',cargo:'Carga',trailer:'Remolque',interior:'Interior'};
@@ -14,6 +14,16 @@ const openingPoster=video.getAttribute('poster');
 let activeScene=null,mediaEpoch=0,resumeOnVisible=false;
 let enteredExperience=false;
 const returnPose=$('#return-pose');
+function captureIntroPose(){
+ if(state!=='intro'||activeScene!=='intro'||video.readyState<2||!video.videoWidth||!video.videoHeight)return false;
+ try{
+  returnPose.width=video.videoWidth;returnPose.height=video.videoHeight;
+  returnPose.getContext('2d',{alpha:false}).drawImage(video,0,0);
+  returnPose.dataset.scene='intro';
+  returnPose.setAttribute('aria-label','Kia Tasman');
+  return true;
+ }catch{return false}
+}
 function captureReturnPose(){
  if(state!=='mission'||!activeScene||video.readyState<2||!video.videoWidth||!video.videoHeight)return false;
  const w=video.videoWidth,h=video.videoHeight;
@@ -44,7 +54,7 @@ function fadeReturnPose(){
 }
 function setMenuVehicle(){
  resetReturnFade();
- const stillReady=enteredExperience&&!!returnPose.dataset.scene;
+ const stillReady=!!returnPose.dataset.scene&&(enteredExperience||returnPose.dataset.scene==='intro');
  returnPose.hidden=!stillReady;
  hero.hidden=true;explorer.hidden=false;
  if(!spin)spin=initSpin(explorer,SPIN_BASE,{onGestureFrame:fadeReturnPose});
@@ -140,9 +150,9 @@ function activateVideo(scene){
  video.src=mediaSource(scene);
  video.load();
 }
-function stop({keepMedia=false}={}){
- clearBridge();clearStageMotion();resetReturnFade();
- hideStartButton();waitingForIntroTouch=false;resumeOnVisible=false;spin?.stop();++playToken;
+function stop({keepMedia=false,keepSpin=false}={}){
+ clearBridge();clearStageMotion();if(!keepSpin)resetReturnFade();
+ hideStartButton();waitingForIntroTouch=false;resumeOnVisible=false;if(!keepSpin)spin?.stop();++playToken;
  video.pause();cancelHaptic();video.hidden=true;
  if(frameCallback!==null){video.cancelVideoFrameCallback?.(frameCallback);frameCallback=null}
  if(!keepMedia&&activeScene!==null){
@@ -188,9 +198,9 @@ video.addEventListener('error',()=>{
  offerStart();
 });
 video.addEventListener('pointerdown',()=>{if(state==='mission'&&(video.paused||video.error))void requestPlayback({retry:true})});
-function showStudio(){++navigation;stop();setState('studio');setMenuVehicle();panel.replaceChildren()}
+function showStudio(){++navigation;captureIntroPose();stop();setState('studio');setMenuVehicle()}
 async function centerCamera(){const camera=spin?.getState();if(camera&&(Math.abs((camera.displayPosition-45+108)%72-36)>.02||camera.zoom>1.01||!camera.cameraAtRest))return await spin.center();return true}
-async function menu(){const from=state==='mission'?stage.getBoundingClientRect().height:0;++navigation;stop();setState('menu');setMenuVehicle();panel.innerHTML='<h2 id="menu-title" tabindex="-1">¿Qué quieres explorar?</h2><div class="grid">'+missions.map((m,i)=>`<button data-mission="${i}" aria-label="${m.name}${visited.has(m.id)?' · Explorada':''}" class="${visited.has(m.id)?'is-visited':''}">${missionIcon(m.id)}<span class="mission-label"><span class="card-number">0${i+1}</span><span class="card-name">${missionLabels[m.id]}</span></span></button>`).join('')+'</div>';for(const b of panel.querySelectorAll('[data-mission]'))b.onclick=()=>mission(+b.dataset.mission);easeStageHeight(from)}
+async function menu(){const from=['mission','studio','intro'].includes(state)?stage.getBoundingClientRect().height:0;const keepSpin=state==='studio'&&!!spin;if(state==='intro')captureIntroPose();++navigation;stop({keepSpin});setState('menu');if(!keepSpin)setMenuVehicle();panel.innerHTML='<h2 id="menu-title" tabindex="-1">¿Qué quieres explorar?</h2><div class="grid">'+missions.map((m,i)=>`<button data-mission="${i}" aria-label="${m.name}${visited.has(m.id)?' · Explorada':''}" class="${visited.has(m.id)?'is-visited':''}">${missionIcon(m.id)}<span class="mission-label"><span class="card-number">0${i+1}</span><span class="card-name">${missionLabels[m.id]}</span></span></button>`).join('')+'</div>';for(const b of panel.querySelectorAll('[data-mission]'))b.onclick=()=>mission(+b.dataset.mission);easeStageHeight(from)}
 function syncSpeaker(){const quiet=video.muted;const button=$('#sound-toggle');button.dataset.muted=String(quiet);button.setAttribute('aria-label',quiet?'Activar sonido':'Silenciar sonido');button.setAttribute('aria-pressed',String(!quiet))}
 
 $('#sound-toggle').onclick=()=>{muted=!video.muted;video.muted=muted;needsAudioGesture=false;syncSpeaker()};

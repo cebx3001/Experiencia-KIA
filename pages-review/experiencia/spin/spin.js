@@ -1,11 +1,10 @@
-const assetRevision=new URL(import.meta.url).searchParams.get('v');
 const normalized=n=>(Math.round(n)%72+72)%72;
 const introFrame=45;
+const frameRevision='kia-intro-360-v1';
 const anchors=[0,-4,4,-8,8,-24,24,36,-16,16,-32,32,-12,12,-20,20,-28,28].map(n=>normalized(introFrame+n));
 const warmed=new Map(),warming=new Map();
 let preloader=null;
-function asset(path,base){const url=new URL(path,base);if(assetRevision)url.searchParams.set('v',assetRevision);return url}
-function urlFor(n,base){return asset('intro-v1/'+String(n).padStart(2,'0')+'.webp',base)}
+function urlFor(n,base){const url=new URL('intro-v1/'+String(n).padStart(2,'0')+'.webp',base);url.searchParams.set('v',frameRevision);return url}
 export function prefetchSpin(base){
  if(preloader||navigator.connection?.saveData||/^(slow-)?2g$/.test(navigator.connection?.effectiveType||''))return preloader;
  const queue=[introFrame,normalized(introFrame-1),normalized(introFrame+1),normalized(introFrame-3),normalized(introFrame+3)];
@@ -75,7 +74,7 @@ function warm(target,direction){
   if(n!==undefined)frame(n,'low');
  }
 }
-function geometry(){const w=canvas.width,h=canvas.height,base=w/960,z=base*zoom;return {z,x:w/2-center.x*960*z,y:h/2-center.y*540*z}}
+function geometry(){const w=canvas.width,h=canvas.height,base=Math.max(w/960,h/(960*1280/720)),z=base*zoom;return {z,x:w/2-center.x*960*z,y:h/2-center.y*540*z}}
 function paint(n){
  const image=cache.get(n);if(!image||!canvas.width||!canvas.height)return;
  cache.delete(n);cache.set(n,image);

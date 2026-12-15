@@ -117,8 +117,8 @@ body[data-state=studio] #explorer #detail{bottom:18px;pointer-events:none}
 }
 #campaign #explore-experiences>svg{display:none}
 #campaign #start-video:active{transform:translate(-50%,-50%) scale(.98)}
-/* Intro: one responsive flow. No sticky layer can cover the headline or copy. */
-body[data-state=intro] #campaign{
+/* The end of the Intro changes input modes, not the stage or page geometry. */
+body:is([data-state=intro],[data-state=studio]) #campaign{
  --intro-gap:clamp(16px,2.85svh,24px);
  /* Keep the full action group nearer the video and give the footer real breathing room. */
  --intro-booking-note-line:15.6px;
@@ -127,25 +127,27 @@ body[data-state=intro] #campaign{
  --intro-edge-bottom:calc(clamp(24px,3.25svh,29px) + env(safe-area-inset-bottom,0px));
  min-height:0;overflow-y:auto;
 }
-body[data-state=intro] #scene{min-height:clamp(156px,29svh,255px)}
-body[data-state=intro] #explore-position{
+body:is([data-state=intro],[data-state=studio]) #scene{min-height:clamp(156px,29svh,255px)}
+body:is([data-state=intro],[data-state=studio]) #explore-position{
  height:calc(var(--action-height) + var(--intro-edge-top));
  padding-top:var(--intro-edge-top);
 }
-body[data-state=intro] #panel{
+body:is([data-state=intro],[data-state=studio]) #panel{
  width:var(--action-width);margin-inline:auto;
  height:auto;min-height:0;
  padding:var(--intro-gap) 0 clamp(14px,2.5svh,22px);
 }
-body[data-state=intro] #panel .eyebrow{margin:0 0 8px}
-body[data-state=intro] #panel h1{font-size:clamp(30px,4.85svh,40px);line-height:1.03;margin:0 0 9px}
-body[data-state=intro] #panel h1+p{margin:0;line-height:1.5}
-body[data-state=intro] #campaign footer{
+body:is([data-state=intro],[data-state=studio]) #panel .eyebrow{margin:0 0 8px}
+body:is([data-state=intro],[data-state=studio]) #panel h1{font-size:clamp(30px,4.85svh,40px);line-height:1.03;margin:0 0 9px}
+body:is([data-state=intro],[data-state=studio]) #panel h1+p{margin:0;line-height:1.5}
+body:is([data-state=intro],[data-state=studio]) #campaign footer{
  position:relative;bottom:auto;padding-top:0;
  gap:var(--intro-booking-note-gap);
  padding-bottom:var(--intro-edge-bottom);
 }
-body[data-state=intro] #campaign footer .booking-bonus{line-height:var(--intro-booking-note-line)}
+body:is([data-state=intro],[data-state=studio]) #campaign footer .booking-bonus{line-height:var(--intro-booking-note-line)}
+
+body[data-state=studio] #panel{display:block}
 
 /* Quiet, text-only actions; experience cards keep their original styles. */
 :is(#campaign #explore-position #explore-experiences,#campaign footer #book-drive,#splash .splash-content #splash-audio-hint){
@@ -158,6 +160,8 @@ body[data-state=intro] #campaign footer .booking-bonus{line-height:var(--intro-b
 
 /* Keep the frame from the finished experience, separate from the interactive turntable. */
 #return-pose{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;background:#000;z-index:2}
+
+#return-pose[data-scene="intro"]{object-fit:cover}
 
 /* The current pose covers the player until it has presented a decoded frame. */
 #scene .bridge-hold{z-index:3;pointer-events:none;background:#000}
