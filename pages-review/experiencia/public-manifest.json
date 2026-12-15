@@ -1,5 +1,5 @@
 {
-  "release": "tasman-giro-intro-v1",
+  "release": "tasman-cielo-menu-v1",
   "clips": {
     "intro": {
       "file": "media/intro.f377d233cc840c05.mp4",
@@ -40,14 +40,14 @@
   },
   "files": {
     "contacto.txt": "9601b7965d40a08de2e123bf6e733b8581278c4952d97e8255048a35bee88926",
-    "experience.css": "2f02313be6ddb2596c549d61b78c3aba358afbe9b67c9fd83e23e1e419306790",
-    "experience.js": "35be9132b50af7b60d9e2f22684b418b79425e9cbd9fc2ef0df86940c48b1418",
+    "experience.css": "10bb6d5c54b572d3dce074217d9d532a0b2b8a93af25ce146a1d35db4503fa9b",
+    "experience.js": "54c4f62024e5130d479d2f21a9de76230d3d8b74646405f0b240c873bda30f47",
     "explorer.css": "55215f0766c4ff2f9d742fceea24280bbf94e557dbf99afacfdb8b8944c830e1",
     "fonts/KiaSignatureBold-latin.woff2": "d105c55cec2353cebbd0a48771ba6acdcf2ee453eb5955b6252918001a878763",
     "fonts/KiaSignatureLight-latin.woff2": "3634c7c798ddab6fddbd567abf9bf2f69c99d397f131f53dde9e26e28f947a08",
     "fonts/KiaSignatureRegular-latin.woff2": "cbeafbc2f47b366072c41a9cd941c06015ce1e631db03f1b4aaf005ee23fe597",
     "haptics.js": "dd0d68421c964336cbb1b9e37da2a88982333f7e4b4b33d94664a0eeb7f856d0",
-    "index.html": "5d3e4335bbc6e643ab35fa2c2ab382e118d1c9a163ced3a68fcafec97acd9368",
+    "index.html": "1a48fb492f853b27e45039ab13b29d0394bf1695e0a6bbf54857cf22c427d1d3",
     "media/kia-logo.svg": "dcc3f0f351b90a32be6732783dd20175f8001695ca01a7790d2f5941dd55b3ea",
     "media/master.webp": "8a972120312859d2864398fd9f0b1386a0581f4407b840be7434d3dc0f483a34",
     "media/opening.webp": "0d43e7219addcfed10a1c10f1e195807eb572ea41c51b993d73b38cf0ab7459e",
@@ -129,7 +129,7 @@
     "spin/scan-frames/69.webp": "dddb1a504236d71bba300fc40096bb961591b20fd2fa341b0aa60496776c81ed",
     "spin/scan-frames/70.webp": "b9e2a824afd0dd6ed45df185b3ce09225242b1c3b8285cf2db061b70f371ee94",
     "spin/scan-frames/71.webp": "e79b208287ce123fe1dcbb6b7ec5b558014db87741d910e984a2ff9f768aa297",
-    "spin/spin.js": "d5b0e6010b2e91b2f596df8a1e788121aec8942cc419881536aa660521811e41",
+    "spin/spin.js": "57aec0f8a45eb41d3ef49ce00f3b5b84d5dcd4fade6136a881c146b9b13c779f",
     "vendor/qrcode-generator-LICENSE.txt": "3a850fa5f08101db6f40676c2786e10bd2cd5fff7b12ffdf1e0c434d4e49d90c",
     "vendor/web-haptics/chunk-4NSAIXAB.mjs": "c6399eadefbf8b1bf3c01d945ce4529da3d488c79f3ac420ceae0d8f4ff4a2f6",
     "vendor/web-haptics/index.mjs": "5e4667f5b81bb5a2ad14b555007aba5dbc279e738c76aea4a3130a8b3477b45f",
@@ -213,6 +213,8 @@
     "spin/intro-v1/69.webp": "4b3cbee845b19a33448db8490f7dfc6b8e61c38e54cdbf5a653d3223b3dc025e",
     "spin/intro-v1/70.webp": "105afdd400b0bd20d61f82ae1b96d7d1fcf22b61f0e4751588d42d1e2e89dfb8",
     "spin/intro-v1/71.webp": "d9ec7db6668e28eddb44c84d3ebc589d247c1f6ac2517cc27bd63ffc0d25cc92",
-    "spin/intro-v1/manifest.json": "1ab2bc4455eb99b74b1c457eebe14efc6cc6dc5f257b214149ddee2993051236"
+    "spin/intro-v1/manifest.json": "1ab2bc4455eb99b74b1c457eebe14efc6cc6dc5f257b214149ddee2993051236",
+    "media/cielo-codex.webp": "a65153227669a89228ac65aa2172affd34c86462d5feed95bdf126787ff53c29"
   }
 }
+

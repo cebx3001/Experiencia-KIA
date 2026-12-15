@@ -131,6 +131,7 @@ function mediaSource(scene){return new URL(mediaSources[scene].file,import.meta.
 video.addEventListener('loadedmetadata',()=>{video.style.objectFit=video.videoWidth>video.videoHeight?'contain':'cover'});
 function onVideoFrame(time){
  if(!inPlayback())return;
+ if(state==='intro')syncSky(time);
  checkImpact(time);
  if(state==='mission')revealMission();
  if(state==='mission'&&Number.isFinite(video.duration)&&time>=video.duration-.13)captureReturnPose();
@@ -139,6 +140,13 @@ function onVideoFrame(time){
  if(time>=EXPLORE_AFTER_LANDING&&!video.seeking){exploreButton.hidden=false;introTapZone.hidden=false;}
  if(time>=2&&video.readyState>=3&&video.buffered.length&&video.buffered.end(video.buffered.length-1)-time>=4&&!spinPreloaded){spinPreloaded=true;prefetchSpin(SPIN_BASE)}
 }
+const studioSky=$('#studio-sky');
+let skyStrength=-1;
+function syncSky(time){
+ const next=Math.max(0,Math.min(1,time-IMPACT));
+ if(next!==skyStrength){skyStrength=next;studioSky.style.setProperty('--sky-opacity',String(next))}
+}
+video.addEventListener('seeked',()=>{if(state==='intro')syncSky(video.currentTime)});
 function watchVideoFrames(){
  if(!video.requestVideoFrameCallback||frameCallback!==null)return;
  const epoch=mediaEpoch;
@@ -212,14 +220,19 @@ video.addEventListener('pointerdown',()=>{if(state==='mission'&&(video.paused||v
 async function centerCamera(){const camera=spin?.getState();if(camera&&(Math.abs((camera.displayPosition-45+108)%72-36)>.02||camera.zoom>1.01||!camera.cameraAtRest))return await spin.center();return true}
 function renderMenu(target,{heading=true}={}){
  target.innerHTML=(heading?'<h2 id="menu-title" tabindex="-1">¿Qué quieres explorar?</h2>':'')+'<div class="grid">'+missions.map((m,i)=>`<button data-mission="${i}" aria-label="${m.name}${visited.has(m.id)?' · Explorada':''}" class="${visited.has(m.id)?'is-visited':''}">${missionIcon(m.id)}<span class="mission-label"><span class="card-number">0${i+1}</span><span class="card-name">${missionLabels[m.id]}</span></span></button>`).join('')+'</div>';
+ if(target===introChoices){const wrap=document.createElement('div');wrap.className='grid-container';wrap.append(...target.childNodes);target.append(wrap);}
  for(const b of target.querySelectorAll('[data-mission]'))b.onclick=()=>mission(+b.dataset.mission);
 }
 async function menu(){
  const fromIntro=state==='intro';
  const from=state==='mission'?stage.getBoundingClientRect().height:0;
+ const earlySky=fromIntro?Math.max(0,Math.min(1,video.currentTime-IMPACT)):1;
  if(fromIntro)captureIntroPose();
  ++navigation;stop();setState('menu',{introMenu:fromIntro});setMenuVehicle();
- if(fromIntro)renderMenu(introChoices,{heading:false});
+ if(fromIntro){
+  renderMenu(introChoices);
+  if(earlySky<1&&!reducedMotion.matches)studioSky.animate([{opacity:earlySky},{opacity:1}],{duration:Math.max(100,1000*(1-earlySky)),easing:'linear'});
+ }
  else{introChoices.replaceChildren();renderMenu(panel);easeStageHeight(from)}
 }
 function syncSpeaker(){const quiet=video.muted;const button=$('#sound-toggle');button.dataset.muted=String(quiet);button.setAttribute('aria-label',quiet?'Activar sonido':'Silenciar sonido');button.setAttribute('aria-pressed',String(!quiet))}
@@ -233,7 +246,7 @@ function play(scene){
  void requestPlayback();
 }
 
-function intro(){++navigation;enteredExperience=false;returnPose.hidden=true;delete returnPose.dataset.scene;returnPose.width=1;returnPose.height=1;const fromSplash=state==='splash';if(fromSplash)introStartedAt=performance.now();stop({keepMedia:fromSplash});setState('intro');current=null;impactFired=false;lastMediaTime=0;panel.innerHTML='<p class="eyebrow">KIA TASMAN</p><h1>Explora lo que te mueve.</h1><p>Descubre cada detalle.</p>';play('intro')}
+function intro(){++navigation;enteredExperience=false;returnPose.hidden=true;delete returnPose.dataset.scene;returnPose.width=1;returnPose.height=1;const fromSplash=state==='splash';if(fromSplash)introStartedAt=performance.now();stop({keepMedia:fromSplash});setState('intro');syncSky(0);current=null;impactFired=false;lastMediaTime=0;panel.innerHTML='<p class="eyebrow">KIA TASMAN</p><h1>Explora lo que te mueve.</h1><p>Descubre cada detalle.</p>';play('intro')}
 async function mission(i){
  const m=missions[i];if(!m)return;
  const ticket=++navigation;

@@ -180,3 +180,26 @@ body[data-intro-menu] :is(#explore-position,#panel){visibility:hidden}
  overflow-y:auto;overscroll-behavior:contain;z-index:1;
 }
 #campaign #intro-choices .grid{width:100%;flex:none;margin:auto 0;gap:8px 10px}
+
+/* The approved sky is one plate above the studio, never baked into a mission. */
+#scene{container-type:size}
+#studio-sky{
+ position:absolute;inset:0 0 auto;width:100%;
+ height:clamp(0px,calc(50cqh - 21cqw),34cqh);
+ object-fit:cover;object-position:center bottom;
+ -webkit-mask-image:linear-gradient(to bottom,transparent,#000 16%);mask-image:linear-gradient(to bottom,transparent,#000 16%);
+ z-index:3;opacity:0;pointer-events:none;transition:opacity .24s ease-in-out;
+}
+body[data-state=intro] #studio-sky{opacity:var(--sky-opacity,0);transition:none}
+body[data-state=menu] #studio-sky{opacity:1}
+body[data-intro-menu] #studio-sky{transition:none}
+@media(prefers-reduced-motion:reduce){#studio-sky{transition:none}}
+
+/* Keep the handoff dock the same size after restoring the menu heading. */
+#intro-choices .grid-container{width:100%;flex:none;margin:auto 0}
+#intro-choices h2{
+ margin:0 0 7px;color:#f4f3eb;
+ font:300 clamp(17px,2.85svh,24px)/1.15 var(--kia-font);letter-spacing:-.025em;
+}
+#campaign #intro-choices .grid{margin:0;gap:5px 10px}
+#campaign #intro-choices .grid button{min-height:52px;padding-block:6px}
