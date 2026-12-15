@@ -1,0 +1,27 @@
+{
+  "reference_commit": "029ca9d703343b0e7bfda9cce8b7dda38e22fc6b",
+  "model": "aleph2",
+  "seed": 2026111506,
+  "promptText": "Edit only the trailer in the original 10-second shot. Preserve the Cityscape Green Kia Tasman, geometry, camera, lighting and original holographic effect. 0–2.7s: fine pale green lines progressively form asphalt from the tire contacts, then lane markings, barrier and distant landscape in separated depth layers. Every holographic line and particle is subtle pale green. 2.7–6s: the tow coupling forms at the rear tow point. A full-size photorealistic caravan matching the supplied photograph builds from fine green mesh to real metal, glass and tires in layers. One rigid tow bar connects both; all tires roll on the same level plane. 6–7.7s: hold the original pure side travel shot to the right. 7.7–10s: outer hills, roadside and markings dissolve into green lines and particles from far to near. Caravan and coupling disassemble last as parts of the same projection. Return to the exact opening black studio master. No cuts, toy-like graphics or simple fades.",
+  "video": {
+    "file": "source-green-10s.mp4",
+    "sha256": "770363f2edb0878ab58a3ab386c5e3dcf9b14709d75b04c87fc59d9fa6ccd07f"
+  },
+  "keyframes": [
+    {
+      "file": "01-maestro-estudio.jpg",
+      "seconds": 0,
+      "sha256": "b59c8eadf8ee4f5c7706a09b170f74cbb9d32739182e1e659e12160939df9bd7"
+    },
+    {
+      "file": "caravan-guide.jpg",
+      "seconds": 6.5,
+      "sha256": "b298d8f0993aeb677fab230fafdd18f6c008fcd026d6392833378aa89695f66b"
+    },
+    {
+      "file": "01-maestro-estudio.jpg",
+      "seconds": 9.958333333333334,
+      "sha256": "b59c8eadf8ee4f5c7706a09b170f74cbb9d32739182e1e659e12160939df9bd7"
+    }
+  ]
+}
