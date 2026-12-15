@@ -1,0 +1,7 @@
+{
+  "model": "aleph2",
+  "prompt": "Change the Kia Tasman body color from Tan Beige to Cityscape Green.\n\nRecolor the cyan holographic effects to soft emerald green, preserving their original appearance, structure and animation.\n\nIncrease the river depth so that all four tires remain fully submerged while the truck is fully in the river. Maintain a consistent river water level and preserve the original entry, crossing and exit animation.\n\nKeep everything else unchanged.",
+  "source_sha256": "08e4d084e051ccbb092e58cf214a58b48a0b783a46de810535915fef5db40754",
+  "source": "vadeo-source.mp4",
+  "conditioning_keyframes": 0
+}
