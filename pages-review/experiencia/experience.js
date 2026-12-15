@@ -11,6 +11,10 @@ function setState(next,{holdLayout=false,introMenu=false}={}){
  if(!holdLayout){
   document.body.dataset.state=next;
   document.body.toggleAttribute('data-intro-menu',introMenu);
+  if(next!=='mission'&&document.body.hasAttribute('data-sky-leaving')){
+   document.body.removeAttribute('data-sky-leaving');
+   studioSky.style.removeProperty('height');
+  }
   introChoices.hidden=!introMenu;
   panel.inert=explorePosition.inert=introMenu;
   explorePosition.hidden=!introMenu&&next!=='intro';
@@ -250,6 +254,11 @@ function intro(){++navigation;enteredExperience=false;returnPose.hidden=true;del
 async function mission(i){
  const m=missions[i];if(!m)return;
  const ticket=++navigation;
+ if(document.body.dataset.state==='menu'&&!document.body.hasAttribute('data-sky-leaving')){
+  // Fade on the click, independent of the camera reset or the video's first frame.
+  studioSky.style.height=`${studioSky.getBoundingClientRect().height}px`;
+  document.body.setAttribute('data-sky-leaving','');
+ }
  if(!enteredExperience&&(state==='studio'||state==='menu')&&returnPose.hidden)await centerCamera();
  if(ticket!==navigation)return;
  const held=[returnPose,explorer,hero].find(el=>!el.hidden)??null;

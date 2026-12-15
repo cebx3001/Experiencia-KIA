@@ -188,12 +188,14 @@ body[data-intro-menu] :is(#explore-position,#panel){visibility:hidden}
  height:clamp(0px,calc(50cqh - 21cqw),34cqh);
  object-fit:cover;object-position:center bottom;
  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 16%);mask-image:linear-gradient(to bottom,transparent,#000 16%);
- z-index:3;opacity:0;pointer-events:none;transition:opacity .24s ease-in-out;
+ z-index:3;opacity:0;pointer-events:none;
+ transition:opacity .72s cubic-bezier(.22,.38,.38,1);
 }
 body[data-state=intro] #studio-sky{opacity:var(--sky-opacity,0);transition:none}
-body[data-state=menu] #studio-sky{opacity:1}
+body[data-state=menu] #studio-sky{opacity:1;transition:opacity .88s cubic-bezier(.32,.04,.32,1)}
 body[data-intro-menu] #studio-sky{transition:none}
-@media(prefers-reduced-motion:reduce){#studio-sky{transition:none}}
+body[data-state=menu][data-sky-leaving] #studio-sky{opacity:0;transition:opacity .72s cubic-bezier(.22,.38,.38,1)}
+@media(prefers-reduced-motion:reduce){#campaign #studio-sky{transition:none}}
 
 /* Keep the handoff dock the same size after restoring the menu heading. */
 #intro-choices .grid-container{width:100%;flex:none;margin:auto 0}

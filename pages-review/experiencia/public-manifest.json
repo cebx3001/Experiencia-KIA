@@ -1,5 +1,5 @@
 {
-  "release": "tasman-cielo-menu-v1",
+  "release": "tasman-cielo-suave-v2",
   "clips": {
     "intro": {
       "file": "media/intro.f377d233cc840c05.mp4",
@@ -40,14 +40,14 @@
   },
   "files": {
     "contacto.txt": "9601b7965d40a08de2e123bf6e733b8581278c4952d97e8255048a35bee88926",
-    "experience.css": "10bb6d5c54b572d3dce074217d9d532a0b2b8a93af25ce146a1d35db4503fa9b",
-    "experience.js": "54c4f62024e5130d479d2f21a9de76230d3d8b74646405f0b240c873bda30f47",
+    "experience.css": "7c47bf0fbd82417f1449438c3404ce60e6812594548f5d2ba823b0f87468dd6e",
+    "experience.js": "6e4ec95994d70954e06ac89bdfa70411c53282421bbd9dd48697fc293a83e0e0",
     "explorer.css": "55215f0766c4ff2f9d742fceea24280bbf94e557dbf99afacfdb8b8944c830e1",
     "fonts/KiaSignatureBold-latin.woff2": "d105c55cec2353cebbd0a48771ba6acdcf2ee453eb5955b6252918001a878763",
     "fonts/KiaSignatureLight-latin.woff2": "3634c7c798ddab6fddbd567abf9bf2f69c99d397f131f53dde9e26e28f947a08",
     "fonts/KiaSignatureRegular-latin.woff2": "cbeafbc2f47b366072c41a9cd941c06015ce1e631db03f1b4aaf005ee23fe597",
     "haptics.js": "dd0d68421c964336cbb1b9e37da2a88982333f7e4b4b33d94664a0eeb7f856d0",
-    "index.html": "1a48fb492f853b27e45039ab13b29d0394bf1695e0a6bbf54857cf22c427d1d3",
+    "index.html": "7031f97f919c00d1d608f0ad145d59c099b9b9113aa0ecd737af680715a04365",
     "media/kia-logo.svg": "dcc3f0f351b90a32be6732783dd20175f8001695ca01a7790d2f5941dd55b3ea",
     "media/master.webp": "8a972120312859d2864398fd9f0b1386a0581f4407b840be7434d3dc0f483a34",
     "media/opening.webp": "0d43e7219addcfed10a1c10f1e195807eb572ea41c51b993d73b38cf0ab7459e",
@@ -217,4 +217,3 @@
     "media/cielo-codex.webp": "a65153227669a89228ac65aa2172affd34c86462d5feed95bdf126787ff53c29"
   }
 }
-
