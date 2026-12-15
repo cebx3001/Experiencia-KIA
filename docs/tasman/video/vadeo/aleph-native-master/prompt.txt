@@ -2,6 +2,6 @@ Change the Kia Tasman body color from Tan Beige to Cityscape Green.
 
 Recolor the cyan holographic effects to soft emerald green, preserving their original appearance, structure and animation.
 
-Increase the river depth so that all four tires are fully submerged throughout the river crossing. Maintain a consistent river water level and preserve the original entry, crossing and exit animation.
+Increase the river depth so that all four tires remain fully submerged while the truck is fully in the river. Maintain a consistent river water level and preserve the original entry, crossing and exit animation.
 
 Keep everything else unchanged.
